@@ -62,17 +62,18 @@
   <div class="srodek konfig">
     <div class="podglad">
       <div class="ekran" id="ekran">
-        <canvas id="plotno3d" tabindex="0" role="img" aria-label="Podgląd pomieszczenia z wybranymi płytkami. Strzałkami obrócisz widok."></canvas>
+        <canvas id="plotnoFoto" role="img" aria-label="Łazienka z wybranymi płytkami"></canvas>
         <canvas id="plotnoPlaskie" role="img" aria-label="Wzór wybranej powierzchni" hidden></canvas>
         <p class="ekran-info" id="ekranInfo" role="status">Wczytuję podgląd</p>
         <div class="ekran-gora">
           <div class="segment" role="group" aria-label="Widok" id="widoki">
-            <button type="button" data-widok="pokoj" aria-pressed="true">Łazienka</button>
+            <button type="button" data-widok="wanna" aria-pressed="true">Z&nbsp;wanną</button>
+            <button type="button" data-widok="umywalka" aria-pressed="false">Z&nbsp;umywalką</button>
             <button type="button" data-widok="wzor" aria-pressed="false">Wzór</button>
             <button type="button" data-widok="zblizenie" aria-pressed="false">Z&nbsp;bliska</button>
           </div>
-          <button type="button" class="lampa" id="lampa" aria-pressed="true" aria-label="Ciepłe światło"><i aria-hidden="true"></i><span>Ciepłe światło</span></button>
         </div>
+        <button type="button" class="lampa" id="lampa" aria-pressed="false" aria-label="Ciepłe światło"><i aria-hidden="true"></i><span>Ciepłe światło</span></button>
       </div>
       <div class="podglad-dol">
         <p id="opisWyboru" aria-live="polite"></p>

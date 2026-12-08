@@ -39,7 +39,7 @@ Po wdrożeniu:
 
 1. Wpisz adres Workera w `AI_URL`.
 2. Wpisz adres strony w `ALLOWED_ORIGINS` w `worker/wrangler.jsonc` i wdróż ponownie.
-3. Ustaw limit wydatków na kluczu w OpenRouter. Worker ma własne limity: 4 próby na minutę i 6 dziennie na IP oraz 120 dziennie łącznie (`LIMIT_IP`, `LIMIT_DZIEN`).
+3. Ustaw limit wydatków na kluczu w OpenRouter. Worker ma własne limity: 4 próby na minutę i 30 dziennie na IP oraz 120 dziennie łącznie (`LIMIT_IP`, `LIMIT_DZIEN`).
 4. Opcjonalnie Turnstile: `TURNSTILE_SITEKEY` na stronie i sekret `TURNSTILE_SECRET` w Workerze.
 
 Worker nie zapisuje zdjęć. Zdjęcie idzie do dostawcy modelu przez OpenRouter z ustawieniem `data_collection: deny`.

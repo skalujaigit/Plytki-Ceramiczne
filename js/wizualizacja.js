@@ -7,7 +7,7 @@ import { pobierz } from './app.js';
 
 const $ = (id) => document.getElementById(id);
 const PRZYKLADY = [['umywalka', 'Z umywalką'], ['wanna', 'Z wanną'], ['wc', 'Z prysznicem']];
-const ZAKRES = [['plytki', 'Podłoga i ściany', PLASZCZYZNY], ['podloga', 'Tylko podłoga', ['podloga']], ['sciany', 'Tylko ściany', ['sciany', 'akcent']], ['calosc', 'Wszystko z armaturą', PLASZCZYZNY]];
+const ZAKRES = [['plytki', 'Same płytki', PLASZCZYZNY], ['podloga', 'Tylko podłoga', ['podloga']], ['sciany', 'Tylko ściany', ['sciany', 'akcent']], ['calosc', 'Płytki, meble i armatura', PLASZCZYZNY]];
 const AI = !!USTAWIENIA.AI_URL, BOK = 1536, PLIK_MAX = 25e6;
 let foto = { id: 'umywalka' }, styl = 'moje', zakres = 'plytki', trwa = false, wynikBlob = null, poUrl = null, token = '', tsId = null;
 
@@ -41,7 +41,8 @@ export function start() {
     if (p.size > PLIK_MAX) return blad('To zdjęcie jest za duże. Wybierz plik do 25 MB.');
     try { ustawFoto(await zmniejsz(p)); } catch { blad('Nie udało się otworzyć tego pliku. Wybierz zdjęcie JPG, PNG albo WebP.'); }
   });
-  $('granica').addEventListener('input', (e) => $('porownanie').style.setProperty('--x', e.target.value + '%'));
+  $('granica').addEventListener('input', granica);
+  addEventListener('resize', granica);
   $('aiForm').addEventListener('submit', (e) => { e.preventDefault(); generuj(); });
   $('pobierzWiz').addEventListener('click', () => wynikBlob && pobierz(wynikBlob, 'wizualizacja-lazienki.' + (wynikBlob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')));
   if (AI && USTAWIENIA.TURNSTILE_SITEKEY) turnstile();
@@ -58,6 +59,14 @@ async function zmniejsz(plik) {
   const c = document.createElement('canvas'); c.width = Math.round(b.width * s); c.height = Math.round(b.height * s);
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); b.close();
   return { wlasne: true, data: c.toDataURL('image/jpeg', .86), w: c.width, h: c.height };
+}
+
+/* Napis widac tylko wtedy, gdy caly lezy na swojej czesci zdjecia: linia, ktora po nim przejedzie, go chowa. */
+function granica() {
+  const b = $('porownanie'), v = $('granica').value, x = b.clientWidth * v / 100, l = $('znPrzed'), p = $('znPo');
+  b.style.setProperty('--x', v + '%');
+  l.style.visibility = x >= l.offsetLeft + l.offsetWidth ? '' : 'hidden';
+  p.style.visibility = x <= p.offsetLeft ? '' : 'hidden';
 }
 
 function ustawFoto(f) {
@@ -152,7 +161,7 @@ async function pokazWynik(blob, pl, czesci, pokaz) {
   if (poUrl) URL.revokeObjectURL(poUrl);
   poUrl = u; wynikBlob = blob;
   for (const id of ['po', 'znPrzed', 'znPo', 'granica', 'poWyniku']) $(id).hidden = false;
-  $('granica').value = 30; $('porownanie').style.setProperty('--x', '30%'); $('porownanie').classList.add('jest');
+  $('granica').value = 30; $('porownanie').classList.add('jest'); granica();
   const s = K.style.find((x) => x.id === styl), nazwy = [...new Set(czesci.map((k) => plytka(pl[k].plytka).nazwa))].join(', ');
   $('wynikTyt').textContent = s ? `${s.nazwa}.` : 'Twoje płytki.';
   $('wynikOpis').textContent = nazwy + (pokaz ? '. Tryb pokazowy: wzór nałożony na gotową wizualizację z galerii salonu.' : '.');

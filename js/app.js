@@ -17,7 +17,9 @@ const IKONY = {
 };
 
 /* ---------- konfigurator ---------- */
-let zakladka = 'podloga', widok = 'pokoj', swiatlo = 'cieple', p3d = null, brak3d = false;
+const LAZIENKI = ['wanna', 'umywalka'];
+let zakladka = 'podloga', widok = 'wanna', cieple = false, pora = false;
+const naZdjeciu = () => LAZIENKI.includes(widok);
 
 /* Lista przyciskow budowana raz na zestaw opcji: przy zmianie wyboru zostaje ten sam przycisk, wiec fokus klawiatury nie ucieka. */
 function lista(box, opcje, wybrane, zrob, klik) {
@@ -57,7 +59,7 @@ function panel() {
 
 let plaskiNr = 0;
 async function plaski() {
-  if (widok === 'pokoj') return;
+  if (naZdjeciu()) return;
   const nr = ++plaskiNr, b = $('ekran').getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(b.width * dpr), h = Math.round(b.height * dpr);
   if (!w || !h) return;
   const c = stan.plytki[zakladka], drobna = K.formaty[c.format].a < 35, m = widok === 'wzor' ? (drobna ? 1.8 : 3.4) : (drobna ? .5 : 1.1);
@@ -71,27 +73,33 @@ async function plaski() {
 function ustawWidok(w) {
   widok = w;
   for (const b of $('widoki').children) wcisniety(b, b.dataset.widok === w);
-  $('plotno3d').hidden = w !== 'pokoj';
-  $('plotnoPlaskie').hidden = w === 'pokoj';
-  $('lampa').hidden = w !== 'pokoj';
-  plaski();
+  $('plotnoFoto').hidden = $('lampa').hidden = !naZdjeciu();
+  $('plotnoPlaskie').hidden = naZdjeciu();
+  naZdjeciu() ? foto() : plaski();
 }
-function bez3d() {
-  if (brak3d) return;
-  brak3d = true; p3d = null;
-  $('widoki').querySelector('[data-widok=pokoj]').hidden = true;
-  ustawWidok('wzor');
-}
-async function uruchom3d() {
+/* Wybrane plytki na zdjeciu lazienki. Zmiany w trakcie liczenia zbieraja sie w jedna, zeby suwak i szybkie klikanie nie tworzyly kolejki. */
+let fotoTrwa = false, fotoJeszcze = false, fotoPokazane = '';
+async function foto() {
+  if (!pora || !naZdjeciu()) return;
+  if (fotoTrwa) { fotoJeszcze = true; return; }
+  fotoTrwa = true;
   try {
-    const { pokoj } = await import('./pokoj3d.js');
-    p3d = pokoj($('plotno3d'));
-    p3d.ustawSwiatlo(swiatlo); p3d.ustawWymiary(stan.wym);
-    await Promise.all(PLASZCZYZNY.map((k) => p3d.ustawPlytke(k, stan.plytki[k])));
-    if (widok === 'pokoj') $('ekranInfo').textContent = '';
-  } catch (e) { console.warn('[podglad 3D]', e); bez3d(); }
+    const { komponuj, uloz } = await import('./zdjecie.js');
+    do {
+      fotoJeszcze = false;
+      const id = widok, c = await komponuj(id, stan.plytki);
+      if (!naZdjeciu() || id !== widok) { fotoJeszcze = naZdjeciu(); continue; }
+      const p = $('plotnoFoto'), x = c.getContext('2d');
+      if (cieple) { x.globalCompositeOperation = 'multiply'; x.fillStyle = '#fff0dc'; x.fillRect(0, 0, c.width, c.height); }
+      if (fotoPokazane === id) await uloz(p.getContext('2d'), c, 320);
+      else { p.width = c.width; p.height = c.height; p.getContext('2d').drawImage(c, 0, 0); fotoPokazane = id; }
+      $('ekranInfo').textContent = '';
+    } while (fotoJeszcze);
+  } catch (e) {
+    console.warn('[podglad]', e);
+    if (fotoPokazane) dymek('Nie udało się wczytać wzoru. Wybierz go jeszcze raz.'); else $('ekranInfo').textContent = 'Nie udało się wczytać podglądu. Sprawdź połączenie i odśwież stronę.';
+  } finally { fotoTrwa = false; }
 }
-const plytka3d = (k) => p3d?.ustawPlytke(k, stan.plytki[k]).catch(() => dymek('Nie udało się wczytać wzoru. Wybierz go jeszcze raz.'));
 
 /* ---------- kalkulator ---------- */
 function kalkulator() {
@@ -131,13 +139,13 @@ function hero() {
 
 /* ---------- start ---------- */
 async function obrazPodgladu() {
-  const zr = widok === 'pokoj' && p3d ? p3d.klatka() : $('plotnoPlaskie'), s = Math.max(1, 1400 / zr.width), w = Math.round(zr.width * s), h = Math.round(zr.height * s), pas = 132;
+  const zr = naZdjeciu() ? $('plotnoFoto') : $('plotnoPlaskie'), s = Math.max(1, 1400 / zr.width), w = Math.round(zr.width * s), h = Math.round(zr.height * s), pas = 132;
   const c = el('canvas', { width: w, height: h + pas }), x = c.getContext('2d');
   x.fillStyle = '#111'; x.fillRect(0, 0, w, h + pas);
   x.drawImage(zr, 0, 0, w, h);
   x.fillStyle = '#f3bb34'; x.font = '500 30px Oswald, sans-serif'; x.fillText('SALON PŁYTEK CERAMICZNYCH TOMASZ PAWLAK', 32, h + 54);
   x.fillStyle = '#fff'; x.font = '400 24px Barlow, sans-serif';
-  x.fillText(widok === 'pokoj' ? PLASZCZYZNY.map((k) => `${NAZWY[k]}: ${plytka(stan.plytki[k].plytka).nazwa}`).join(', ') : opis(stan.plytki[zakladka]), 32, h + 98, w - 64);
+  x.fillText(naZdjeciu() ? PLASZCZYZNY.map((k) => `${NAZWY[k]}: ${plytka(stan.plytki[k].plytka).nazwa}`).join(', ') : opis(stan.plytki[zakladka]), 32, h + 98, w - 64);
   return c;
 }
 
@@ -146,30 +154,24 @@ async function init() {
   start();
   hero(); panel(); wymiary(); kalkulator();
 
-  let t3;
   sledz((co) => {
-    if (PLASZCZYZNY.includes(co)) { panel(); kalkulator(); plytka3d(co); if (co === zakladka) plaski(); }
-    if (co === 'wym') { kalkulator(); clearTimeout(t3); t3 = setTimeout(() => { if (p3d) { p3d.ustawWymiary(stan.wym); PLASZCZYZNY.forEach(plytka3d); } }, 180); }
+    if (PLASZCZYZNY.includes(co)) { panel(); kalkulator(); foto(); if (co === zakladka) plaski(); }
+    if (co === 'wym') kalkulator();
   });
   $('szer').addEventListener('input', (e) => zmien({ szer: +e.target.value }));
   $('wszedzie').addEventListener('click', () => { const c = stan.plytki[zakladka]; for (const k of PLASZCZYZNY) if (k !== zakladka) zmienPlytke(k, { ...c }); dymek('Ta sama płytka jest teraz wszędzie'); });
   $('widoki').addEventListener('click', (e) => { const w = e.target.closest('button')?.dataset.widok; if (w) ustawWidok(w); });
-  $('lampa').addEventListener('click', () => {
-    swiatlo = swiatlo === 'cieple' ? 'zimne' : 'cieple';
-    wcisniety($('lampa'), swiatlo === 'cieple'); $('lampa').lastChild.textContent = swiatlo === 'cieple' ? 'Ciepłe światło' : 'Zimne światło';
-    p3d?.ustawSwiatlo(swiatlo);
-  });
+  $('lampa').addEventListener('click', () => { cieple = !cieple; wcisniety($('lampa'), cieple); foto(); });
   $('kopiujLink').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(link()); dymek('Link do zestawienia skopiowany'); }
     catch { prompt('Skopiuj link do zestawienia:', link()); }
   });
   $('pobierzPodglad').addEventListener('click', async () => (await obrazPodgladu()).toBlob((b) => b && pobierz(b, 'plytki-salon-pawlak.png'), 'image/png'));
-  $('plotno3d').addEventListener('brak3d', bez3d);
   let tr; addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(plaski, 200); });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-tel]')) zdarzenie('tel_click'); });
 
   const raz = (id, f, m = '500px') => { const o = new IntersectionObserver((x) => { if (x.some((i) => i.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: m }); o.observe($(id)); };
-  raz('ekran', uruchom3d);
+  raz('ekran', () => { pora = true; foto(); });
   raz('dobierz', () => zdarzenie('generator_open'), '0px');
   raz('u-ciebie', () => import('./wizualizacja.js').then((m) => m.start()), '900px');
   raz('zapytaj', () => import('./zapytanie.js').then((m) => m.start()), '900px');

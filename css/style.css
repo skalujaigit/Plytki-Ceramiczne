@@ -70,10 +70,9 @@ legend{padding:0;font-weight:600;margin-bottom:10px}
 .naglowek p{max-width:60ch;font-size:18px}
 .konfig{display:grid;gap:26px}
 .podglad{min-width:0;position:sticky;top:var(--gora);z-index:10;background:var(--biel);margin-inline:-20px}
-.ekran{position:relative;height:min(44vh,92vw);min-height:250px;background:#161616;color:var(--biel);overflow:hidden}
+.ekran{position:relative;height:min(40vh,72vw);min-height:230px;background:#161616;color:var(--biel);overflow:hidden}
 .ekran canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-4px}
-#plotno3d{cursor:grab}
-#plotno3d:active{cursor:grabbing}
+#plotnoFoto{object-fit:cover}
 .ekran-info{position:absolute;inset:0;display:grid;place-items:center;color:#cfcbc4;pointer-events:none;padding:0 30px;text-align:center}
 .ekran-info:empty{display:none}
 .ekran-gora{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
@@ -81,7 +80,7 @@ legend{padding:0;font-weight:600;margin-bottom:10px}
 .segment{display:flex}
 .segment button{min-height:44px;padding:6px 13px;border:0;background:rgba(17,17,17,.86);color:var(--biel);font-size:15px}
 .segment button[aria-pressed=true]{background:var(--zloto);color:var(--czern);font-weight:600}
-.lampa{display:flex;align-items:center;gap:9px;min-height:44px;min-width:44px;justify-content:center;padding:6px 13px;border:0;background:rgba(17,17,17,.86);color:var(--biel);font-size:15px}
+.lampa{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:9px;min-height:44px;min-width:44px;justify-content:center;padding:6px 13px;border:0;background:rgba(17,17,17,.86);color:var(--biel);font-size:15px}
 .lampa i{width:16px;height:16px;border-radius:50%;background:#dce9ff}
 .lampa[aria-pressed=true] i{background:#ffc069}
 .lampa span{display:none}
@@ -274,7 +273,7 @@ caption{font:500 24px/1.2 Oswald,sans-serif;text-transform:uppercase;text-align:
   .hero-kadr{aspect-ratio:auto;min-height:0}
   .konfig{grid-template-columns:minmax(0,1.45fr) minmax(400px,1fr);gap:40px;align-items:start}
   .podglad{margin:0;top:calc(var(--gora) + 20px)}
-  .ekran{height:min(66vh,640px)}
+  .ekran{height:auto;aspect-ratio:1280/917;max-height:72vh;min-height:0}
   .podglad-dol{padding:12px 0;border:0}
   .podglad-dol p{display:block}
   .wzory{grid-template-columns:repeat(4,1fr)}

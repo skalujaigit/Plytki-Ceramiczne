@@ -1,4 +1,4 @@
-/* Katalog i rysowanie ulozonych plytek. Jedna funkcja rysuj() zasila podglad 3D, widok plaski, miniatury, zdjecia i probki dla AI. */
+/* Katalog i rysowanie ulozonych plytek. Jedna funkcja rysuj() zasila widok plaski, miniatury, zdjecia i probki dla AI. */
 export const PLASZCZYZNY = ['podloga', 'sciany', 'akcent'];
 export let K = null;
 const arkusze = new Map();
@@ -59,7 +59,7 @@ export function zTekstu(t) {
 }
 export function opis(c) {
   const p = plytka(c.plytka);
-  return `${p.nazwa}${c.druga ? ' i ' + plytka(c.druga).nazwa.toLowerCase() : ''}, ${K.formaty[c.format].nazwa}, ${K.wykonczenia[c.wyk].nazwa.toLowerCase()}, układ ${K.uklady[c.uklad].nazwa.toLowerCase()}, fuga ${K.fugi[c.fuga].nazwa.toLowerCase()} ${c.szer} mm`;
+  return `${p.nazwa}${c.druga ? ' i ' + plytka(c.druga).nazwa.toLowerCase() : ''}, ${K.formaty[c.format].nazwa}, ${K.wykonczenia[c.wyk].nazwa.toLowerCase()}, układ ${K.uklady[c.uklad].nazwa.toLowerCase()}, fuga ${K.fugi[c.fuga].nazwa.toLowerCase()} ${c.szer} mm`;
 }
 
 function los(i, j, z) {
