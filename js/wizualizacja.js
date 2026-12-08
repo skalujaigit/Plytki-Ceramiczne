@@ -1,34 +1,30 @@
 /* Wizualizacja na zdjeciu. Z adresem Workera w ustawieniach: model AI. Bez niego albo przy awarii: tryb pokazowy na gotowych lazienkach. */
-import { K, PLASZCZYZNY, zTekstu, naTekst, plytka, plotno } from './wzory.js';
-import { stan, sledz, zmienWiz } from './stan.js';
+import { K, PLASZCZYZNY, zTekstu, naTekst, opis, plytka, plotno } from './wzory.js';
+import { zmienWiz } from './stan.js';
 import { komponuj } from './zdjecie.js';
 import { USTAWIENIA, zdarzenie } from './ustawienia.js';
 import { pobierz } from './app.js';
 
 const $ = (id) => document.getElementById(id);
 const PRZYKLADY = [['umywalka', 'Z umywalką'], ['wanna', 'Z wanną'], ['wc', 'Z prysznicem']];
+const NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Ściana akcentowa' };
 const ZAKRES = [['plytki', 'Same płytki', PLASZCZYZNY], ['podloga', 'Tylko podłoga', ['podloga']], ['sciany', 'Tylko ściany', ['sciany', 'akcent']], ['calosc', 'Płytki, meble i armatura', PLASZCZYZNY]];
 const AI = !!USTAWIENIA.AI_URL, BOK = 1536, PLIK_MAX = 25e6;
-let foto = { id: 'umywalka' }, styl = 'moje', zakres = 'plytki', trwa = false, wynikBlob = null, poUrl = null, token = '', tsId = null;
+let foto = { id: 'umywalka' }, styl = K.style[0].id, zakres = 'plytki', trwa = false, wynikBlob = null, poUrl = null, token = '', tsId = null;
 
 const przycisk = (tresc, id) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.append(...tresc); return b; };
 const obrazek = (src, w = 176, h = 176) => Object.assign(new Image(w, h), { src, alt: '', loading: 'lazy' });
 const zaznacz = (box, id) => { for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.id === id)); };
 const blad = (t) => { $('aiBlad').textContent = t || ''; $('aiBlad').hidden = !t; };
-const wybranePlytki = () => { const s = K.style.find((x) => x.id === styl); return Object.fromEntries(PLASZCZYZNY.map((k) => [k, s ? zTekstu(s[k]) : stan.plytki[k]])); };
-
-function probki(b, p) { b.firstChild.replaceChildren(...PLASZCZYZNY.map((k) => obrazek(`assets/plytki/mini/${p[k].plytka}.webp`))); }
+const plytkiStylu = (s) => Object.fromEntries(PLASZCZYZNY.map((k) => [k, zTekstu(s[k])]));
+function probki(s) { const e = document.createElement('span'), p = plytkiStylu(s); e.append(...PLASZCZYZNY.map((k) => obrazek(`assets/plytki/mini/${p[k].plytka}.webp`))); return e; }
 
 export function start() {
   $('przyklady').append(...PRZYKLADY.map(([id, n]) => przycisk([obrazek(`assets/przyklady/${id}-s.webp`, 320, 240), n], id)));
   $('przyklady').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !trwa) ustawFoto({ id: b.dataset.id }); });
   const st = $('style');
-  st.append(...[{ id: 'moje', nazwa: 'Moje płytki z konfiguratora' }, ...K.style].map((s) => przycisk([document.createElement('span'), s.nazwa], s.id)));
-  const odswiez = () => { for (const b of st.children) { const s = K.style.find((x) => x.id === b.dataset.id); probki(b, s ? Object.fromEntries(PLASZCZYZNY.map((k) => [k, zTekstu(s[k])])) : stan.plytki); } };
-  odswiez();
-  sledz((co) => { if (PLASZCZYZNY.includes(co)) probki(st.firstChild, stan.plytki); });
+  st.append(...K.style.map((s) => przycisk([probki(s), s.nazwa], s.id)));
   st.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { styl = b.dataset.id; zaznacz(st, styl); } });
-  $('doWizualizacji').addEventListener('click', () => { styl = 'moje'; zaznacz(st, styl); });
   $('zakres').append(...ZAKRES.filter((z) => AI || z[0] !== 'calosc').map(([id, n]) => przycisk([n], id)));
   $('zakres').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { zakres = b.dataset.id; zaznacz($('zakres'), zakres); } });
   zaznacz(st, styl); zaznacz($('zakres'), zakres); zaznacz($('przyklady'), foto.id);
@@ -93,7 +89,7 @@ async function zapytajModel(pl, czesci, sygnal) {
   for (const k of czesci) probki_[k] = (await plotno(pl[k], 1.6, 1.6, 320)).toDataURL('image/jpeg', .8);
   const r = await fetch(USTAWIENIA.AI_URL.replace(/\/$/, '') + '/wizualizacja', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: sygnal,
-    body: JSON.stringify({ zdjecie: await daneFoto(), plytki: Object.fromEntries(czesci.map((k) => [k, naTekst(pl[k])])), probki: probki_, styl: styl === 'moje' ? null : styl, zakres, zgoda: true, turnstile: token || undefined }),
+    body: JSON.stringify({ zdjecie: await daneFoto(), plytki: Object.fromEntries(czesci.map((k) => [k, naTekst(pl[k])])), probki: probki_, styl, zakres, zgoda: true, turnstile: token || undefined }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.obraz) throw Object.assign(new Error(j.blad || 'http_' + r.status), { kod: j.blad });
@@ -132,7 +128,7 @@ async function generuj() {
   if (AI && USTAWIENIA.TURNSTILE_SITEKEY && !token) return blad('Poczekaj chwilę na sprawdzenie przeglądarki i kliknij ponownie.');
   trwa = true; $('generuj').disabled = true; $('plik').disabled = true; wyczysc();
   zdarzenie('ai_generate', { zdjecie: foto.wlasne ? 'wlasne' : foto.id, styl, zakres, tryb: AI ? 'ai' : 'pokaz' });
-  const pl = wybranePlytki(), czesci = ZAKRES.find((z) => z[0] === zakres)[2], stop = czekanie(AI);
+  const s = K.style.find((x) => x.id === styl), pl = plytkiStylu(s), czesci = ZAKRES.find((z) => z[0] === zakres)[2], stop = czekanie(AI);
   if (innerWidth < 1000) $('porownanie').scrollIntoView({ block: 'center' });
   const ab = new AbortController(), t = setTimeout(() => ab.abort(), 90000);
   try {
@@ -145,7 +141,7 @@ async function generuj() {
       const [c] = await Promise.all([komponuj(foto.id, Object.fromEntries(czesci.map((k) => [k, pl[k]]))), new Promise((r) => setTimeout(r, 700))]);
       blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', .9));
     }
-    await pokazWynik(blob, pl, czesci, pokaz);
+    await pokazWynik(blob, s, pl, czesci, pokaz);
   } catch (e) {
     blad(KOMUNIKATY[e.kod] || 'Nie udało się przygotować wizualizacji. Spróbuj ponownie albo wybierz przykładową łazienkę.');
   } finally {
@@ -154,7 +150,7 @@ async function generuj() {
   }
 }
 
-async function pokazWynik(blob, pl, czesci, pokaz) {
+async function pokazWynik(blob, s, pl, czesci, pokaz) {
   const u = URL.createObjectURL(blob), po = $('po');
   po.src = u;
   try { await po.decode(); } catch { URL.revokeObjectURL(u); throw new Error('obraz'); }
@@ -162,11 +158,11 @@ async function pokazWynik(blob, pl, czesci, pokaz) {
   poUrl = u; wynikBlob = blob;
   for (const id of ['po', 'znPrzed', 'znPo', 'granica', 'poWyniku']) $(id).hidden = false;
   $('granica').value = 30; $('porownanie').classList.add('jest'); granica();
-  const s = K.style.find((x) => x.id === styl), nazwy = [...new Set(czesci.map((k) => plytka(pl[k].plytka).nazwa))].join(', ');
-  $('wynikTyt').textContent = s ? `${s.nazwa}.` : 'Twoje płytki.';
+  const nazwy = [...new Set(czesci.map((k) => plytka(pl[k].plytka).nazwa))].join(', ');
+  $('wynikTyt').textContent = `${s.nazwa}.`;
   $('wynikOpis').textContent = nazwy + (pokaz ? '. Tryb pokazowy: wzór nałożony na gotową wizualizację z galerii salonu.' : '.');
   $('generuj').textContent = 'Wygeneruj ponownie';
   const k = Math.min(1, 640 / po.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(po.naturalWidth * k); c.height = Math.round(po.naturalHeight * k);
   c.getContext('2d').drawImage(po, 0, 0, c.width, c.height);
-  zmienWiz({ mini: c.toDataURL('image/jpeg', .75), opis: `${s ? 'Styl ' + s.nazwa : 'Płytki z konfiguratora'} (${nazwy}), ${foto.wlasne ? 'zdjęcie klienta' : 'przykładowa łazienka'}` });
+  zmienWiz({ mini: c.toDataURL('image/jpeg', .75), wiersze: [['Styl', s.nazwa], ...czesci.map((k) => [NAZWY[k], opis(pl[k])]), ['Zdjęcie', foto.wlasne ? 'własne' : 'przykładowa łazienka']] });
 }

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zobacz płytki w swojej łazience | Salon Płytek Tomasz Pawlak, Poddębice</title>
-<meta name="description" content="Dobierz płytki, policz ile paczek potrzebujesz i zobacz je w łazience. Salon Płytek Ceramicznych Tomasz Pawlak, Borysew koło Poddębic.">
+<meta name="description" content="Wgraj zdjęcie łazienki, wybierz styl i zobacz ją z nowymi płytkami. Salon Płytek Ceramicznych Tomasz Pawlak, Borysew koło Poddębic.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Zobacz płytki w swojej łazience">
-<meta property="og:description" content="Dobierz wzór, policz metry i paczki, wyślij zestawienie do salonu w Borysewie.">
+<meta property="og:description" content="Wgraj zdjęcie, wybierz styl i wyślij wizualizację do salonu w Borysewie.">
 <link rel="icon" href="assets/ikona.png" type="image/png">
 <link rel="preload" href="assets/fonts/oswald500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow400.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +18,7 @@
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<a class="pomin" href="#dobierz">Przejdź do doboru płytek</a>
+<a class="pomin" href="#u-ciebie">Przejdź do wizualizacji</a>
 
 <header class="gora">
   <div class="srodek">
@@ -27,8 +27,8 @@
       <span><b>Salon Płytek Ceramicznych</b><small>Wyposażenie łazienek Tomasz Pawlak</small></span>
     </a>
     <nav aria-label="Główne">
-      <a href="#dobierz">Dobierz płytki</a>
-      <a href="#u-ciebie">Zobacz w łazience</a>
+      <a href="#u-ciebie">Wizualizacja</a>
+      <a href="#zapytaj">Zapytaj o&nbsp;cenę</a>
       <a href="#salon">Salon</a>
     </nav>
     <a class="przycisk zloty maly" href="tel:+48507057218" data-tel>507 057 218</a>
@@ -39,10 +39,9 @@
 <section class="hero" id="start" aria-labelledby="h-start">
   <div class="hero-tekst">
     <h1 id="h-start">Zobacz płytki w&nbsp;swojej łazience</h1>
-    <p>Wybierz wzór, policz, ile paczek potrzebujesz, i&nbsp;wyślij gotowe zestawienie do salonu w&nbsp;Borysewie. Doradzamy przy płytkach od 1997 roku.</p>
+    <p>Zrób zdjęcie telefonem, wybierz styl i&nbsp;po kilkunastu sekundach zobacz nowe płytki. Wizualizację wyślesz od razu do salonu w&nbsp;Borysewie.</p>
     <div class="akcje">
-      <a class="przycisk zloty" href="#dobierz">Dobierz płytki</a>
-      <a class="przycisk obrys" href="#u-ciebie">Wgraj zdjęcie łazienki</a>
+      <a class="przycisk zloty" href="#u-ciebie">Wgraj zdjęcie łazienki</a>
     </div>
   </div>
   <div class="hero-scena">
@@ -54,83 +53,10 @@
   </div>
 </section>
 
-<section class="dobierz" id="dobierz" aria-labelledby="h-dobierz">
-  <div class="srodek naglowek">
-    <h2 id="h-dobierz">Dobierz płytki</h2>
-    <p>Ustaw osobno podłogę, ściany i&nbsp;jedną ścianę akcentową. To przykładowe wzory, pełną ekspozycję zobaczysz w&nbsp;salonie.</p>
-  </div>
-  <div class="srodek konfig">
-    <div class="podglad">
-      <div class="ekran" id="ekran">
-        <canvas id="plotnoFoto" role="img" aria-label="Łazienka z wybranymi płytkami"></canvas>
-        <canvas id="plotnoPlaskie" role="img" aria-label="Wzór wybranej powierzchni" hidden></canvas>
-        <p class="ekran-info" id="ekranInfo" role="status">Wczytuję podgląd</p>
-        <div class="ekran-gora">
-          <div class="segment" role="group" aria-label="Widok" id="widoki">
-            <button type="button" data-widok="wanna" aria-pressed="true">Z&nbsp;wanną</button>
-            <button type="button" data-widok="umywalka" aria-pressed="false">Z&nbsp;umywalką</button>
-            <button type="button" data-widok="wzor" aria-pressed="false">Wzór</button>
-            <button type="button" data-widok="zblizenie" aria-pressed="false">Z&nbsp;bliska</button>
-          </div>
-        </div>
-        <button type="button" class="lampa" id="lampa" aria-pressed="false" aria-label="Ciepłe światło"><i aria-hidden="true"></i><span>Ciepłe światło</span></button>
-      </div>
-      <div class="podglad-dol">
-        <p id="opisWyboru" aria-live="polite"></p>
-        <div>
-          <button type="button" class="link" id="pobierzPodglad">Pobierz obraz</button>
-          <button type="button" class="link" id="kopiujLink">Kopiuj link</button>
-        </div>
-      </div>
-    </div>
-
-    <form class="panel" id="panel" onsubmit="return false" aria-label="Ustawienia płytek">
-      <div class="zakladki" role="group" aria-label="Którą powierzchnię ustawiasz" id="zakladki"></div>
-      <fieldset><legend>Wzór</legend><div class="wzory" id="wzory"></div></fieldset>
-      <fieldset><legend>Format</legend><div class="chipy" id="formaty"></div></fieldset>
-      <fieldset><legend>Układ</legend><div class="chipy uklady" id="uklady"></div></fieldset>
-      <fieldset id="poleDruga" hidden><legend>Druga płytka w&nbsp;szachownicy</legend><div class="wzory male" id="druga"></div></fieldset>
-      <fieldset id="poleWyk"><legend>Wykończenie</legend><div class="chipy" id="wykonczenia"></div></fieldset>
-      <fieldset class="fuga"><legend>Fuga</legend>
-        <div class="kropki" id="fugi"></div>
-        <label class="suwak">Szerokość <output id="szerWynik">2 mm</output><input type="range" id="szer" min="1" max="5" step="1" value="2"></label>
-      </fieldset>
-      <button type="button" class="link" id="wszedzie">Użyj tej płytki na wszystkich powierzchniach</button>
-    </form>
-  </div>
-</section>
-
-<section class="policz" id="policz" aria-labelledby="h-policz">
-  <div class="srodek naglowek">
-    <h2 id="h-policz">Policz, ile płytek potrzebujesz</h2>
-    <p>Wpisz wymiary z&nbsp;miarki. Zapas na docinki dodajemy sami: 10%, a&nbsp;przy jodełce i&nbsp;karo 15%.</p>
-  </div>
-  <div class="srodek liczenie">
-    <form class="wymiary" id="wymiary" onsubmit="return false" aria-label="Wymiary łazienki">
-      <label>Długość <span class="jedn"><input name="dl" inputmode="decimal" autocomplete="off"><i>m</i></span></label>
-      <label>Szerokość <span class="jedn"><input name="sz" inputmode="decimal" autocomplete="off"><i>m</i></span></label>
-      <label>Wysokość płytek na ścianach <span class="jedn"><input name="wy" inputmode="decimal" autocomplete="off"><i>m</i></span></label>
-      <label>Liczba drzwi <span class="jedn"><input name="drzwi" inputmode="numeric" autocomplete="off"><i>szt.</i></span></label>
-      <label>Okna razem <span class="jedn"><input name="okno" inputmode="decimal" autocomplete="off"><i>m²</i></span></label>
-      <label>Podłoga pod zabudową wanny <span class="jedn"><input name="wanna" inputmode="decimal" autocomplete="off"><i>m²</i></span></label>
-      <p class="drobne">Drzwi liczymy jako 90 x 200 cm. Ściana akcentowa to jedna dłuższa ściana.</p>
-    </form>
-    <div class="wynik">
-      <table><caption class="ukryte">Powierzchnie do wyłożenia</caption><thead><tr><th scope="col">Powierzchnia</th><th scope="col">Do ułożenia</th><th scope="col">Z&nbsp;zapasem</th></tr></thead><tbody id="tabM2"></tbody></table>
-      <table class="zakup"><caption>Do zamówienia</caption><tbody id="tabZakup"></tbody></table>
-      <p class="drobne">Klej i&nbsp;fuga orientacyjnie. Liczba m² w&nbsp;paczce jest przykładowa, dokładną poda salon dla wybranej płytki.</p>
-      <div class="akcje">
-        <a class="przycisk czarny" href="#u-ciebie" id="doWizualizacji">Zobacz to w&nbsp;swojej łazience</a>
-        <a class="przycisk obrys-czarny" href="#zapytaj">Zapytaj o&nbsp;cenę i&nbsp;dostępność</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="ai" id="u-ciebie" aria-labelledby="h-ai">
   <div class="srodek naglowek">
-    <h2 id="h-ai">Zobacz to w&nbsp;swojej łazience</h2>
-    <p>Zrób zdjęcie telefonem z&nbsp;rogu pomieszczenia albo zacznij od przykładowej łazienki.</p>
+    <h2 id="h-ai">Wgraj zdjęcie i&nbsp;wybierz styl</h2>
+    <p>Zrób zdjęcie z&nbsp;rogu pomieszczenia albo zacznij od przykładowej łazienki. Płytki to przykładowe wzory, pełną ekspozycję zobaczysz w&nbsp;salonie.</p>
   </div>
   <div class="srodek ai-siatka">
     <div class="ai-scena">
@@ -159,7 +85,7 @@
         <label class="wgraj"><input type="file" id="plik" accept="image/*"><span><b>Dodaj zdjęcie łazienki</b><small>Aparat albo plik JPG, PNG, WebP</small></span></label>
         <div class="przyklady" id="przyklady"></div>
       </fieldset>
-      <fieldset><legend>Płytki</legend><div class="style" id="style"></div></fieldset>
+      <fieldset><legend>Styl</legend><div class="style" id="style"></div></fieldset>
       <fieldset><legend>Co zmienić</legend><div class="chipy" id="zakres"></div></fieldset>
       <label class="zgoda" id="zgodaZdjecie" hidden><input type="checkbox" id="zgodaZ"><span>Zgadzam się na wysłanie zdjęcia do modelu AI, który przygotuje wizualizację. Zdjęcia nie zapisujemy. Upewnij się, że nie widać na nim osób.</span></label>
       <div id="turnstile"></div>
@@ -172,14 +98,15 @@
 <section class="zapytaj" id="zapytaj" aria-labelledby="h-zapytaj">
   <div class="srodek naglowek">
     <h2 id="h-zapytaj">Zapytaj o&nbsp;cenę i&nbsp;dostępność</h2>
-    <p>Salon dostanie Twoje płytki i&nbsp;metraż, więc oddzwoni od razu z&nbsp;konkretem.</p>
+    <p>Salon zobaczy Twoją wizualizację i&nbsp;wybrane płytki, więc oddzwoni z&nbsp;konkretem.</p>
   </div>
   <div class="srodek zapytaj-siatka">
-    <aside class="zestawienie" aria-label="Twoje zestawienie">
+    <aside class="zestawienie" aria-label="Twoja wizualizacja">
       <img id="miniatura" alt="Twoja wizualizacja" hidden>
-      <h3>Twoje zestawienie</h3>
+      <h3>Twoja wizualizacja</h3>
+      <p id="bezWiz">Nie masz jeszcze wizualizacji. Zrób ją, a&nbsp;dołączymy ją do zapytania. Możesz też napisać bez niej.</p>
       <dl id="zestawienie"></dl>
-      <a class="link" href="#dobierz">Zmień płytki</a>
+      <a class="link" href="#u-ciebie" id="doGeneratora">Zrób wizualizację</a>
     </aside>
     <div>
       <form id="lead" novalidate>
@@ -192,7 +119,7 @@
           <label><input type="radio" name="termin" value="1-3 miesiące" checked><span>Za 1-3 miesiące</span></label>
           <label><input type="radio" name="termin" value="później"><span>Później</span></label>
         </div></fieldset>
-        <label class="caly"><span>Wiadomość <small>(nieobowiązkowo)</small></span><textarea name="wiadomosc" rows="3" maxlength="1000"></textarea></label>
+        <label class="caly"><span>Wiadomość <small>(np. ile metrów łazienki)</small></span><textarea name="wiadomosc" rows="3" maxlength="1000"></textarea></label>
         <label class="pulapka" aria-hidden="true">Strona www <input name="www" tabindex="-1" autocomplete="off"></label>
         <label class="zgoda caly"><input type="checkbox" name="zgoda" required><span>Zgadzam się na kontakt w&nbsp;sprawie tego zapytania. Administratorem danych jest PPHU Tomasz Pawlak, Borysew 22C, 99-200 Poddębice. Dane służą tylko do odpowiedzi i&nbsp;możesz poprosić o&nbsp;ich usunięcie.</span></label>
         <p class="blad caly" id="leadBlad" role="alert" hidden></p>

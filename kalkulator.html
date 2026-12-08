@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator płytek | Salon Płytek Tomasz Pawlak, Poddębice</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/ikona.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/kalkulator-strona.js"></script>
+</head>
+<body>
+<header class="gora">
+  <div class="srodek">
+    <a class="marka" href="index.html">
+      <img src="assets/znak.webp" width="44" height="44" alt="">
+      <span><b>Salon Płytek Ceramicznych</b><small>Wyposażenie łazienek Tomasz Pawlak</small></span>
+    </a>
+  </div>
+</header>
+<main>
+<section class="policz" id="policz" aria-labelledby="h-policz">
+  <div class="srodek naglowek">
+    <h1 id="h-policz">Policz, ile płytek potrzebujesz</h1>
+    <p>Wpisz wymiary z&nbsp;miarki. Zapas na docinki dodajemy sami: 10%, a&nbsp;przy jodełce i&nbsp;karo 15%.</p>
+  </div>
+  <div class="srodek styl-kalk"><h2>Styl płytek</h2><div class="chipy" id="styl"></div></div>
+  <div class="srodek liczenie">
+    <form class="wymiary" id="wymiary" onsubmit="return false" aria-label="Wymiary łazienki">
+      <label>Długość <span class="jedn"><input name="dl" inputmode="decimal" autocomplete="off"><i>m</i></span></label>
+      <label>Szerokość <span class="jedn"><input name="sz" inputmode="decimal" autocomplete="off"><i>m</i></span></label>
+      <label>Wysokość płytek na ścianach <span class="jedn"><input name="wy" inputmode="decimal" autocomplete="off"><i>m</i></span></label>
+      <label>Liczba drzwi <span class="jedn"><input name="drzwi" inputmode="numeric" autocomplete="off"><i>szt.</i></span></label>
+      <label>Okna razem <span class="jedn"><input name="okno" inputmode="decimal" autocomplete="off"><i>m²</i></span></label>
+      <label>Podłoga pod zabudową wanny <span class="jedn"><input name="wanna" inputmode="decimal" autocomplete="off"><i>m²</i></span></label>
+      <p class="drobne">Drzwi liczymy jako 90 x 200 cm. Ściana akcentowa to jedna dłuższa ściana.</p>
+    </form>
+    <div class="wynik">
+      <table><caption class="ukryte">Powierzchnie do wyłożenia</caption><thead><tr><th scope="col">Powierzchnia</th><th scope="col">Do ułożenia</th><th scope="col">Z&nbsp;zapasem</th></tr></thead><tbody id="tabM2"></tbody></table>
+      <table class="zakup"><caption>Do zamówienia</caption><tbody id="tabZakup"></tbody></table>
+      <p class="drobne">Klej i&nbsp;fuga orientacyjnie. Liczba m² w&nbsp;paczce jest przykładowa, dokładną poda salon dla wybranej płytki.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="stopka"><div class="srodek"><p>Demo przygotowane przez <a href="https://skaluj.ai" rel="noopener">skaluj.ai</a></p></div></footer>
+</body>
+</html>

@@ -1,13 +1,14 @@
-/* Zapytanie do salonu: formularz z gotowa konfiguracja, metrazem i miniatura wizualizacji. */
-import { stan, sledz, zestawienie, link, wynik } from './stan.js';
+/* Zapytanie do salonu: formularz z dolaczona wizualizacja i lista plytek. */
+import { stan, sledz } from './stan.js';
 import { USTAWIENIA, zdarzenie } from './ustawienia.js';
 
 const $ = (id) => document.getElementById(id);
 const pole = (t, txt) => Object.assign(document.createElement(t), { textContent: txt });
 
 function podsumuj() {
-  $('zestawienie').replaceChildren(...zestawienie().map(([a, b]) => { const d = document.createElement('div'); d.append(pole('dt', a), pole('dd', b)); return d; }));
-  const m = $('miniatura'); m.hidden = !stan.wiz;
+  $('zestawienie').replaceChildren(...(stan.wiz?.wiersze || []).map(([a, b]) => { const d = document.createElement('div'); d.append(pole('dt', a), pole('dd', b)); return d; }));
+  const m = $('miniatura'); m.hidden = !stan.wiz; $('bezWiz').hidden = !!stan.wiz;
+  $('doGeneratora').textContent = stan.wiz ? 'Zmień wizualizację' : 'Zrób wizualizację';
   if (stan.wiz) m.src = stan.wiz.mini;
 }
 
@@ -34,10 +35,9 @@ export function start() {
     if (zle.length) return zle[0][0].focus();
     if (guzik.disabled) return;
     guzik.disabled = true; guzik.textContent = 'Wysyłam';
-    const w = wynik();
     const dane = {
       imie: f.imie.value.trim(), telefon: f.telefon.value.trim(), email: f.email.value.trim(), miejscowosc: f.miejscowosc.value.trim(), termin: f.termin.value, wiadomosc: f.wiadomosc.value.trim(), zgoda: true,
-      zestawienie: zestawienie().map(([a, c]) => `${a}: ${c}`).join('\n'), metraz_m2: w.suma, link: link(), miniatura: stan.wiz?.mini || '', zrodlo: 'demo-generator', wyslano: new Date().toISOString(),
+      plytki: (stan.wiz?.wiersze || []).map(([a, c]) => `${a}: ${c}`).join('\n'), miniatura: stan.wiz?.mini || '', zrodlo: 'demo-generator', wyslano: new Date().toISOString(),
     };
     try {
       // puste pole "www" wypelniaja tylko boty
@@ -45,7 +45,7 @@ export function start() {
         const r = await fetch(USTAWIENIA.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dane) });
         if (!r.ok) throw new Error('http ' + r.status);
       }
-      zdarzenie('lead_submit', { metraz: w.suma, wizualizacja: !!stan.wiz });
+      zdarzenie('lead_submit', { wizualizacja: !!stan.wiz });
       $('demoInfo').hidden = !!USTAWIENIA.WEBHOOK_URL;
       f.hidden = true; $('dzieki').hidden = false; $('dzieki').focus(); $('dzieki').scrollIntoView({ block: 'center' });
       f.reset();

@@ -1,6 +1,6 @@
 # Demo dla Salonu Płytek Ceramicznych Tomasz Pawlak
 
-Strona, na której klient dobiera płytki, liczy paczki, ogląda je w łazience i wysyła zapytanie do salonu. Zwykły HTML, CSS i moduły JS, bez budowania. Model AI działa przez osobny Cloudflare Worker.
+Strona, na której klient wgrywa zdjęcie łazienki, wybiera styl, ogląda ją z nowymi płytkami i wysyła zapytanie do salonu. Zwykły HTML, CSS i moduły JS, bez budowania. Model AI działa przez osobny Cloudflare Worker.
 
 - `index.html`: demo dla klienta salonu
 - `dla-salonu.html`: krótka strona dla właściciela (co zyskuje salon)
@@ -13,7 +13,7 @@ Obie strony mają `noindex`, bo to demo.
 python -m http.server 5175
 ```
 
-Potem otwórz http://localhost:5175. Testy kalkulatora: `node tools/test-kalkulator.mjs`.
+Potem otwórz http://localhost:5175.
 
 ## Ustawienia: `js/ustawienia.js`
 
@@ -23,7 +23,7 @@ Potem otwórz http://localhost:5175. Testy kalkulatora: `node tools/test-kalkula
 | `WEBHOOK_URL` | dokąd trafia zapytanie (Make, CRM) | formularz niczego nie wysyła i mówi o tym klientowi |
 | `TURNSTILE_SITEKEY` | publiczny klucz Turnstile | bez Turnstile, zostają limity na IP |
 
-Webhook musi przyjmować `POST` z JSON-em i pozwalać na CORS z adresu strony. Zdarzenia `generator_open`, `config_change`, `ai_generate`, `lead_submit`, `tel_click` trafiają do `dataLayer`; GA4 albo piksel podpina się w funkcji `zdarzenie()`.
+Webhook musi przyjmować `POST` z JSON-em i pozwalać na CORS z adresu strony. Zdarzenia `generator_open`, `ai_generate`, `lead_submit`, `tel_click` trafiają do `dataLayer`; GA4 albo piksel podpina się w funkcji `zdarzenie()`.
 
 ## Model AI
 
@@ -46,13 +46,13 @@ Worker nie zapisuje zdjęć. Zdjęcie idzie do dostawcy modelu przez OpenRouter 
 
 ## Podmiana płytek na asortyment salonu
 
-Wszystko jest w `data/plytki.json`. Nowa płytka wymaga:
+Wszystko jest w `data/plytki.json`. Style w generatorze to lista `style`: każdy wskazuje płytkę na podłogę, ściany i ścianę akcentową. Nowa płytka wymaga:
 
 1. arkusza `assets/plytki/<arkusz>.webp`, 1280 x 1280 px, który pokazuje 1,6 x 1,6 m materiału,
 2. miniatury `assets/plytki/mini/<id>.webp`,
 3. wpisu w `plytki` (pole `en` to opis dla modelu AI),
 4. ponownego wdrożenia Workera, bo korzysta z tego samego katalogu.
 
-Obecne wzory są przykładowe i wygenerowane kodem (`tools/tekstury.py`). Liczba m² w paczce (`paczka`) i zużycie kleju też są przykładowe: przed wdrożeniem potrzebne są dane z salonu.
+Obecne wzory są przykładowe i wygenerowane kodem (`tools/tekstury.py`). Przed wdrożeniem potrzebne są zdjęcia i formaty płytek z salonu.
 
 Łazienki w trybie pokazowym to wizualizacje z galerii salonu. Maski i perspektywę tworzy `tools/maski.py`.
