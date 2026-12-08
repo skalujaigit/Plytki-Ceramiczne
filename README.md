@@ -17,6 +17,16 @@ python -m http.server 5175
 
 Potem otwórz http://localhost:5175.
 
+## Publikacja
+
+GitHub Pages publikuje gałąź `main`. Przed każdym commitem ze zmianą w `css`, `js` albo `data` uruchom:
+
+```
+python tools/wersja.py
+```
+
+Skrypt zmienia numer wersji w adresach plików. Bez tego przeglądarka przez 10 minut może połączyć nową stronę ze starym wyglądem i strona się rozjedzie.
+
 ## Ustawienia: `js/ustawienia.js`
 
 | Pole | Co robi | Gdy puste |
