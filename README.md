@@ -21,7 +21,7 @@ Potem otwórz http://localhost:5175.
 
 | Pole | Co robi | Gdy puste |
 |---|---|---|
-| `AI_URL` | adres Workera z modelem AI | tryb pokazowy: płytki nakładane w przeglądarce na trzy gotowe łazienki, własne zdjęcie wyłączone |
+| `AI_URL` | adres Workera z modelem AI | oba generatory wyłączone |
 | `WEBHOOK_URL` | dokąd trafia zapytanie (Make, CRM) | formularz niczego nie wysyła i mówi o tym klientowi |
 | `TURNSTILE_SITEKEY` | publiczny klucz Turnstile | bez Turnstile, zostają limity na IP |
 
@@ -63,4 +63,4 @@ Wszystko jest w `data/plytki.json`. Style w generatorze to lista `style`: każdy
 
 Obecne wzory są przykładowe i wygenerowane kodem (`tools/tekstury.py`). Przed wdrożeniem potrzebne są zdjęcia i formaty płytek z salonu.
 
-Łazienki w trybie pokazowym to wizualizacje z galerii salonu. Maski i perspektywę tworzy `tools/maski.py`.
+Przykładowe łazienki w generatorze ze zdjęć to wizualizacje z galerii salonu. Obrazy w `assets/wnetrza` pochodzą z generatora wnętrz.

@@ -67,7 +67,7 @@ async function zrob() {
   if (!USTAWIENIA.AI_URL) return blad('Generator wnętrz jest wyłączony w tej wersji demo.');
   zajete(true);
   zdarzenie('ai_generate', { tryb: 'wnetrze', ...wybor });
-  const w = { ...wybor }, stop = czekanie(true, 'Urządzamy wnętrze', 22);
+  const w = { ...wybor }, stop = czekanie('Urządzamy wnętrze', 22);
   if (innerWidth < 1000) $('kadrGlowny').scrollIntoView({ block: 'center' });
   try {
     const blob = await kadr('ogolne', w, pl), { data } = await zmniejsz(blob);

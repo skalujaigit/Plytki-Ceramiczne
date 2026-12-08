@@ -1,7 +1,6 @@
-/* Wizualizacja na zdjeciu. Z adresem Workera w ustawieniach: model AI. Bez niego albo przy awarii: tryb pokazowy na gotowych lazienkach. */
+/* Wizualizacja na zdjeciu klienta albo na przykladowej lazience. Obraz robi model AI przez Workera. */
 import { K, PLASZCZYZNY, naTekst, opis, plytka, plotno } from './wzory.js';
 import { zmienWiz } from './stan.js';
-import { komponuj } from './zdjecie.js';
 import { USTAWIENIA, zdarzenie } from './ustawienia.js';
 import { $, pobierz, przycisk, obrazek, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js';
 
@@ -18,7 +17,7 @@ export function start() {
   const st = $('style');
   st.append(...K.style.map((s) => przycisk([probki(s), s.nazwa], s.id)));
   st.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { styl = b.dataset.id; zaznacz(st, styl); } });
-  $('zakres').append(...ZAKRES.filter((z) => AI || z[0] !== 'calosc').map(([id, n]) => przycisk([n], id)));
+  $('zakres').append(...ZAKRES.map(([id, n]) => przycisk([n], id)));
   $('zakres').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { zakres = b.dataset.id; zaznacz($('zakres'), zakres); } });
   zaznacz(st, styl); zaznacz($('zakres'), zakres); zaznacz($('przyklady'), foto.id);
 
@@ -77,34 +76,25 @@ async function zapytajModel(pl, czesci, sygnal) {
 async function generuj() {
   if (trwa) return;
   blad('');
-  if (foto.wlasne && !AI) return blad('Wizualizacja na własnym zdjęciu jest jeszcze wyłączona w tej wersji demo. Wybierz jedną z przykładowych łazienek powyżej.');
+  if (!AI) return blad('Generator jest wyłączony w tej wersji demo.');
   if (foto.wlasne && !$('zgodaZ').checked) { $('zgodaZ').focus(); return blad('Zaznacz zgodę na wysłanie zdjęcia.'); }
   if (AI && USTAWIENIA.TURNSTILE_SITEKEY && !token) return blad('Poczekaj chwilę na sprawdzenie przeglądarki i kliknij ponownie.');
   trwa = true; $('generuj').disabled = true; $('plik').disabled = true; wyczysc();
-  zdarzenie('ai_generate', { zdjecie: foto.wlasne ? 'wlasne' : foto.id, styl, zakres, tryb: AI ? 'ai' : 'pokaz' });
-  const s = K.style.find((x) => x.id === styl), pl = plytkiStylu(s), czesci = ZAKRES.find((z) => z[0] === zakres)[2], stop = czekanie(AI, foto.wlasne ? 'Układamy płytki na Twoim zdjęciu' : 'Układamy płytki na zdjęciu');
+  zdarzenie('ai_generate', { zdjecie: foto.wlasne ? 'wlasne' : foto.id, styl, zakres, tryb: 'zdjecie' });
+  const s = K.style.find((x) => x.id === styl), pl = plytkiStylu(s), czesci = ZAKRES.find((z) => z[0] === zakres)[2], stop = czekanie(foto.wlasne ? 'Układamy płytki na Twoim zdjęciu' : 'Układamy płytki na zdjęciu');
   if (innerWidth < 1000) $('porownanie').scrollIntoView({ block: 'center' });
   const ab = new AbortController(), t = setTimeout(() => ab.abort(), 90000);
   try {
-    let blob, pokaz = !AI;
-    if (AI) {
-      try { blob = await zapytajModel(pl, czesci, ab.signal); }
-      catch (e) { if (foto.wlasne) throw e; console.warn('[wizualizacja]', e.message); pokaz = true; }
-    }
-    if (pokaz) {
-      const [c] = await Promise.all([komponuj(foto.id, Object.fromEntries(czesci.map((k) => [k, pl[k]]))), new Promise((r) => setTimeout(r, 700))]);
-      blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', .9));
-    }
-    await pokazWynik(blob, s, pl, czesci, pokaz);
+    await pokazWynik(await zapytajModel(pl, czesci, ab.signal), s, pl, czesci);
   } catch (e) {
-    blad(KOMUNIKATY[e.kod] || 'Nie udało się przygotować wizualizacji. Spróbuj ponownie albo wybierz przykładową łazienkę.');
+    blad(KOMUNIKATY[e.kod] || 'Nie udało się przygotować wizualizacji. Spróbuj ponownie.');
   } finally {
     clearTimeout(t); stop(); trwa = false; $('generuj').disabled = false; $('plik').disabled = false;
     if (tsId !== null) { token = ''; window.turnstile.reset(tsId); }
   }
 }
 
-async function pokazWynik(blob, s, pl, czesci, pokaz) {
+async function pokazWynik(blob, s, pl, czesci) {
   const u = URL.createObjectURL(blob), po = $('po');
   po.src = u;
   try { await po.decode(); } catch { URL.revokeObjectURL(u); throw new Error('obraz'); }
@@ -114,7 +104,7 @@ async function pokazWynik(blob, s, pl, czesci, pokaz) {
   $('granica').value = 30; $('porownanie').classList.add('jest'); granica();
   const nazwy = [...new Set(czesci.map((k) => plytka(pl[k].plytka).nazwa))].join(', ');
   $('wynikTyt').textContent = `${s.nazwa}.`;
-  $('wynikOpis').textContent = nazwy + (pokaz ? '. Tryb pokazowy: wzór nałożony na gotową wizualizację z galerii salonu.' : '.');
+  $('wynikOpis').textContent = nazwy + '.';
   $('generuj').textContent = 'Wygeneruj ponownie';
   const k = Math.min(1, 640 / po.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(po.naturalWidth * k); c.height = Math.round(po.naturalHeight * k);
   c.getContext('2d').drawImage(po, 0, 0, c.width, c.height);

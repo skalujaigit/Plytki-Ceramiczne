@@ -22,16 +22,16 @@ export async function zmniejsz(plik, BOK = 1536) {
 }
 
 /* Okno oczekiwania: kafle ukladaja sie na zdjeciu w tempie odliczania. */
-export function czekanie(model, opisCzekania, PLAN = 15) {
+export function czekanie(opisCzekania, PLAN = 15) {
   if (!$('kafle').children.length) $('kafle').append(...Array.from({ length: 40 }, () => document.createElement('i')));
   const k = [...$('kafle').children], t0 = Date.now();
   $('czekaj').hidden = false;
-  $('czekajModel').textContent = model ? 'Model generacyjny w wersji demo' : '';
+  $('czekajModel').textContent = 'Model generacyjny w wersji demo';
   $('czekajOpis').textContent = opisCzekania;
   const krok = () => {
-    const s = (Date.now() - t0) / 1000, ile = model ? (1 - Math.exp(-s / PLAN * 2)) * 40 : 40;
+    const s = (Date.now() - t0) / 1000, ile = (1 - Math.exp(-s / PLAN * 2)) * 40;
     k.forEach((x, i) => x.classList.toggle('jest', ((i * 17) % 40) < ile));
-    $('czekajCzas').textContent = !model ? '' : s < PLAN ? `Około ${Math.ceil(PLAN - s)} s` : 'Jeszcze chwila';
+    $('czekajCzas').textContent = s < PLAN ? `Około ${Math.ceil(PLAN - s)} s` : 'Jeszcze chwila';
   };
   krok();
   const t = setInterval(krok, 250);
