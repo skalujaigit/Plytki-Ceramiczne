@@ -10,7 +10,7 @@
     "ALLOWED_ORIGINS": "https://skalujaigit.github.io,http://localhost:5175",
     // pierwszy model, potem zapasowy
     "MODELE": "google/gemini-nano-banana-2.1,google/gemini-3.1-flash-image",
-    "LIMIT_IP": "30",
+    "LIMIT_IP": "100",
     "LIMIT_DZIEN": "120"
   },
   "ratelimits": [{ "name": "MINUTA", "namespace_id": "2101", "simple": { "limit": 10, "period": 60 } }],
