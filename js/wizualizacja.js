@@ -1,8 +1,8 @@
 /* Wizualizacja na zdjeciu klienta albo na przykladowej lazience. Obraz robi model AI przez Workera. */
-import { K, PLASZCZYZNY, naTekst, opis, plytka, plotno } from './wzory.js?v=89a7bbf3';
-import { zmienWiz } from './stan.js?v=89a7bbf3';
-import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=89a7bbf3';
-import { $, pobierz, przycisk, obrazek, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=89a7bbf3';
+import { K, PLASZCZYZNY, naTekst, opis, plytka, plotno } from './wzory.js?v=e49120d3';
+import { zmienWiz } from './stan.js?v=e49120d3';
+import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=e49120d3';
+import { $, pobierz, przycisk, obrazek, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=e49120d3';
 
 const PRZYKLADY = [['umywalka', 'Z umywalką'], ['wanna', 'Z wanną'], ['wc', 'Z prysznicem']];
 const NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Ściana akcentowa' };

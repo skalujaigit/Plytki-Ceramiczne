@@ -52,8 +52,8 @@ legend{padding:0;font-weight:600;margin-bottom:10px}
 .gora nav a{text-decoration:none;padding:10px 0}
 .gora nav a:hover{color:var(--zloto)}
 
-.hero{background:var(--czern);color:var(--biel);display:grid}
-.hero-tekst{padding:30px 20px 26px;display:grid;gap:18px;align-content:center}
+.hero{background:var(--czern);color:var(--biel);display:grid;padding:0 20px 24px}
+.hero-tekst{padding:30px 0 26px;display:grid;gap:18px;align-content:center}
 .hero h1{font-size:clamp(38px,10.4vw,48px);line-height:1.1}
 .hero-tekst p{color:#dedad3;max-width:34em}
 .hero-scena{position:relative;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:3px}
@@ -257,11 +257,11 @@ caption{font:500 24px/1.2 Oswald,sans-serif;text-transform:uppercase;text-align:
   .marka img{width:46px;height:46px}
   .marka b{font-size:20px}
   .policz,.ai,.zapytaj{padding:96px 0}
-  .hero{grid-template-columns:minmax(440px,38fr) 62fr;height:calc(100vh - var(--gora));min-height:560px;max-height:860px}
-  .hero-tekst{padding:40px 48px 40px max(20px,calc((100vw - 1280px)/2));gap:26px}
+  .hero{padding:24px max(20px,calc((100% - 1280px)/2));grid-template-columns:minmax(380px,33fr) 67fr;gap:40px;height:calc(100vh - var(--gora));min-height:560px;max-height:860px}
+  .hero-tekst{padding:0;gap:26px}
   .hero h1{font-size:clamp(46px,4.9vw,74px)}
   .hero-tekst p{font-size:19px}
-  .hero-scena{min-height:0;grid-template-rows:minmax(0,1fr)}
+  .hero-scena{min-height:0;width:100%;height:100%;max-height:740px;align-self:center;grid-template-rows:minmax(0,1fr)}
   .ai-siatka{grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:40px;align-items:start}
   .ai-scena{position:sticky;top:calc(var(--gora) + 20px)}
   .porownanie{margin:0}

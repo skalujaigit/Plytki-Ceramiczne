@@ -1,8 +1,8 @@
 /* Generator wnetrz: jedno zdjecie od zera, potem kolejne kadry tego samego pomieszczenia i inne odslony kolorystyczne. */
-import { wczytajKatalog, K, PLASZCZYZNY, naTekst, opis, plotno } from './wzory.js?v=89a7bbf3';
-import { zmienWiz } from './stan.js?v=89a7bbf3';
-import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=89a7bbf3';
-import { $, pobierz, przycisk, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=89a7bbf3';
+import { wczytajKatalog, K, PLASZCZYZNY, naTekst, opis, plotno } from './wzory.js?v=e49120d3';
+import { zmienWiz } from './stan.js?v=e49120d3';
+import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=e49120d3';
+import { $, pobierz, przycisk, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=e49120d3';
 
 const NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Akcent' };
 const BLEDY = { ...KOMUNIKATY, zdjecie: 'Tego zdjęcia płytki nie da się użyć. Wybierz inne, najlepiej JPG zrobione na wprost.', odmowa: 'Nie udało się przygotować tego wnętrza. Spróbuj ponownie.' };
@@ -106,7 +106,7 @@ function chipy(id, lista, pole) {
 }
 
 async function start() {
-  try { [S] = await Promise.all([fetch('data/studio.json?v=89a7bbf3').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), wczytajKatalog()]); }
+  try { [S] = await Promise.all([fetch('data/studio.json?v=e49120d3').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), wczytajKatalog()]); }
   catch { return blad('Nie udało się wczytać generatora. Odśwież stronę.'); }
   chipy('pomieszczenia', S.pomieszczenia, 'pomieszczenie'); chipy('widoki', S.widoki, 'widok'); chipy('swiatla', S.swiatla, 'swiatlo');
   const st = $('style'), ikona = document.createElement('span'); ikona.className = 'plus'; ikona.textContent = '+';

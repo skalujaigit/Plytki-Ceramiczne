@@ -5,7 +5,7 @@ const arkusze = new Map();
 
 export async function wczytajKatalog() {
   if (!K) {
-    const r = await fetch('data/plytki.json?v=89a7bbf3');
+    const r = await fetch('data/plytki.json?v=e49120d3');
     if (!r.ok) throw new Error('katalog ' + r.status);
     K = await r.json();
   }
