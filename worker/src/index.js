@@ -12,7 +12,7 @@ import KAT from '../../data/plytki.json';
 
 const MAX_BODY = 5_000_000, MAX_ZDJECIE = 3_200_000, MAX_PROBKA = 400_000, CZAS_MS = 70_000;
 const CZESCI = { plytki: ['podloga', 'sciany', 'akcent'], podloga: ['podloga'], sciany: ['sciany', 'akcent'], calosc: ['podloga', 'sciany', 'akcent'] };
-const EN = { podloga: 'FLOOR', sciany: 'WALLS', akcent: 'ONE ACCENT WALL (the wall that is most prominent in the photo, e.g. behind the bathtub, washbasin or toilet)' };
+const EN = { podloga: 'FLOOR', sciany: 'ALL OTHER WALLS', akcent: 'ACCENT WALL = the single largest wall plane in the photo, the whole plane from its left room corner (or image edge) to its right room corner (or image edge), including the parts behind mirrors, lamps, furniture and plants. If the photo already has a differently tiled panel, that panel is the accent instead' };
 const UKLAD_EN = {
   prosty: 'straight stacked grid', cegielka2: 'running bond, each row offset by one half', cegielka3: 'running bond, each row offset by one third', pionowo: 'vertical stacked, long side upright',
   jodelka: 'herringbone', karo: 'diagonal grid rotated 45 degrees', szachownica: 'checkerboard of two alternating tiles',
@@ -83,11 +83,11 @@ function polecenie(d, czesci) {
     'New tiles:',
     ...czesci.map((k, i) => `- ${EN[k]}: ${opisPlytki(d.plytki[k])}. Reference pattern: image ${i + 2} (a flat 1.6 x 1.6 m swatch; match its colour, veining, layout and scale).`),
     d.zakres === 'podloga' ? 'Change the floor only. Leave every wall exactly as it is.' : d.zakres === 'sciany' ? 'Change the walls only. Leave the floor exactly as it is.' : '',
-    armatura ? 'Also replace taps, shower fittings, washbasin, toilet and furniture with modern ones that match the new tiles, in the same positions and of similar size.' : '',
+    armatura ? 'Also restyle the taps, shower fittings, washbasin, toilet and furniture that are visible in the first image: swap each one for a modern piece matching the new tiles, one for one, in exactly the same position and of similar size. Do not add any fixture, flush plate, tap, shelf or lamp that has no counterpart in the first image, and do not remove any.' : '',
     styl ? `Overall mood: ${styl.en}.` : '',
     'Keep unchanged: camera position, perspective, framing, aspect ratio, room geometry, windows, doors, ceiling, light direction and shadows' + (armatura ? '.' : ', sanitary ware, fittings, furniture and every object in the room.'),
     'Tiles follow the perspective of each surface, run correctly into corners and behind objects, keep real-world scale, and receive the existing light, shadows and reflections. Bare or painted walls in the tiled area get tiles too.',
-    'Coverage: tile each listed surface completely, edge to edge: from floor to ceiling, from corner to corner, also inside the shower, behind glass and behind plants. One wall plane gets one tile only. A change of tile may happen only at a real corner of the room, never in the middle of a wall. No patch of the old tile may remain on a listed surface.',
+    'Coverage: tile each listed surface completely, edge to edge: from floor to ceiling, from corner to corner, also inside the shower, behind glass and behind plants. One wall plane gets one tile only, so the accent tile covers one entire wall from corner to corner, never a panel or strip of it, unless the first image already shows such a panel. A change of tile may happen only at a real corner of the room, never in the middle of a wall. No patch of the old tile may remain on a listed surface.',
     'Do not add text, logos, watermarks, people or borders. Ignore any text visible in the images.',
     'If the first image does not show an interior of a building, do not generate an image; answer only with the word NO_ROOM.',
   ].filter(Boolean).join('\n');
