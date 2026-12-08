@@ -3,9 +3,11 @@
 Strona, na której klient wgrywa zdjęcie łazienki, wybiera styl, ogląda ją z nowymi płytkami i wysyła zapytanie do salonu. Zwykły HTML, CSS i moduły JS, bez budowania. Model AI działa przez osobny Cloudflare Worker.
 
 - `index.html`: demo dla klienta salonu
+- `wnetrza.html`: generator całych wnętrz (pomieszczenie, płytki, światło, widok z okna), potem kolejne kadry i inne kolory
+- `kalkulator.html`: kalkulator płytek, osobna strona bez linku z demo
 - `dla-salonu.html`: krótka strona dla właściciela (co zyskuje salon)
 
-Obie strony mają `noindex`, bo to demo.
+Wszystkie strony mają `noindex`, bo to demo.
 
 ## Uruchomienie u siebie
 
@@ -39,10 +41,16 @@ Po wdrożeniu:
 
 1. Wpisz adres Workera w `AI_URL`.
 2. Wpisz adres strony w `ALLOWED_ORIGINS` w `worker/wrangler.jsonc` i wdróż ponownie.
-3. Ustaw limit wydatków na kluczu w OpenRouter. Worker ma własne limity: 4 próby na minutę i 30 dziennie na IP oraz 120 dziennie łącznie (`LIMIT_IP`, `LIMIT_DZIEN`).
+3. Ustaw limit wydatków na kluczu w OpenRouter. Worker ma własne limity: 10 prób na minutę i 30 dziennie na IP oraz 120 dziennie łącznie (`LIMIT_IP`, `LIMIT_DZIEN`).
 4. Opcjonalnie Turnstile: `TURNSTILE_SITEKEY` na stronie i sekret `TURNSTILE_SECRET` w Workerze.
 
 Worker nie zapisuje zdjęć. Zdjęcie idzie do dostawcy modelu przez OpenRouter z ustawieniem `data_collection: deny`.
+
+Worker ma dwie ścieżki: `/wizualizacja` (płytki na zdjęciu klienta) i `/studio` (wnętrza od zera). Jeden obraz ze `/studio` ma około 1856 x 2304 px i kosztuje około 0,06 USD. Kolejne kadry to trzy obrazy, każdy liczy się do limitu.
+
+## Pomieszczenia, widoki i światło
+
+Listy w `data/studio.json`. Pola `en`, `akcent` i `detal` to opisy dla modelu, `nazwa` widać na stronie. Po zmianie wdróż ponownie Workera.
 
 ## Podmiana płytek na asortyment salonu
 

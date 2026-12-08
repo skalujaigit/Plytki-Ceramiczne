@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaprojektuj wnętrze z płytkami | Salon Płytek Tomasz Pawlak, Poddębice</title>
+<meta name="description" content="Wybierz pomieszczenie, płytki, światło i widok z okna. Zobacz gotowe wnętrze w kilku kadrach i wersjach kolorystycznych.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/ikona.png" type="image/png">
+<link rel="preload" href="assets/fonts/oswald500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/wnetrza.js"></script>
+</head>
+<body>
+<a class="pomin" href="#wnetrza">Przejdź do generatora</a>
+<header class="gora">
+  <div class="srodek">
+    <a class="marka" href="index.html" aria-label="Salon Płytek Ceramicznych Tomasz Pawlak, strona główna">
+      <img src="assets/znak.webp" width="44" height="44" alt="">
+      <span><b>Salon Płytek Ceramicznych</b><small>Wyposażenie łazienek Tomasz Pawlak</small></span>
+    </a>
+    <nav aria-label="Główne">
+      <a href="index.html#u-ciebie">Twoje zdjęcie</a>
+      <a href="wnetrza.html" aria-current="page">Nowe wnętrze</a>
+      <a href="index.html#zapytaj">Zapytaj o&nbsp;cenę</a>
+      <a href="index.html#salon">Salon</a>
+    </nav>
+    <a class="przycisk zloty maly" href="tel:+48507057218" data-tel>507 057 218</a>
+  </div>
+</header>
+<main>
+<section class="ai wnetrza" id="wnetrza" aria-labelledby="h-wn">
+  <div class="srodek naglowek">
+    <h1 id="h-wn">Zaprojektuj wnętrze z&nbsp;płytkami</h1>
+    <p>Nie masz zdjęcia? Wybierz pomieszczenie, płytki, światło i&nbsp;widok z&nbsp;okna. Potem obejrzysz to samo wnętrze z&nbsp;innych stron i&nbsp;w&nbsp;innych kolorach.</p>
+  </div>
+  <div class="srodek ai-siatka">
+    <div class="ai-scena">
+      <div class="kadr" id="kadrGlowny">
+        <img id="scena" src="assets/wnetrza/przyklad.webp" srcset="assets/wnetrza/przyklad-m.webp 720w, assets/wnetrza/przyklad.webp 1080w" sizes="(min-width: 1000px) 720px, 100vw" width="1080" height="1350" fetchpriority="high" alt="Przykładowe wnętrze przygotowane w generatorze">
+        <span class="znacznik l" id="przykladZnak">Przykład z&nbsp;generatora</span>
+        <div class="czekaj" id="czekaj" hidden>
+          <div class="kafle" id="kafle" aria-hidden="true"></div>
+          <div class="czekaj-tekst" role="status"><b id="czekajCzas" aria-hidden="true"></b><span id="czekajOpis"></span><small id="czekajModel"></small></div>
+        </div>
+      </div>
+      <div class="kadry" id="kadry" role="group" aria-label="Zdjęcia tego wnętrza"></div>
+    </div>
+
+    <form class="ai-panel" id="wnForm" novalidate>
+      <div class="po-wyniku" id="poWnetrzu" hidden>
+        <div class="akcje">
+          <button type="button" class="przycisk zloty" id="wyslijWn">Wyślij do salonu</button>
+          <button type="button" class="przycisk obrys" id="pobierzWn">Pobierz obraz</button>
+        </div>
+        <button type="button" class="przycisk obrys szeroki" id="wiecej">Pokaż to wnętrze z&nbsp;innych stron</button>
+        <fieldset><legend>To samo wnętrze w&nbsp;innych kolorach</legend><div class="chipy" id="odslony"></div></fieldset>
+        <p class="drobne">Wizualizacja poglądowa. Rzeczywisty kolor i&nbsp;struktura płytki mogą się różnić. Zapraszamy do salonu w&nbsp;Borysewie.</p>
+      </div>
+      <fieldset><legend>Pomieszczenie</legend><div class="chipy" id="pomieszczenia"></div></fieldset>
+      <fieldset><legend>Płytki</legend><div class="style" id="style"></div>
+        <div class="wlasne" id="wlasnePole" hidden>
+          <p class="drobne">Dodaj zdjęcie jednej płytki na wprost, w&nbsp;dziennym świetle. Wystarczy płytka na ściany albo na podłogę.</p>
+          <div><label class="wgraj"><input type="file" id="plik-sciany" accept="image/*"><img id="mini-sciany" alt="Dodana płytka na ściany" hidden><span><b>Płytka na ściany</b></span></label><label>Format <select id="format-sciany"></select></label></div>
+          <div><label class="wgraj"><input type="file" id="plik-podloga" accept="image/*"><img id="mini-podloga" alt="Dodana płytka na podłogę" hidden><span><b>Płytka na podłogę</b></span></label><label>Format <select id="format-podloga"></select></label></div>
+          <label class="zgoda"><input type="checkbox" id="zgodaP"><span>Zgadzam się na wysłanie zdjęć płytek do modelu AI, który przygotuje wizualizację. Zdjęć nie zapisujemy.</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Widok z&nbsp;okna</legend><div class="chipy" id="widoki"></div></fieldset>
+      <fieldset id="poleSwiatlo"><legend>Światło</legend><div class="chipy" id="swiatla"></div></fieldset>
+      <div class="zrob">
+        <p class="blad" id="wnBlad" role="alert" hidden></p>
+        <button class="przycisk zloty szeroki" id="zrob">Zrób wnętrze</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="stopka"><div class="srodek"><p>Salon Płytek Ceramicznych i&nbsp;Wyposażenia Łazienek Tomasz Pawlak</p><p>Demo przygotowane przez <a href="https://skaluj.ai" rel="noopener">skaluj.ai</a></p></div></footer>
+<noscript><p class="noscript">Do generatora potrzebny jest JavaScript. Zadzwoń do salonu: 507 057 218.</p></noscript>
+</body>
+</html>

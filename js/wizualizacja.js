@@ -1,24 +1,17 @@
 /* Wizualizacja na zdjeciu. Z adresem Workera w ustawieniach: model AI. Bez niego albo przy awarii: tryb pokazowy na gotowych lazienkach. */
-import { K, PLASZCZYZNY, zTekstu, naTekst, opis, plytka, plotno } from './wzory.js';
+import { K, PLASZCZYZNY, naTekst, opis, plytka, plotno } from './wzory.js';
 import { zmienWiz } from './stan.js';
 import { komponuj } from './zdjecie.js';
 import { USTAWIENIA, zdarzenie } from './ustawienia.js';
-import { pobierz } from './app.js';
+import { $, pobierz, przycisk, obrazek, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js';
 
-const $ = (id) => document.getElementById(id);
 const PRZYKLADY = [['umywalka', 'Z umywalką'], ['wanna', 'Z wanną'], ['wc', 'Z prysznicem']];
 const NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Ściana akcentowa' };
 const ZAKRES = [['plytki', 'Same płytki', PLASZCZYZNY], ['podloga', 'Tylko podłoga', ['podloga']], ['sciany', 'Tylko ściany', ['sciany', 'akcent']], ['calosc', 'Płytki, meble i armatura', PLASZCZYZNY]];
-const AI = !!USTAWIENIA.AI_URL, BOK = 1536, PLIK_MAX = 25e6;
+const AI = !!USTAWIENIA.AI_URL, PLIK_MAX = 25e6;
 let foto = { id: 'umywalka' }, styl = K.style[0].id, zakres = 'plytki', trwa = false, wynikBlob = null, poUrl = null, token = '', tsId = null;
 
-const przycisk = (tresc, id) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.append(...tresc); return b; };
-const obrazek = (src, w = 176, h = 176) => Object.assign(new Image(w, h), { src, alt: '', loading: 'lazy' });
-const zaznacz = (box, id) => { for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.id === id)); };
 const blad = (t) => { $('aiBlad').textContent = t || ''; $('aiBlad').hidden = !t; };
-const plytkiStylu = (s) => Object.fromEntries(PLASZCZYZNY.map((k) => [k, zTekstu(s[k])]));
-function probki(s) { const e = document.createElement('span'), p = plytkiStylu(s); e.append(...PLASZCZYZNY.map((k) => obrazek(`assets/plytki/mini/${p[k].plytka}.webp`))); return e; }
-
 export function start() {
   $('przyklady').append(...PRZYKLADY.map(([id, n]) => przycisk([obrazek(`assets/przyklady/${id}-s.webp`, 320, 240), n], id)));
   $('przyklady').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !trwa) ustawFoto({ id: b.dataset.id }); });
@@ -28,7 +21,6 @@ export function start() {
   $('zakres').append(...ZAKRES.filter((z) => AI || z[0] !== 'calosc').map(([id, n]) => przycisk([n], id)));
   $('zakres').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { zakres = b.dataset.id; zaznacz($('zakres'), zakres); } });
   zaznacz(st, styl); zaznacz($('zakres'), zakres); zaznacz($('przyklady'), foto.id);
-  $('kafle').append(...Array.from({ length: 40 }, () => document.createElement('i')));
 
   $('plik').addEventListener('change', async (e) => {
     const p = e.target.files[0]; e.target.value = '';
@@ -40,21 +32,13 @@ export function start() {
   $('granica').addEventListener('input', granica);
   addEventListener('resize', granica);
   $('aiForm').addEventListener('submit', (e) => { e.preventDefault(); generuj(); });
-  $('pobierzWiz').addEventListener('click', () => wynikBlob && pobierz(wynikBlob, 'wizualizacja-lazienki.' + (wynikBlob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')));
+  $('pobierzWiz').addEventListener('click', () => wynikBlob && pobierz(wynikBlob, 'wizualizacja-lazienki.' + rozszerzenie(wynikBlob)));
   if (AI && USTAWIENIA.TURNSTILE_SITEKEY) turnstile();
 }
 
 function turnstile() {
   window.tsGotowe = () => { tsId = window.turnstile.render('#turnstile', { sitekey: USTAWIENIA.TURNSTILE_SITEKEY, theme: 'dark', language: 'pl', action: 'wizualizacja', callback: (t) => { token = t; }, 'expired-callback': () => { token = ''; } }); };
   document.head.append(Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsGotowe&render=explicit', async: true }));
-}
-
-/* Zdjecie zmniejszamy w telefonie: szybsza wysylka, a przy okazji znikaja dane EXIF z lokalizacja. */
-async function zmniejsz(plik) {
-  const b = await createImageBitmap(plik, { imageOrientation: 'from-image' }), s = Math.min(1, BOK / Math.max(b.width, b.height));
-  const c = document.createElement('canvas'); c.width = Math.round(b.width * s); c.height = Math.round(b.height * s);
-  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); b.close();
-  return { wlasne: true, data: c.toDataURL('image/jpeg', .86), w: c.width, h: c.height };
 }
 
 /* Napis widac tylko wtedy, gdy caly lezy na swojej czesci zdjecia: linia, ktora po nim przejedzie, go chowa. */
@@ -87,38 +71,8 @@ async function daneFoto() {
 async function zapytajModel(pl, czesci, sygnal) {
   const probki_ = {};
   for (const k of czesci) probki_[k] = (await plotno(pl[k], 1.6, 1.6, 320)).toDataURL('image/jpeg', .8);
-  const r = await fetch(USTAWIENIA.AI_URL.replace(/\/$/, '') + '/wizualizacja', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: sygnal,
-    body: JSON.stringify({ zdjecie: await daneFoto(), plytki: Object.fromEntries(czesci.map((k) => [k, naTekst(pl[k])])), probki: probki_, styl, zakres, zgoda: true, turnstile: token || undefined }),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.obraz) throw Object.assign(new Error(j.blad || 'http_' + r.status), { kod: j.blad });
-  return (await fetch(j.obraz)).blob();
+  return zapytajWorker('/wizualizacja', { zdjecie: await daneFoto(), plytki: Object.fromEntries(czesci.map((k) => [k, naTekst(pl[k])])), probki: probki_, styl, zakres, zgoda: true, turnstile: token || undefined }, sygnal);
 }
-
-/* Okno oczekiwania: kafle ukladaja sie na zdjeciu w tempie odliczania. */
-function czekanie(model) {
-  const k = [...$('kafle').children], t0 = Date.now(), PLAN = 15;
-  $('czekaj').hidden = false;
-  $('czekajModel').textContent = model ? 'Model generacyjny w wersji demo' : '';
-  $('czekajOpis').textContent = model ? 'Układamy płytki na Twoim zdjęciu' : 'Układamy płytki na zdjęciu';
-  const krok = () => {
-    const s = (Date.now() - t0) / 1000, ile = model ? (1 - Math.exp(-s / 7)) * 40 : 40;
-    k.forEach((x, i) => x.classList.toggle('jest', ((i * 17) % 40) < ile));
-    $('czekajCzas').textContent = !model ? '' : s < PLAN ? `Około ${Math.ceil(PLAN - s)} s` : 'Jeszcze chwila';
-  };
-  krok();
-  const t = setInterval(krok, 250);
-  return () => { clearInterval(t); $('czekaj').hidden = true; k.forEach((x) => x.classList.remove('jest')); };
-}
-
-const KOMUNIKATY = {
-  limit: 'Dzisiejszy limit wizualizacji się wyczerpał. Wróć jutro albo wyślij zestawienie do salonu.',
-  limit_minuta: 'Za szybko. Odczekaj minutę i spróbuj ponownie.',
-  bot: 'Nie udało się potwierdzić, że nie jesteś robotem. Odśwież stronę i spróbuj ponownie.',
-  zdjecie: 'Tego zdjęcia nie da się użyć. Wybierz inne, najlepiej JPG zrobione w jasnym świetle.',
-  odmowa: 'Model nie rozpoznał łazienki na tym zdjęciu. Zrób zdjęcie całego pomieszczenia, bez osób.',
-};
 
 async function generuj() {
   if (trwa) return;
@@ -128,7 +82,7 @@ async function generuj() {
   if (AI && USTAWIENIA.TURNSTILE_SITEKEY && !token) return blad('Poczekaj chwilę na sprawdzenie przeglądarki i kliknij ponownie.');
   trwa = true; $('generuj').disabled = true; $('plik').disabled = true; wyczysc();
   zdarzenie('ai_generate', { zdjecie: foto.wlasne ? 'wlasne' : foto.id, styl, zakres, tryb: AI ? 'ai' : 'pokaz' });
-  const s = K.style.find((x) => x.id === styl), pl = plytkiStylu(s), czesci = ZAKRES.find((z) => z[0] === zakres)[2], stop = czekanie(AI);
+  const s = K.style.find((x) => x.id === styl), pl = plytkiStylu(s), czesci = ZAKRES.find((z) => z[0] === zakres)[2], stop = czekanie(AI, foto.wlasne ? 'Układamy płytki na Twoim zdjęciu' : 'Układamy płytki na zdjęciu');
   if (innerWidth < 1000) $('porownanie').scrollIntoView({ block: 'center' });
   const ab = new AbortController(), t = setTimeout(() => ab.abort(), 90000);
   try {

@@ -1,5 +1,7 @@
 /**
- * Wizualizacja plytek na zdjeciu klienta: strona -> ten Worker -> OpenRouter (model edycji obrazu).
+ * strona -> ten Worker -> OpenRouter (model obrazu).
+ *   POST /wizualizacja  plytki na zdjeciu klienta (index.html)
+ *   POST /studio        cale wnetrza od zera, seria kadrow (wnetrza.html)
  *
  * Sekrety (nigdy w repo):  OPENROUTER_API_KEY  (wymagany),  TURNSTILE_SECRET  (opcjonalny)
  * Zmienne w wrangler.jsonc: ALLOWED_ORIGINS, MODELE, LIMIT_IP, LIMIT_DZIEN
@@ -9,8 +11,9 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import KAT from '../../data/plytki.json';
+import STU from '../../data/studio.json';
 
-const MAX_BODY = 5_000_000, MAX_ZDJECIE = 3_200_000, MAX_PROBKA = 400_000, CZAS_MS = 70_000;
+const MAX_BODY = 5_000_000, MAX_ZDJECIE = 3_200_000, MAX_PROBKA = 400_000, CZAS_MS = 110_000;
 const CZESCI = { plytki: ['podloga', 'sciany', 'akcent'], podloga: ['podloga'], sciany: ['sciany', 'akcent'], calosc: ['podloga', 'sciany', 'akcent'] };
 const EN = { podloga: 'FLOOR', sciany: 'ALL OTHER WALLS', akcent: 'ACCENT WALL = the single largest wall plane in the photo, the whole plane from its left room corner (or image edge) to its right room corner (or image edge), including the parts behind mirrors, lamps, furniture and plants. If the photo already has a differently tiled panel, that panel is the accent instead' };
 const UKLAD_EN = {
@@ -101,11 +104,60 @@ async function turnstile(env, token, ip) {
   if (!j.success || (j.action && j.action !== 'wizualizacja')) throw new Blad('bot', 403);
 }
 
-async function model(env, nazwa, tresc, sygnal) {
+/* ---------- studio: wnetrza od zera ---------- */
+const z = (lista, id) => { const x = lista.find((e) => e.id === id); if (!x) throw new Blad('dane', 400); return x; };
+const FOTO = [
+  'Look: an editorial interior photograph from an architecture magazine, shot on a full-frame camera with a 24 mm lens at f/8 on a tripod. It must look like a photo of a real, finished and lived-in room, not like a 3D render.',
+  'Light: physically correct global illumination, believable exposure, soft contact shadows, natural falloff into the corners, light reflected from the tiles onto nearby surfaces. No flat even lighting, no glow, no HDR look.',
+  'Materials: rich fine texture up close, thin straight grout joints aligned in correct perspective, slight tone variation from tile to tile, a polished tile mirrors the room softly and a matt tile does not, brushed metal, real wood grain, woven towels, clear glass with faint reflections.',
+  'Mirrors show the opposite side of this same room, optically correct and with the same tiles.',
+  'Plausible building details: every fixture is complete, correctly mounted and usable, a flush plate only directly above a toilet, taps belong to a basin, bathtub, shower or sink, doors can open, vertical lines are vertical.',
+  'No people, no text, no letters, no logos, no watermark, no frame, no collage. Bottles, books and fittings are plain and unbranded, without labels. Shower glass is clear and colourless.',
+].join('\n');
+
+/* Skad biora sie plytki: styl z katalogu albo zdjecia plytek wgrane przez salon (wtedy klient podaje tylko format). */
+function plytkiStudia(d, pom) {
+  const opisy = [], obrazy = [], dodaj = (gdzie, opis_, url) => { obrazy.push(obraz(url, MAX_PROBKA)); opisy.push({ gdzie, opis: opis_ }); };
+  if (d.wlasne) {
+    if (d.zgoda !== true) throw new Blad('dane', 400);
+    for (const [k, gdzie] of [['sciany', 'TILED WALLS'], ['podloga', 'FLOOR']]) {
+      const w = d.wlasne[k]; if (!w) continue;
+      const f = Object.hasOwn(KAT.formaty, w.format) ? KAT.formaty[w.format] : null;
+      if (!f || f.ksztalt) throw new Blad('dane', 400);
+      dodaj(gdzie, `the exact tile shown in the reference photo (copy its colour, veining, surface and gloss faithfully); each tile is ${f.a} x ${f.b} cm`, w.zdjecie);
+    }
+    if (!obrazy.length) throw new Blad('dane', 400);
+    return { opisy, obrazy, nastroj: obrazy.length === 1 ? 'the surface without a reference gets a calm plain tile that goes well with it; furniture matches the tiles' : 'furniture, metal finish and textiles match the tiles' };
+  }
+  const s = z(KAT.style, d.styl);
+  for (const [k, gdzie] of [['podloga', 'FLOOR'], ['sciany', 'TILED WALLS'], ['akcent', `ACCENT (${pom.akcent}, the whole surface)`]]) dodaj(gdzie, opisPlytki(s[k]), d.probki?.[k]);
+  return { opisy, obrazy, nastroj: s.en.replaceAll('bathroom', 'interior') };
+}
+
+function polecenieStudia(d) {
+  const pom = z(STU.pomieszczenia, d.pomieszczenie), wid = z(STU.widoki, d.widok), sw = z(STU.swiatla, d.swiatlo), uj = d.ujecie === 'wariant' ? null : z(STU.ujecia, d.ujecie), pl = plytkiStudia(d, pom);
+  const pierwsze = uj?.id === 'ogolne', n = pierwsze ? 1 : 2;
+  const plytki_ = pl.opisy.map((o, i) => `- ${o.gdzie}: ${o.opis}. Reference: image ${i + n}.`).join('\n');
+  const okno = wid.en ? (pom.id === 'taras' ? `Around the terrace: ${wid.en}.` : `A window with a clean modern frame is visible in the room. Through it: ${wid.en}, in natural depth, slightly brighter than the interior, matching the time of day.`) : 'There is no window; the light comes from lamps inside the room.';
+  const swiatlo = `Time and light: ${wid.en ? sw.en : 'balanced warm interior lighting from recessed spots and LED strips, with real light cones and soft shadows'}.`;
+  const kadr = {
+    ogolne: 'Camera: the main view of the whole room from a corner at eye level, showing floor, tiled walls and the accent surface.',
+    lustro: pom.lustro ? 'NEW CAMERA: the photographer walked up to the wall with the mirror and stands about 1.3 m from it, facing it almost straight on. The whole mirror is in the middle of the picture and takes about a third of it, with the furniture below it seen from the front. Only this wall and a little of the neighbouring one are in the frame; the rest of the room is seen only as the reflection in the mirror.' : 'NEW CAMERA: the photographer walked to the opposite corner and looks back to the place from which image 1 was taken, at eye level. The wall that was behind the camera in image 1 is now the background, objects that were on the left are now on the right.',
+    gora: 'NEW CAMERA: mounted on the ceiling above the middle of the room and pointing almost straight down, about 75 degrees, with a wide 18 mm lens. The floor and its tile pattern fill more than half of the picture, the furniture and fixtures are seen from above, the walls only run in from the edges. No ceiling and no horizon are visible.',
+    detal: `NEW CAMERA: a close-up with a 50 mm lens at f/2.8 of ${pom.detal}. The surface of the tile and the grout joint are razor sharp, the background is softly blurred.`,
+  };
+  const tekst = uj
+    ? [pierwsze ? `Create one photorealistic image of ${pom.en}.` : `Image 1 is a photo of ${pom.en}. It only documents how the room looks. Do NOT edit it and do NOT return it: take a completely new photo in the same room from a different place. A picture with the same composition as image 1 is a failure.`,
+      kadr[uj.id], pierwsze ? '' : 'Same room as in image 1: same layout, furniture, fixtures, decorations, tiles on the same surfaces, window view and time of day.', `Tiles (flat reference swatches follow, style swatches show 1.6 x 1.6 m; match colour, veining, layout and real-world scale):\n${plytki_}`, `Mood: ${pl.nastroj}.`, okno, swiatlo, 'Styling: a few tasteful everyday objects, fresh plants or flowers, folded towels or textiles where they make sense; tidy, not crowded.', FOTO]
+    : [`Image 1 is a photo of ${pom.en}. Show the SAME room from exactly the same camera position in a different colour version. Keep the layout, perspective, window, view and light.`, `Replace all tiles, each surface completely:\n${plytki_}`, `Adapt furniture fronts, metal finish and textiles to the new tiles, piece by piece, in the same positions. Mood: ${pl.nastroj}.`, FOTO];
+  return { tekst: tekst.filter(Boolean).join('\n'), obrazy: [...(pierwsze ? [] : [obraz(d.wzorzec, MAX_ZDJECIE)]), ...pl.obrazy] };
+}
+
+async function model(env, nazwa, tresc, sygnal, kadr) {
   const r = await fetch((env.OPENROUTER_BASE || 'https://openrouter.ai/api/v1') + '/chat/completions', {
     method: 'POST', signal: sygnal,
     headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'X-Title': 'Wizualizacja plytek' },
-    body: JSON.stringify({ model: nazwa, modalities: ['image', 'text'], messages: [{ role: 'user', content: tresc }], provider: { data_collection: 'deny' } }),
+    body: JSON.stringify({ model: nazwa, modalities: ['image', 'text'], messages: [{ role: 'user', content: tresc }], provider: { data_collection: 'deny' }, ...(kadr && { image_config: kadr }) }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.error) throw new Error(`${r.status} ${String(j.error?.message || '').slice(0, 200)}`);
@@ -115,15 +167,28 @@ async function model(env, nazwa, tresc, sygnal) {
   throw new Error('odpowiedz bez obrazu');
 }
 
-async function wizualizacja(request, env, ctx, origin) {
+const foto = (url) => ({ type: 'image_url', image_url: { url } });
+
+function wizualizacja(d) {
+  const czesci = Object.hasOwn(CZESCI, d.zakres) ? CZESCI[d.zakres] : null;
+  if (!czesci || d.zgoda !== true || !d.plytki || !d.probki) throw new Blad('dane', 400);
+  return { tresc: [{ type: 'text', text: polecenie(d, czesci) }, foto(obraz(d.zdjecie, MAX_ZDJECIE)), ...czesci.map((k) => foto(obraz(d.probki[k], MAX_PROBKA)))], opis: d.zakres };
+}
+function studio(d) {
+  const { tekst, obrazy } = polecenieStudia(d);
+  return { tresc: [{ type: 'text', text: tekst }, ...obrazy.map(foto)], opis: `${d.pomieszczenie}/${d.ujecie}`, kadr: { aspect_ratio: '4:5', image_size: '2K' } };
+}
+const TRASY = { '/wizualizacja': wizualizacja, '/studio': studio };
+
+async function obsluz(trasa, request, env, ctx, origin) {
   const ip = request.headers.get('CF-Connecting-IP') || 'lokalnie';
   if (!env.OPENROUTER_API_KEY) throw new Blad('brak_klucza', 503);
   if (!(await env.MINUTA.limit({ key: ip })).success) throw new Blad('limit_minuta', 429);
 
-  const d = await czytaj(request), czesci = d && typeof d === 'object' && Object.hasOwn(CZESCI, d.zakres) ? CZESCI[d.zakres] : null;
-  if (!czesci || d.zgoda !== true || !d.plytki || !d.probki) throw new Blad('dane', 400);
-  const tresc = [{ type: 'text', text: polecenie(d, czesci) }, { type: 'image_url', image_url: { url: obraz(d.zdjecie, MAX_ZDJECIE) } }, ...czesci.map((k) => ({ type: 'image_url', image_url: { url: obraz(d.probki[k], MAX_PROBKA) } }))];
-  await turnstile(env, d.turnstile, ip);
+  const d = await czytaj(request);
+  if (!d || typeof d !== 'object') throw new Blad('dane', 400);
+  const { tresc, opis, kadr } = TRASY[trasa](d);
+  if (trasa === '/wizualizacja') await turnstile(env, d.turnstile, ip);   // seria kadrow to kilka zapytan naraz, a token jest jednorazowy
 
   const licznik = env.LICZNIK.get(env.LICZNIK.idFromName('salon')), bilet = await licznik.wez(ip, Number(env.LIMIT_IP) || 6, Number(env.LIMIT_DZIEN) || 120);
   if (!bilet) throw new Blad('limit', 429);
@@ -132,8 +197,8 @@ async function wizualizacja(request, env, ctx, origin) {
   let blad;
   for (const nazwa of String(env.MODELE).split(',').map((x) => x.trim()).filter(Boolean)) {
     try {
-      const { u, koszt } = await model(env, nazwa, tresc, sygnal);
-      console.log(JSON.stringify({ co: 'wizualizacja', model: nazwa, ms: Date.now() - t0, zakres: d.zakres, koszt }));
+      const { u, koszt } = await model(env, nazwa, tresc, sygnal, kadr);
+      console.log(JSON.stringify({ co: trasa, model: nazwa, ms: Date.now() - t0, opis, koszt }));
       return json({ obraz: u, zostalo: bilet.zostalo }, 200, origin);
     } catch (e) {
       blad = e;
@@ -151,11 +216,11 @@ export default {
     const o = request.headers.get('Origin') || '', origin = String(env.ALLOWED_ORIGINS || '').split(',').map((x) => x.trim()).includes(o) ? o : null;
     const url = new URL(request.url);
     if (request.method === 'GET' && url.pathname === '/stan') return json({ ok: true, klucz: !!env.OPENROUTER_API_KEY }, 200, origin);
-    if (url.pathname !== '/wizualizacja') return json({ blad: 'nie_ma' }, 404, origin);
+    if (!Object.hasOwn(TRASY, url.pathname)) return json({ blad: 'nie_ma' }, 404, origin);
     if (!origin) return json({ blad: 'zrodlo' }, 403, null);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...naglowki(origin), 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
     if (request.method !== 'POST') return json({ blad: 'metoda' }, 405, origin);
-    try { return await wizualizacja(request, env, ctx, origin); } catch (e) {
+    try { return await obsluz(url.pathname, request, env, ctx, origin); } catch (e) {
       if (e instanceof Blad) return json({ blad: e.kod }, e.status, origin);
       console.error(JSON.stringify({ co: 'blad', blad: e instanceof Error ? e.message : String(e) }));
       return json({ blad: 'serwer' }, 500, origin);

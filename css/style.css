@@ -209,6 +209,39 @@ caption{font:500 24px/1.2 Oswald,sans-serif;text-transform:uppercase;text-align:
 .belka i{display:block;height:34px;background:var(--zloto);min-width:4px}
 .belka.stara i{background:#77736c}
 
+/* zaproszenie do generatora wnetrz na stronie glownej */
+.nowe{background:var(--zloto);padding:64px 0}
+.nowe .srodek{display:grid;gap:30px}
+.nowe-tekst{display:grid;gap:18px;align-content:center;justify-items:start}
+.nowe-tekst p{max-width:44ch}
+.nowe-kadry{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nowe-kadry img{width:100%;height:auto}
+
+/* generator wnetrz */
+.wnetrza .ai-scena{display:grid;gap:8px;align-content:start}
+.kadr{position:relative;overflow:hidden;background:#222;aspect-ratio:4/5;margin-inline:-20px}
+.kadr>img{width:100%;height:100%;object-fit:cover}
+.wnetrza .kafle{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(8,1fr)}
+.kadry{display:flex;gap:8px;overflow-x:auto}
+.kadry:empty{display:none}
+.kadry button{flex:0 0 92px;display:grid;gap:4px;align-content:start;padding:0;border:0;background:none;color:inherit;text-align:left;font-size:14px;line-height:1.2}
+.kadry img,.kadry .pusty{width:100%;aspect-ratio:4/5;object-fit:cover}
+.kadry .pusty{display:grid;place-items:center;padding:6px;text-align:center;border:2px dashed #8d8982;color:#cfcbc4}
+.kadry button[aria-pressed=true]{color:var(--zloto)}
+.kadry button[aria-pressed=true] img{outline:4px solid var(--zloto);outline-offset:-4px}
+.wnetrza .po-wyniku{gap:18px;padding:0 0 26px;border-bottom:2px solid #3a3a3a}
+.style .plus{place-items:center;border:2px dashed currentColor;font-size:24px;line-height:1}
+.style button>.plus:first-child{grid-template-columns:1fr}
+.wlasne{display:grid;gap:14px;padding-top:14px}
+.wlasne .drobne{color:#cfcbc4}
+.wlasne>div{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:end}
+.wlasne .wgraj{display:flex;align-items:center;min-height:58px}
+.wlasne .wgraj img{width:54px;height:54px;object-fit:cover}
+.wlasne .wgraj b{font-size:16px;line-height:1.2}
+.wlasne select{width:100%;min-height:46px;padding:8px 10px;border:1.5px solid #8d8982;background:var(--grafit);color:var(--biel);font:inherit}
+.zrob{position:sticky;bottom:0;display:grid;gap:10px;padding:12px 0;background:var(--czern)}
+.ai button:disabled{opacity:.55;cursor:default}
+
 @media (max-width:999px){.gora .maly{display:none}}
 @media (max-width:380px){.marka b{font-size:16px}.marka small{font-size:12px}}
 @media (min-width:640px){
@@ -238,6 +271,14 @@ caption{font:500 24px/1.2 Oswald,sans-serif;text-transform:uppercase;text-align:
   .ai-siatka{grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:40px;align-items:start}
   .ai-scena{position:sticky;top:calc(var(--gora) + 20px)}
   .porownanie{margin:0}
+  .nowe{padding:88px 0}
+  .nowe .srodek{grid-template-columns:1fr 1.35fr;gap:60px}
+  .ai.wnetrza{padding:44px 0 64px}
+  .wnetrza .ai-siatka{grid-template-columns:auto minmax(380px,1fr)}
+  .wnetrza .ai-scena{grid-template-columns:auto auto;justify-content:start}
+  .kadr{margin:0;height:min(calc(100vh - var(--gora) - 40px),900px);max-width:calc(100vw - 600px)}
+  .kadry{flex-direction:column;overflow:auto;max-height:min(calc(100vh - var(--gora) - 40px),900px)}
+  .kadry button{flex:none;width:92px}
   .dymek{bottom:30px}
 }
 @media (prefers-reduced-motion:reduce){

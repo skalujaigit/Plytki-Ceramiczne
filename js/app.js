@@ -1,11 +1,6 @@
 import { wczytajKatalog, K, PLASZCZYZNY, zTekstu } from './wzory.js';
 import { zdarzenie } from './ustawienia.js';
-
-const $ = (id) => document.getElementById(id);
-
-let dymekT;
-export function dymek(t) { const d = $('dymek'); d.textContent = t; d.classList.add('widac'); clearTimeout(dymekT); dymekT = setTimeout(() => d.classList.remove('widac'), 2600); }
-export function pobierz(blob, nazwa) { const u = URL.createObjectURL(blob), a = Object.assign(document.createElement('a'), { href: u, download: nazwa }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+import { $, dymek } from './wspolne.js';
 
 /* Hero: plytki ukladane na zdjeciu z galerii salonu. */
 function hero() {
@@ -31,6 +26,8 @@ function hero() {
 }
 
 async function init() {
+  let ruszyl = false;
+  for (const z of ['wheel', 'touchstart', 'keydown']) addEventListener(z, () => { ruszyl = true; }, { once: true, passive: true });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-tel]')) zdarzenie('tel_click'); });
   // dolny pasek chowa sie przy formularzu, zeby nie zaslanial pol
   new IntersectionObserver((x) => $('pasek').classList.toggle('schowaj', x[0].isIntersecting), { rootMargin: '-35% 0px 0px' }).observe($('zapytaj'));
@@ -39,6 +36,10 @@ async function init() {
   try { await wczytajKatalog(); } catch { dymek('Nie udało się wczytać płytek. Odśwież stronę.'); return; }
   hero();
   raz('u-ciebie', () => zdarzenie('generator_open'), '-20% 0px');
-  raz('u-ciebie', () => import('./wizualizacja.js').then((m) => m.start()), '900px');
+  raz('u-ciebie', () => import('./wizualizacja.js').then((m) => {
+    m.start();
+    // wejscie z generatora wnetrz prosto do formularza: panel powyzej wlasnie urosl, wiec przewijamy jeszcze raz
+    if (location.hash === '#zapytaj' && !ruszyl) $('zapytaj').scrollIntoView({ behavior: 'instant' });
+  }), '900px');
 }
 init();

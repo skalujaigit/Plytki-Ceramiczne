@@ -13,7 +13,7 @@
     "LIMIT_IP": "30",
     "LIMIT_DZIEN": "120"
   },
-  "ratelimits": [{ "name": "MINUTA", "namespace_id": "2101", "simple": { "limit": 4, "period": 60 } }],
+  "ratelimits": [{ "name": "MINUTA", "namespace_id": "2101", "simple": { "limit": 10, "period": 60 } }],
   "durable_objects": { "bindings": [{ "name": "LICZNIK", "class_name": "Licznik" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Licznik"] }],
   "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 }, "traces": { "enabled": true, "head_sampling_rate": 0.05 } }
