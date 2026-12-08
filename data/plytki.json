@@ -1,0 +1,56 @@
+{
+  "info": "Przykładowe wzory do demo. Przy wdrożeniu podmień pozycje na prawdziwy asortyment salonu: zdjęcie płytki w polu arkusz, wymiary i m² w paczce z karty producenta.",
+  "arkusz_m": 1.6,
+  "formaty": {
+    "60x120": { "nazwa": "60 x 120 cm", "a": 120, "b": 60, "paczka": 1.44, "grubosc": 9, "klej": 5.5 },
+    "120x120": { "nazwa": "120 x 120 cm", "a": 120, "b": 120, "paczka": 2.88, "grubosc": 9, "klej": 6 },
+    "60x60": { "nazwa": "60 x 60 cm", "a": 60, "b": 60, "paczka": 1.44, "grubosc": 9, "klej": 5 },
+    "30x60": { "nazwa": "30 x 60 cm", "a": 60, "b": 30, "paczka": 1.44, "grubosc": 9, "klej": 4.5 },
+    "20x120": { "nazwa": "20 x 120 cm", "a": 120, "b": 20, "paczka": 1.2, "grubosc": 9, "klej": 5 },
+    "7,5x30": { "nazwa": "7,5 x 30 cm", "a": 30, "b": 7.5, "paczka": 1.0, "grubosc": 8, "klej": 3.5 },
+    "heks20": { "nazwa": "Heksagon 20 cm", "a": 23.09, "b": 20, "paczka": 0.9, "grubosc": 8, "klej": 3.5, "ksztalt": "heks" },
+    "moz30": { "nazwa": "Plaster 30 x 30 cm", "a": 2.5, "b": 2.5, "paczka": 0.9, "grubosc": 6, "klej": 3, "ksztalt": "mozaika" }
+  },
+  "uklady": {
+    "prosty": { "nazwa": "Prosty", "zapas": 0.1 },
+    "cegielka2": { "nazwa": "Cegiełka 1/2", "zapas": 0.1 },
+    "cegielka3": { "nazwa": "Cegiełka 1/3", "zapas": 0.1 },
+    "pionowo": { "nazwa": "Pionowo", "zapas": 0.1 },
+    "jodelka": { "nazwa": "Jodełka", "zapas": 0.15 },
+    "karo": { "nazwa": "Karo 45°", "zapas": 0.15 },
+    "szachownica": { "nazwa": "Szachownica", "zapas": 0.1 }
+  },
+  "fugi": {
+    "biala": { "nazwa": "Biała", "kolor": "#ecebe6", "en": "white" },
+    "szara": { "nazwa": "Szara", "kolor": "#a8a6a1", "en": "mid grey" },
+    "antracyt": { "nazwa": "Antracyt", "kolor": "#48494b", "en": "anthracite" },
+    "czarna": { "nazwa": "Czarna", "kolor": "#1b1b1c", "en": "black" },
+    "zlota": { "nazwa": "Złota epoksydowa", "kolor": "#c39a45", "en": "metallic gold epoxy" }
+  },
+  "wykonczenia": {
+    "mat": { "nazwa": "Mat", "en": "matte" },
+    "satyna": { "nazwa": "Satyna", "en": "satin" },
+    "poler": { "nazwa": "Poler", "en": "polished glossy" }
+  },
+  "plytki": [
+    { "id": "marmur-bialy", "nazwa": "Marmur biały", "kolor": "#eae7e2", "arkusz": "marmur-bialy", "formaty": ["60x120", "120x120", "60x60", "30x60"], "wykonczenia": ["poler", "satyna", "mat"], "en": "white Calacatta-style marble-look porcelain with soft grey veins and thin gold accents" },
+    { "id": "marmur-czarny", "nazwa": "Marmur czarny", "kolor": "#1d1c1c", "arkusz": "marmur-czarny", "formaty": ["60x120", "120x120", "60x60", "30x60"], "wykonczenia": ["poler", "satyna"], "en": "deep black marble-look porcelain with fine beige and golden veins" },
+    { "id": "trawertyn", "nazwa": "Trawertyn beżowy", "kolor": "#d3c1a3", "arkusz": "trawertyn", "formaty": ["60x120", "60x60", "30x60"], "wykonczenia": ["mat", "satyna"], "en": "warm beige travertine-look porcelain with horizontal bands and small pores" },
+    { "id": "beton-jasny", "nazwa": "Beton jasny", "kolor": "#bab8b3", "arkusz": "beton-jasny", "formaty": ["60x60", "60x120", "120x120", "30x60"], "wykonczenia": ["mat", "satyna"], "en": "light grey concrete-look porcelain" },
+    { "id": "beton-grafit", "nazwa": "Beton grafitowy", "kolor": "#4c4d4f", "arkusz": "beton-grafit", "formaty": ["60x60", "60x120", "120x120", "30x60"], "wykonczenia": ["mat", "satyna"], "en": "dark graphite concrete-look porcelain" },
+    { "id": "dab", "nazwa": "Dąb naturalny", "kolor": "#c39c6b", "arkusz": "dab", "deski": true, "formaty": ["20x120"], "wykonczenia": ["mat"], "en": "natural light oak wood-look porcelain planks" },
+    { "id": "orzech", "nazwa": "Orzech ciemny", "kolor": "#6d472d", "arkusz": "orzech", "deski": true, "formaty": ["20x120"], "wykonczenia": ["mat"], "en": "dark walnut wood-look porcelain planks" },
+    { "id": "lastryko", "nazwa": "Lastryko jasne", "kolor": "#dedad2", "arkusz": "lastryko", "formaty": ["60x60", "120x120", "60x120"], "wykonczenia": ["mat", "poler"], "en": "light terrazzo porcelain with small grey, black and ochre chips" },
+    { "id": "cegielka-biala", "nazwa": "Cegiełka biała", "kolor": "#f1f0ec", "arkusz": "szkliwo-biale", "szkliwo": true, "formaty": ["7,5x30"], "wykonczenia": ["poler", "mat"], "en": "white handmade-look glazed ceramic subway tiles" },
+    { "id": "cegielka-zielona", "nazwa": "Cegiełka butelkowa", "kolor": "#1c4a3e", "arkusz": "szkliwo-zielone", "szkliwo": true, "formaty": ["7,5x30"], "wykonczenia": ["poler", "mat"], "en": "bottle-green handmade-look glazed ceramic subway tiles" },
+    { "id": "heksagon", "nazwa": "Heksagon szary", "kolor": "#868a8a", "arkusz": "kamien-szary", "formaty": ["heks20"], "wykonczenia": ["mat"], "en": "grey stone-look hexagon tiles" },
+    { "id": "mozaika", "nazwa": "Mozaika zielono-złota", "kolor": "#2a5c4d", "arkusz": "mozaika-zielona", "formaty": ["moz30"], "wykonczenia": ["poler"], "en": "small square glass mosaic in mixed deep greens with occasional gold pieces" }
+  ],
+  "style": [
+    { "id": "jasny-marmur", "nazwa": "Jasny marmur", "podloga": "marmur-bialy.60x120.prosty.biala.2.satyna", "sciany": "marmur-bialy.60x120.prosty.biala.2.poler", "akcent": "trawertyn.60x120.prosty.biala.2.mat", "en": "bright, calm bathroom with white marble and warm neutral accents" },
+    { "id": "ciemny-elegancki", "nazwa": "Ciemny elegancki", "podloga": "beton-grafit.60x60.prosty.antracyt.2.mat", "sciany": "marmur-czarny.60x120.prosty.czarna.2.poler", "akcent": "orzech.20x120.pionowo.czarna.2.mat", "en": "dark, elegant hotel-like bathroom, black marble with walnut" },
+    { "id": "beton-i-drewno", "nazwa": "Beton i drewno", "podloga": "dab.20x120.cegielka3.szara.2.mat", "sciany": "beton-jasny.60x120.prosty.szara.2.mat", "akcent": "beton-grafit.60x120.prosty.antracyt.2.mat", "en": "modern bathroom combining concrete and natural oak" },
+    { "id": "skandynawski", "nazwa": "Skandynawski", "podloga": "dab.20x120.jodelka.szara.2.mat", "sciany": "cegielka-biala.7,5x30.cegielka2.biala.2.poler", "akcent": "lastryko.60x60.prosty.biala.2.mat", "en": "light Scandinavian bathroom, white subway tiles and pale oak" },
+    { "id": "glamour", "nazwa": "Glamour ze złotem", "podloga": "marmur-bialy.60x60.karo.zlota.3.poler", "sciany": "marmur-bialy.60x120.prosty.zlota.2.poler", "akcent": "marmur-czarny.60x120.prosty.zlota.3.poler", "en": "glamour bathroom, polished marble with gold grout and gold details" }
+  ]
+}

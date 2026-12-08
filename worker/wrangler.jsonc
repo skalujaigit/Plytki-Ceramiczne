@@ -1,0 +1,20 @@
+{
+  // Worker do wizualizacji AI. Wdrozenie: cd worker && npx wrangler@4 deploy
+  // Klucz wpisz raz, nie trafia do repo: npx wrangler@4 secret put OPENROUTER_API_KEY
+  "name": "plytki-pawlak-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "vars": {
+    // strony, z ktorych wolno korzystac z modelu (po przecinku, bez ukosnika na koncu)
+    "ALLOWED_ORIGINS": "https://skalujaigit.github.io,http://localhost:5175",
+    // pierwszy model, potem zapasowy
+    "MODELE": "google/gemini-nano-banana-2.1,google/gemini-3.1-flash-image",
+    "LIMIT_IP": "6",
+    "LIMIT_DZIEN": "120"
+  },
+  "ratelimits": [{ "name": "MINUTA", "namespace_id": "2101", "simple": { "limit": 4, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "LICZNIK", "class_name": "Licznik" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Licznik"] }],
+  "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 }, "traces": { "enabled": true, "head_sampling_rate": 0.05 } }
+}
