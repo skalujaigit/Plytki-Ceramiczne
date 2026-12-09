@@ -61,7 +61,7 @@
 .zgoda input { width: 24px; height: 24px; margin: 0; accent-color: var(--tusz); cursor: pointer; }
 .ciemna .zgoda { color: var(--noc-tekst); }
 .ciemna .zgoda input { accent-color: var(--zloto); }
-.blad { background: var(--plytka); color: var(--blad); border-left: 5px solid var(--blad); padding: 12px 16px; font-weight: 600; line-height: 1.4; }
+.blad { background: var(--plytka); color: var(--blad); border: 1px solid var(--blad); padding: 12px 16px; font-weight: 600; line-height: 1.4; }
 
 /* Porównanie przed i po: dynamiczne obrazy, mechanika jak w PrzedPo.astro */
 .porownanie { position: relative; overflow: hidden; background: var(--noc-2); --x: 50%; margin-inline: calc(-1 * var(--brzeg)); }
