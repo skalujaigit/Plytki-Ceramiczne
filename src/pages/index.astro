@@ -42,20 +42,14 @@ const STYLE = [
   { id: 'a', nazwa: 'Ciemny elegancki', probki: [await tx('marmur-czarny', 200), await tx('orzech', 200)] },
   { id: 'b', nazwa: 'Jasny marmur', probki: [await tx('marmur-bialy', 200), await tx('trawertyn', 200)] },
 ];
-// Pas wzorów: każda tekstura z katalogu generatora raz
-const wzory = await Promise.all([...new Map(katalog.plytki.map((p) => [p.arkusz, p.nazwa])).entries()].filter(([a]) => tekstura(a) && !['mozaika-zielona', 'szkliwo-zielone'].includes(a)).map(async ([a, nazwa]) => ({ nazwa, src: await tx(a, 560) })));
+// Wzornik: tekstury generatora od najciemniejszej do najjaśniejszej (kolejność zmierzona raz, nowy wzór dopisz ręcznie)
+const TON = ['marmur-czarny', 'beton-grafit', 'orzech', 'kamien-szary', 'dab', 'beton-jasny', 'trawertyn', 'lastryko', 'marmur-bialy', 'szkliwo-biale'];
+const nazwy = new Map(katalog.plytki.map((p) => [p.arkusz, p.nazwa]));
+const wzory = await Promise.all(TON.map(async (a) => ({ nazwa: nazwy.get(a)!, src: await tx(a, 360) })));
 
-// Hero: projekt 3D salonu przerobiony generatorem na fotorealistyczną łazienkę, w dwóch stylach płytek (2612 px).
-// Jasna wersja jest pocięta na siatkę kafli, które kładą się na ciemnej od podłogi w górę.
-const KOL = 10;
-const RZ = 6;
+// Hero: projekt 3D salonu przerobiony generatorem na fotorealistyczną łazienkę, w dwóch stylach płytek (2612 px)
 const fotoB = (await getImage({ src: heroJasny, width: 2612, format: 'webp', quality: 80 })).src;
 const fotoBm = (await getImage({ src: heroJasny, width: 1200, format: 'webp', quality: 76 })).src;
-const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
-  const c = i % KOL;
-  const r = Math.floor(i / KOL);
-  return { c, r, d: ((RZ - 1 - r + c * 0.45) / (RZ - 1 + (KOL - 1) * 0.45)).toFixed(3) };
-});
 ---
 
 <Czysta title={t.title} description={t.description} faq={t.faq.pytania}>
@@ -69,9 +63,6 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     <div class="hero-kadr">
       <div class="hero-foto">
         <Image src={heroCiemny} alt="Projekt łazienki z salonu: czarny marmur, drewno i kabina walk-in" widths={[1200, 1800, 2612]} sizes="100vw" quality={80} loading="eager" fetchpriority="high" />
-        <div class="kafle" aria-hidden="true" style={`--foto:url(${fotoB});--foto-m:url(${fotoBm})`}>
-          {kafle.map((k) => <i style={`--c:${k.c};--r:${k.r};--d:${k.d}`} />)}
-        </div>
         <img class="hero-po" srcset={`${fotoBm} 1200w, ${fotoB} 2612w`} sizes="100vw" src={fotoB} alt="Ten sam projekt w jasnym marmurze ze złotą armaturą" width="2612" height="1632" decoding="async" />
       </div>
     </div>
@@ -111,16 +102,9 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
         <a class="link" href="/wizualizacja/">Zobacz je na zdjęciu swojej łazienki</a>
       </div>
     </div>
-    <div class="sciana" data-sciana>
-      {
-        [wzory, [...wzory].reverse()].map((rzad, nr) => (
-          <ul class="sciana-rzad" aria-hidden={nr ? 'true' : undefined}>
-            {[0, 1].map((kopia) => rzad.map((w) => <li aria-hidden={kopia ? 'true' : undefined} style={`background-image:url(${w.src})`}><span>{w.nazwa}</span></li>))}
-          </ul>
-        ))
-      }
-      <span class="sciana-swiatlo" aria-hidden="true"></span>
-    </div>
+    <ul class="srodek wzornik" data-wjazd>
+      {wzory.map((w) => <li><i style={`background-image:url(${w.src})`} />{w.nazwa}</li>)}
+    </ul>
   </section>
 
   <section class="sekcja" aria-labelledby="oferta-h">
@@ -231,25 +215,17 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
 
 <style is:global>
   @property --p { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
-  /* Pierwszy ekran: zdjęcie projektu na cały ekran. Co kilka sekund łazienka sama przekłada się na drugi styl
-     kafel po kaflu. --t (0..1): 0 = ciemny styl, 1 = jasny marmur. Zmienia ją atrybut data-styl, resztę robi przejście. */
-  @property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
-  .hero { --hh: min(calc(100svh - var(--gora)), 1100px); --fh: max(var(--hh), 620px); position: relative; isolation: isolate; height: var(--hh); min-height: 620px; overflow: hidden; background: #000; color: #fff; transition: --t 2s cubic-bezier(0.65, 0, 0.35, 1); }
-  .hero[data-styl='b'] { --t: 1; }
+  /* Pierwszy ekran: zdjęcie projektu na cały ekran. Co kilka sekund jasna wersja spokojnie przenika przez ciemną i z powrotem. */
+  .hero { --hh: min(calc(100svh - var(--gora)), 1100px); --fh: max(var(--hh), 620px); position: relative; isolation: isolate; height: var(--hh); min-height: 620px; overflow: hidden; background: #000; color: #fff; }
   .hero :focus-visible { outline-color: #fff; }
   .hero-kadr { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   /* przyciemnienie pod tekst (z lewej) i pod dolny pasek */
   .hero-kadr::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 6 7 / 0.92), rgb(6 6 7 / 0.7) 30%, rgb(6 6 7 / 0) 62%), linear-gradient(0deg, rgb(6 6 7 / 0.72), rgb(6 6 7 / 0) 30%); }
-  /* zdjęcie zawsze w swoich proporcjach (2612 x 1632) i zawsze zakrywa kadr, żeby siatka kafli trafiała w obraz */
+  /* zdjęcie zawsze w swoich proporcjach (2612 x 1632) i zawsze zakrywa kadr */
   .hero-foto { position: absolute; top: 50%; left: 50%; width: max(100%, calc(var(--fh) * 1.6005)); aspect-ratio: 2612 / 1632; translate: -50% -50%; }
   .hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-po { opacity: clamp(0, calc((var(--t) - 0.95) * 40), 1); }
-  .kafle { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(6, 1fr); perspective: 1400px; }
-  /* --k: postęp jednego kafla. Kafle z dołu (małe --d) lądują pierwsze. Siatka 10 x 6 jak w KOL i RZ. */
-  .kafle i { --k: clamp(0, calc((var(--t) * 1.7 - var(--d)) * 3.2), 1); background: var(--foto-m) calc(var(--c) * 11.1111%) calc(var(--r) * 20%) / 1000% 600%; opacity: calc(var(--k) * 4);
-    transform: translate3d(0, calc((1 - var(--k)) * -40px), 0) rotateX(calc((1 - var(--k)) * 26deg)) scale(calc(1.14 - var(--k) * 0.14));
-    box-shadow: 0 calc((1 - var(--k)) * 30px) calc((1 - var(--k)) * 40px) rgb(0 0 0 / calc((1 - var(--k)) * 0.6)); }
-  @media (min-width: 901px) { .kafle i { background-image: var(--foto); } }
+  .hero-po { opacity: 0; scale: 1.03; transition: opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1), scale 3.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .hero[data-styl='b'] .hero-po { opacity: 1; scale: 1; }
 
   .hero-uklad { display: grid; grid-template-rows: 1fr auto; gap: 32px; height: 100%; padding-block: clamp(40px, 5vw, 72px) clamp(26px, 3vw, 40px); }
   .hero-srodek { display: grid; gap: clamp(22px, 2.4vw, 34px); align-content: center; justify-items: start; max-width: 52rem; }
@@ -298,24 +274,13 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     .przelacznik { order: 3; position: static; padding: 22px var(--brzeg) 30px; background: none; border: 0; backdrop-filter: none; }
   }
 
-  /* Wzory: ciemna ściana z płytek ułożonych na mijankę. Stoi w półmroku, a plama światła
-     odsłania wzory: sama wędruje po ścianie, a po najechaniu idzie za kursorem (--sx, --sy). */
-  @property --sx { syntax: '<length-percentage>'; inherits: true; initial-value: 30%; }
+  /* Wzory: wzornik jak w salonie. Jeden rząd próbek od ciemnych do jasnych, bez ruchu; na telefonie przesuwa się palcem. */
   .wzory { color: #fff; padding-top: clamp(64px, 7vw, 112px); border-top: 1px solid rgb(255 255 255 / 0.1); }
   .wzory .lead { color: rgb(255 255 255 / 0.68); }
   .wzory :focus-visible { outline-color: #fff; }
-  .sciana { --kafel: clamp(150px, 15vw, 290px); position: relative; overflow: hidden; display: grid; gap: 3px; }
-  .sciana-rzad { display: flex; gap: 3px; width: max-content; animation: tor 160s linear infinite; }
-  .sciana-rzad + .sciana-rzad { margin-left: calc(var(--kafel) / -2); }
-  @keyframes tor { to { translate: calc(-50% - 1.5px) 0; } }
-  .sciana-rzad li { position: relative; flex: none; width: var(--kafel); aspect-ratio: 1; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
-  .sciana-rzad span { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; background: rgb(255 255 255 / 0.94); color: #141414; font-size: 0.84rem; opacity: 0; translate: 0 6px; transition: opacity 0.3s, translate 0.3s; }
-  .sciana-rzad li:hover span { opacity: 1; translate: 0; }
-  .sciana-swiatlo { --sy: 46%; position: absolute; inset: 0; pointer-events: none; animation: swiatlo 16s ease-in-out infinite alternate;
-    background: radial-gradient(circle clamp(150px, 24vw, 460px) at var(--sx) var(--sy), rgb(11 11 12 / 0), rgb(11 11 12 / 0.3) 42%, rgb(11 11 12 / 0.86)); }
-  .sciana-swiatlo.reka { animation: none; }
-  @keyframes swiatlo { to { --sx: 70%; } }
-  @media (prefers-reduced-motion: reduce) { .sciana { overflow-x: auto; } }
+  .wzornik { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(10px, 1.2vw, 20px); overflow-x: auto; scrollbar-width: none; }
+  .wzornik li { display: grid; gap: 12px; align-content: start; font-size: 0.86rem; line-height: 1.35; color: rgb(255 255 255 / 0.62); }
+  .wzornik i { aspect-ratio: 4 / 5; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
 
   /* Wspólne układy sekcji */
   .naglowek { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 20px clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -329,6 +294,7 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .wiersz .link { white-space: nowrap; }
   @media (max-width: 900px) {
     .naglowek, .dwa { grid-template-columns: 1fr; }
+    .wzornik { grid-auto-columns: 122px; }
     .wiersz { flex-direction: column; align-items: flex-start; }
     .wiersz b { display: block; margin: 0 0 4px; }
   }
@@ -428,16 +394,6 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     }),
   );
   if (!spokojnie) zegar = window.setInterval(() => !document.hidden && pokaz(scena.dataset.styl === 'a' ? 'b' : 'a'), 5600);
-
-  // Ściana wzorów: światło idzie za kursorem
-  const sciana = document.querySelector<HTMLElement>('[data-sciana]')!;
-  const swiatlo = sciana.querySelector<HTMLElement>('.sciana-swiatlo')!;
-  sciana.addEventListener('pointermove', (e) => {
-    const r = sciana.getBoundingClientRect();
-    swiatlo.classList.add('reka');
-    swiatlo.style.setProperty('--sx', e.clientX - r.left + 'px');
-    swiatlo.style.setProperty('--sy', e.clientY - r.top + 'px');
-  });
 
   // Suwak przed i po: odsłania się przy przewijaniu, dopóki klient sam go nie złapie
   const porownaj = document.querySelector<HTMLElement>('[data-porownaj]')!;
