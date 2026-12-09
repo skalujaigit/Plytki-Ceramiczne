@@ -1,6 +1,6 @@
 /* Osobna strona kalkulatora (do pokazania na spotkaniu): plytki z wybranego stylu, wymiary lazienki, wynik w paczkach. */
-import { wczytajKatalog, K, PLASZCZYZNY, plytka, zTekstu } from './wzory.js?v=c9080353';
-import { DOMYSLNE, naprawWymiary, policz } from './kalkulator.js?v=c9080353';
+import { wczytajKatalog, K, PLASZCZYZNY, plytka, zTekstu } from './wzory.js?v=947ae3f9';
+import { DOMYSLNE, naprawWymiary, policz } from './kalkulator.js?v=947ae3f9';
 
 const $ = (id) => document.getElementById(id), NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Ściana akcentowa' };
 const liczba = (x) => x.toLocaleString('pl-PL', { maximumFractionDigits: 2 });

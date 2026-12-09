@@ -1,6 +1,6 @@
 /* Wspolne drobiazgi generatora ze zdjec (wizualizacja.js) i generatora wnetrz (wnetrza.js). */
-import { PLASZCZYZNY, zTekstu } from './wzory.js?v=c9080353';
-import { USTAWIENIA } from './ustawienia.js?v=c9080353';
+import { PLASZCZYZNY, zTekstu } from './wzory.js?v=947ae3f9';
+import { USTAWIENIA } from './ustawienia.js?v=947ae3f9';
 
 export const $ = (id) => document.getElementById(id);
 let dymekT;
