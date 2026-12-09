@@ -1,8 +1,8 @@
 /* Generator wnetrz: jedno zdjecie od zera, potem kolejne kadry tego samego pomieszczenia i inne odslony kolorystyczne. */
-import { wczytajKatalog, K, PLASZCZYZNY, naTekst, opis, plotno } from './wzory.js?v=e49120d3';
-import { zmienWiz } from './stan.js?v=e49120d3';
-import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=e49120d3';
-import { $, pobierz, przycisk, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=e49120d3';
+import { wczytajKatalog, K, PLASZCZYZNY, naTekst, opis, plotno } from './wzory.js?v=c9080353';
+import { zmienWiz } from './stan.js?v=c9080353';
+import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=c9080353';
+import { $, pobierz, przycisk, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=c9080353';
 
 const NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Akcent' };
 const BLEDY = { ...KOMUNIKATY, zdjecie: 'Tego zdjęcia płytki nie da się użyć. Wybierz inne, najlepiej JPG zrobione na wprost.', odmowa: 'Nie udało się przygotować tego wnętrza. Spróbuj ponownie.' };
@@ -21,8 +21,8 @@ async function probkiDla(idStylu) {
   return probkiModelu.get(idStylu);
 }
 
-async function kadr(ujecie, w, pl, wzorzec) {
-  const dane = { pomieszczenie: w.pomieszczenie, widok: w.widok, swiatlo: w.swiatlo, ujecie, wzorzec };
+async function kadr(ujecie, w, pl, wzorzec, spis) {
+  const dane = { pomieszczenie: w.pomieszczenie, widok: w.widok, swiatlo: w.swiatlo, ujecie, wzorzec, ...spis };
   if (pl.wlasne) { dane.wlasne = pl.wlasne; dane.zgoda = true; } else { dane.styl = pl.styl; dane.probki = await probkiDla(pl.styl); }
   return zapytajWorker('/studio', dane, AbortSignal.timeout(130000));
 }
@@ -73,7 +73,7 @@ async function zrob() {
     const blob = await kadr('ogolne', w, pl), { data } = await zmniejsz(blob);
     for (const k of seria?.kadry || []) if (k.url) URL.revokeObjectURL(k.url);
     const k = { id: 'ogolne', nazwa: 'Ujęcie ogólne', pl, blob, url: URL.createObjectURL(blob), wzorzec: data };
-    seria = { wybor: w, kadry: [k] };
+    seria = { wybor: w, kadry: [k], spis: blob.spis ? { spis: blob.spis, podpis: blob.podpis } : undefined };
     pokaz(k);
     $('poWnetrzu').hidden = false; $('wiecej').hidden = false; $('zrob').textContent = 'Zrób nowe wnętrze';
     if (innerWidth >= 1000) $('poWnetrzu').scrollIntoView({ block: 'start' });
@@ -91,7 +91,7 @@ async function dorob(lista) {
   let kod = null, pierwszy = true;
   await Promise.all(lista.map(async (k) => {
     try {
-      k.blob = await kadr(k.ujecie, s.wybor, k.pl, s.kadry[0].wzorzec); k.url = URL.createObjectURL(k.blob);
+      k.blob = await kadr(k.ujecie, s.wybor, k.pl, s.kadry[0].wzorzec, s.spis); k.url = URL.createObjectURL(k.blob);
       if (pierwszy) { pierwszy = false; pokaz(k); } else rysujPasek();
     } catch (e) { k.padl = true; kod = e.kod || 'model'; rysujPasek(); }
   }));
@@ -106,7 +106,7 @@ function chipy(id, lista, pole) {
 }
 
 async function start() {
-  try { [S] = await Promise.all([fetch('data/studio.json?v=e49120d3').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), wczytajKatalog()]); }
+  try { [S] = await Promise.all([fetch('data/studio.json?v=c9080353').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), wczytajKatalog()]); }
   catch { return blad('Nie udało się wczytać generatora. Odśwież stronę.'); }
   chipy('pomieszczenia', S.pomieszczenia, 'pomieszczenie'); chipy('widoki', S.widoki, 'widok'); chipy('swiatla', S.swiatla, 'swiatlo');
   const st = $('style'), ikona = document.createElement('span'); ikona.className = 'plus'; ikona.textContent = '+';

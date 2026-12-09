@@ -1,6 +1,6 @@
 /* Wspolne drobiazgi generatora ze zdjec (wizualizacja.js) i generatora wnetrz (wnetrza.js). */
-import { PLASZCZYZNY, zTekstu } from './wzory.js?v=e49120d3';
-import { USTAWIENIA } from './ustawienia.js?v=e49120d3';
+import { PLASZCZYZNY, zTekstu } from './wzory.js?v=c9080353';
+import { USTAWIENIA } from './ustawienia.js?v=c9080353';
 
 export const $ = (id) => document.getElementById(id);
 let dymekT;
@@ -51,6 +51,8 @@ export async function zapytajWorker(trasa, dane, sygnal) {
   const r = await fetch(USTAWIENIA.AI_URL.replace(/\/$/, '') + trasa, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: sygnal, body: JSON.stringify(dane) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.obraz) throw Object.assign(new Error(j.blad || 'http_' + r.status), { kod: j.blad });
-  return (await fetch(j.obraz)).blob();
+  const b = await (await fetch(j.obraz)).blob();
+  if (j.spis) Object.assign(b, { spis: j.spis, podpis: j.podpis });   // spis przedmiotow z pierwszego kadru dla nastepnych
+  return b;
 }
 export const rozszerzenie = (b) => (b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');

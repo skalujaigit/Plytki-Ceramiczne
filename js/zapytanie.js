@@ -1,6 +1,6 @@
 /* Zapytanie do salonu: formularz z dolaczona wizualizacja i lista plytek. */
-import { stan, sledz } from './stan.js?v=e49120d3';
-import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=e49120d3';
+import { stan, sledz } from './stan.js?v=c9080353';
+import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=c9080353';
 
 const $ = (id) => document.getElementById(id);
 const pole = (t, txt) => Object.assign(document.createElement(t), { textContent: txt });

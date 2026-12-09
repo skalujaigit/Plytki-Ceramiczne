@@ -117,6 +117,13 @@ const FOTO = [
   'No people, no text, no letters, no logos, no watermark, no frame, no collage. Bottles, books and fittings are plain and unbranded, without labels. Shower glass is clear and colourless.',
 ].join('\n');
 
+/* Co musi zostac takie samo w kolejnym kadrze. Spis jest zrodlem prawdy, obraz 1 pokazuje wyglad. */
+const STALE = (spis) => [
+  'It is the same room as in image 1, photographed a few minutes later in the same light: same layout, same window and view, same tiles on the same surfaces.',
+  spis ? `Complete inventory of this room, written from image 1. It is fixed: every item keeps its place on the same wall, its count, shape, size, material and colour. Every item that falls inside the new frame is in the picture, including small ones like shelves, towels, plants and bottles; each appears exactly as many times as listed.\n${spis}` : 'Every object of image 1 keeps its place, count, shape, size, material and colour; each appears exactly as many times as in image 1, and every object that falls inside the new frame is in the picture, including small ones like shelves, towels and plants.',
+  'Where a description here differs from image 1, image 1 is right. The parts of the room that image 1 does not show are calm tiled wall and floor surfaces with at most a towel or a plant.',
+].join('\n');
+
 /* Skad biora sie plytki: styl z katalogu albo zdjecia plytek wgrane przez salon (wtedy klient podaje tylko format). */
 function plytkiStudia(d, pom) {
   const opisy = [], obrazy = [], dodaj = (gdzie, opis_, url) => { obrazy.push(obraz(url, MAX_PROBKA)); opisy.push({ gdzie, opis: opis_ }); };
@@ -136,7 +143,7 @@ function plytkiStudia(d, pom) {
   return { opisy, obrazy, nastroj: s.en.replaceAll('bathroom', 'interior') };
 }
 
-function polecenieStudia(d) {
+function polecenieStudia(d, spis) {
   const pom = z(STU.pomieszczenia, d.pomieszczenie), wid = z(STU.widoki, d.widok), sw = z(STU.swiatla, d.swiatlo), uj = d.ujecie === 'wariant' ? null : z(STU.ujecia, d.ujecie), pl = plytkiStudia(d, pom);
   const pierwsze = uj?.id === 'ogolne', n = pierwsze ? 1 : 2;
   const plytki_ = pl.opisy.map((o, i) => `- ${o.gdzie}: ${o.opis}. Reference: image ${i + n}.`).join('\n');
@@ -150,9 +157,37 @@ function polecenieStudia(d) {
   };
   const tekst = uj
     ? [pierwsze ? `Create one photorealistic image of ${pom.en}.` : `Image 1 is a photo of ${pom.en}. It only documents how the room looks. Do NOT edit it and do NOT return it: take a completely new photo in the same room from a different place. A picture with the same composition as image 1 is a failure.`,
-      kadr[uj.id], pierwsze ? '' : 'Same room as in image 1: same layout, furniture, fixtures, decorations, tiles on the same surfaces, window view and time of day. Where a description here differs from image 1, image 1 is right: the washbasin, worktop, tap, mirror and every other object keep exactly the shape, material and colour they have in image 1. Count the fixtures in image 1 and show each one only once: one toilet stays one toilet, one washbasin stays one washbasin; never duplicate a toilet, washbasin, bathtub, shower, mirror or window. Parts that were hidden in image 1 may show only plain tiled wall or floor.', `Tiles (flat reference swatches follow, style swatches show 1.6 x 1.6 m; match colour, veining, layout and real-world scale):\n${plytki_}`, `Mood: ${pl.nastroj}.`, okno, swiatlo, 'Styling: a few tasteful everyday objects, fresh plants or flowers, folded towels or textiles where they make sense; tidy, not crowded.', FOTO]
-    : [`Image 1 is a photo of ${pom.en}. Show the SAME room from exactly the same camera position in a different colour version. Keep the layout, perspective, window, view and light.`, `Replace all tiles, each surface completely:\n${plytki_}`, `Adapt furniture fronts, metal finish and textiles to the new tiles, piece by piece, in the same positions. Mood: ${pl.nastroj}.`, FOTO];
+      kadr[uj.id], pierwsze ? '' : STALE(spis), `Tiles (flat reference swatches follow, style swatches show 1.6 x 1.6 m; match colour, veining, layout and real-world scale):\n${plytki_}`, `Mood: ${pl.nastroj}.`, okno, swiatlo, 'Styling: a few tasteful everyday objects, fresh plants or flowers, folded towels or textiles where they make sense; tidy, not crowded.', FOTO]
+    : [`Image 1 is a photo of ${pom.en}. Show the SAME room from exactly the same camera position in a different colour version. Keep the layout, perspective, window, view and light.`, STALE(spis), `Replace all tiles, each surface completely:\n${plytki_}`, `Adapt furniture fronts, metal finish and textiles to the new tiles, piece by piece, in the same positions. Mood: ${pl.nastroj}.`, FOTO];
   return { tekst: tekst.filter(Boolean).join('\n'), obrazy: [...(pierwsze ? [] : [obraz(d.wzorzec, MAX_ZDJECIE)]), ...pl.obrazy] };
+}
+
+/* Spis przedmiotow z pierwszego kadru. Model obrazu dostaje go przy kazdym kolejnym kadrze, wiec wszystkie kadry opieraja sie na tej samej liscie.
+   Spis wraca do przegladarki z podpisem HMAC (klucz wyprowadzony z sekretu), zeby klient nie mogl podmienic tresci polecenia. */
+const SPIS = 'You are documenting a room for a photographer who will shoot it again from other angles. Look at this interior photo and write a complete inventory in English, plain text, at most 230 words. Start with one line on the room shape and approximate size. Then list every item grouped by where it is, as seen from this camera: LEFT WALL, BACK WALL, RIGHT WALL, FLOOR, CEILING, WINDOW. For each item give the count, what it is, colour and material, approximate size and its exact position (height, what it stands next to). Include small things: shelves, niches, towels and towel rails, plants, bottles, candles, lamps and LED strips, mirrors, radiators, toilet roll holders, flush plates, baskets, rugs. Also say which surfaces are tiled with which tile. Facts only, no opinions.';
+async function podpis(env, tekst) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('spis:' + env.OPENROUTER_API_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+  return { k, s: async () => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(tekst))))) };
+}
+async function sprawdzSpis(env, d) {
+  if (typeof d.spis !== 'string' || typeof d.podpis !== 'string' || d.spis.length > 3000 || d.podpis.length > 100) return null;
+  let sig; try { sig = Uint8Array.from(atob(d.podpis), (c) => c.charCodeAt(0)); } catch { return null; }
+  const { k } = await podpis(env, d.spis);
+  return (await crypto.subtle.verify('HMAC', k, sig, new TextEncoder().encode(d.spis))) ? d.spis : null;
+}
+async function spisz(env, url, sygnal) {
+  const t0 = Date.now();
+  try {
+    const r = await fetch((env.OPENROUTER_BASE || 'https://openrouter.ai/api/v1') + '/chat/completions', {
+      method: 'POST', signal: AbortSignal.any([sygnal, AbortSignal.timeout(30_000)]),
+      headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'X-Title': 'Wizualizacja plytek' },
+      body: JSON.stringify({ model: env.MODEL_SPISU || 'google/gemini-3.5-flash', messages: [{ role: 'user', content: [{ type: 'text', text: SPIS }, foto(url)] }], provider: { data_collection: 'deny' } }),
+    });
+    const j = await r.json().catch(() => ({})), t = j.choices?.[0]?.message?.content;
+    if (!r.ok || typeof t !== 'string' || t.length < 80) throw new Error(`${r.status} ${String(j.error?.message || '').slice(0, 150)}`);
+    console.log(JSON.stringify({ co: 'spis', ms: Date.now() - t0, koszt: j.usage?.cost, dl: t.length }));
+    return t.slice(0, 3000);
+  } catch (e) { console.error(JSON.stringify({ co: 'blad_spisu', ms: Date.now() - t0, blad: e.message })); return null; }
 }
 
 async function model(env, nazwa, tresc, sygnal, kadr) {
@@ -176,9 +211,15 @@ function wizualizacja(d) {
   if (!czesci || d.zgoda !== true || !d.plytki || !d.probki) throw new Blad('dane', 400);
   return { tresc: [{ type: 'text', text: polecenie(d, czesci) }, foto(obraz(d.zdjecie, MAX_ZDJECIE)), ...czesci.map((k) => foto(obraz(d.probki[k], MAX_PROBKA)))], opis: d.zakres, kadr: { image_size: '2K' } };
 }
-function studio(d) {
-  const { tekst, obrazy } = polecenieStudia(d);
-  return { tresc: [{ type: 'text', text: tekst }, ...obrazy.map(foto)], opis: `${d.pomieszczenie}/${d.ujecie}`, kadr: { aspect_ratio: '4:5', image_size: '2K' } };
+async function studio(d, env, sygnal) {
+  let spis = null;
+  if (d.ujecie !== 'ogolne') spis = (await sprawdzSpis(env, d)) || (await spisz(env, obraz(d.wzorzec, MAX_ZDJECIE), sygnal));
+  const { tekst, obrazy } = polecenieStudia(d, spis);
+  return {
+    tresc: [{ type: 'text', text: tekst }, ...obrazy.map(foto)], opis: `${d.pomieszczenie}/${d.ujecie}${spis ? '+spis' : ''}`, kadr: { aspect_ratio: '4:5', image_size: '2K' },
+    // pierwszy kadr: od razu spisujemy, co na nim jest, i oddajemy spis z podpisem do nastepnych zapytan
+    poObrazie: d.ujecie === 'ogolne' ? async (u) => { const t = await spisz(env, u, sygnal); return t ? { spis: t, podpis: await (await podpis(env, t)).s() } : {}; } : null,
+  };
 }
 const TRASY = { '/wizualizacja': wizualizacja, '/studio': studio };
 
@@ -189,19 +230,21 @@ async function obsluz(trasa, request, env, ctx, origin) {
 
   const d = await czytaj(request);
   if (!d || typeof d !== 'object') throw new Blad('dane', 400);
-  const { tresc, opis, kadr } = TRASY[trasa](d);
   if (trasa === '/wizualizacja') await turnstile(env, d.turnstile, ip);   // seria kadrow to kilka zapytan naraz, a token jest jednorazowy
 
+  if (trasa === '/studio') polecenieStudia({ ...d, wzorzec: d.ujecie === 'ogolne' ? undefined : d.wzorzec }, null);  // zle dane: blad przed pobraniem limitu
+  else wizualizacja(d);
   const licznik = env.LICZNIK.get(env.LICZNIK.idFromName('salon')), bilet = await licznik.wez(ip, Number(env.LIMIT_IP) || 6, Number(env.LIMIT_DZIEN) || 120);
   if (!bilet) throw new Blad('limit', 429);
 
   const t0 = Date.now(), sygnal = AbortSignal.timeout(CZAS_MS);
-  let blad;
+  let blad, tresc, opis, kadr, poObrazie;
+  try { ({ tresc, opis, kadr, poObrazie } = await TRASY[trasa](d, env, sygnal)); } catch (e) { ctx.waitUntil(licznik.oddaj(bilet.klucz)); throw e; }
   for (const nazwa of String(env.MODELE).split(',').map((x) => x.trim()).filter(Boolean)) {
     try {
       const { u, koszt } = await model(env, nazwa, tresc, sygnal, kadr);
       console.log(JSON.stringify({ co: trasa, model: nazwa, ms: Date.now() - t0, opis, koszt }));
-      return json({ obraz: u, zostalo: bilet.zostalo }, 200, origin);
+      return json({ obraz: u, zostalo: bilet.zostalo, ...(poObrazie ? await poObrazie(u).catch(() => ({})) : {}) }, 200, origin);
     } catch (e) {
       blad = e;
       console.error(JSON.stringify({ co: 'blad_modelu', model: nazwa, ms: Date.now() - t0, blad: e.message }));
