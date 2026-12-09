@@ -71,6 +71,7 @@ if (faq.length)
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
@@ -258,6 +259,18 @@ if (faq.length)
         const ramka = Object.assign(document.createElement('iframe'), { src: b.dataset.mapa!, title: 'Mapa dojazdu do salonu', loading: 'lazy' });
         b.closest('.salon-mapa')!.replaceChildren(ramka);
       });
+
+      // Odsłanianie przy przewijaniu
+      const widz = new IntersectionObserver(
+        (wpisy) =>
+          wpisy.forEach((w) => {
+            if (!w.isIntersecting) return;
+            w.target.classList.add('widac');
+            widz.unobserve(w.target);
+          }),
+        { rootMargin: '0px 0px -12% 0px' },
+      );
+      document.querySelectorAll('[data-wjazd], [data-maska]').forEach((el) => widz.observe(el));
 
       // Pomiar: zdarzenia trafiają do dataLayer, GA4 albo piksel podpina się w jednym miejscu
       document.addEventListener('click', (e) => {
