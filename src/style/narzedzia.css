@@ -1,0 +1,207 @@
+/* Narzędzia: generatory, kalkulator i formularz. Korzysta ze zmiennych z strona.css; wybory to siatki płytek rozdzielone spoiną. */
+
+.narz-wstep { display: grid; gap: 20px; padding-top: clamp(26px, 4vw, 56px); }
+.narz-wstep .lead { max-width: 44em; }
+
+/* Układ generatora: obraz po lewej, panel wyboru po prawej */
+/* Narzędzie ma być blisko góry strony, więc ciemna sekcja ma tu mniejsze odstępy niż zwykle */
+.sekcja.ciemna.narz { margin-top: clamp(32px, 4vw, 56px); padding-block: clamp(28px, 4vw, 64px); }
+.narz-siatka { display: grid; gap: 28px; }
+.narz-scena { min-width: 0; display: grid; gap: 0; align-content: start; }
+.narz-panel { display: grid; gap: 26px; align-content: start; min-width: 0; }
+.narz-panel legend, .kafelki-pole legend { font-family: var(--naglowki); font-stretch: 90%; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; padding: 0; margin-bottom: 12px; }
+.szeroki { width: 100%; }
+.narz-noscript { padding-top: 24px; color: var(--noc-tekst); }
+@media (min-width: 1000px) {
+  .narz-siatka { grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); gap: clamp(32px, 3.4vw, 56px); align-items: start; }
+  .narz-scena { position: sticky; top: calc(var(--gora) + 20px); }
+}
+
+/* Siatka płytek do wyboru (Kafelki.astro) */
+.kafelki { display: grid; gap: var(--spoina); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.kafelek { position: relative; display: grid; align-content: start; gap: 8px; min-height: 52px; padding: 12px 14px; background: var(--plytka); color: var(--tusz); cursor: pointer; line-height: 1.25; font-weight: 500; transition: background-color 0.15s, color 0.15s; }
+.kafelek:hover { background: #fff; }
+.kafelek:has(input:checked) { background: var(--tusz); color: var(--plytka); }
+.kafelek:has(input:focus-visible) { outline: 3px solid var(--tusz); outline-offset: 3px; z-index: 1; }
+.kafelek:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.kafelek-nazwa { display: grid; gap: 2px; align-self: center; }
+.kafelek-nazwa small { font-size: 0.86rem; font-weight: 400; color: var(--tusz-2); }
+.kafelek:has(input:checked) .kafelek-nazwa small { color: var(--linia); }
+.kafelek-obrazy { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+.kafelek-obrazy img { width: 100%; height: 42px; object-fit: cover; }
+.kafelki-probki { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.kafelki-probki .kafelek { padding: 8px 8px 12px; }
+.kafelki-probki .kafelek-nazwa { padding-inline: 4px; }
+.kafelki-zdjecie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kafelki-zdjecie .kafelek { padding: 0 0 10px; gap: 8px; font-size: 0.95rem; }
+.kafelki-zdjecie .kafelek-nazwa { padding-inline: 10px; }
+.kafelki-zdjecie .kafelek-obrazy img { height: auto; aspect-ratio: 4 / 3; }
+
+/* W ciemnej sekcji płytki są grafitowe, wybrana jest jasna (złoto zostaje dla głównego przycisku) */
+.ciemna .kafelek { background: var(--noc-2); color: var(--plytka); }
+.ciemna .kafelek:hover { background: #2e2b26; }
+.ciemna .kafelek:has(input:checked) { background: var(--plytka); color: var(--tusz); }
+.ciemna .kafelek:has(input:focus-visible) { outline-color: var(--zloto); }
+.ciemna .kafelek-nazwa small { color: var(--noc-tekst); }
+.ciemna .kafelek:has(input:checked) .kafelek-nazwa small { color: var(--tusz-2); }
+
+/* Wgrywanie pliku: cały prostokąt jest klikalny, plik wybiera ukryte dostępnie pole */
+.wgraj { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 18px; border: 1.5px dashed var(--noc-tekst); cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.wgraj:hover { border-color: var(--plytka); background: var(--noc-2); }
+.wgraj:has(input:focus-visible) { outline: 3px solid var(--zloto); outline-offset: 3px; }
+.wgraj:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.wgraj > span { display: grid; gap: 2px; }
+.wgraj b { font-size: 1.08rem; font-weight: 600; }
+.wgraj small { color: var(--noc-tekst); font-size: 0.9rem; }
+.wgraj img { width: 56px; height: 56px; object-fit: cover; flex: none; }
+.narz-panel > fieldset > .drobne { margin-top: 10px; }
+
+/* Zgoda, błąd, komunikaty */
+.zgoda { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: 0.95rem; line-height: 1.45; cursor: pointer; }
+.zgoda input { width: 24px; height: 24px; margin: 0; accent-color: var(--tusz); cursor: pointer; }
+.ciemna .zgoda { color: var(--noc-tekst); }
+.ciemna .zgoda input { accent-color: var(--zloto); }
+.blad { background: var(--plytka); color: var(--blad); border-left: 5px solid var(--blad); padding: 12px 16px; font-weight: 600; line-height: 1.4; }
+
+/* Porównanie przed i po: dynamiczne obrazy, mechanika jak w PrzedPo.astro */
+.porownanie { position: relative; overflow: hidden; background: var(--noc-2); --x: 50%; margin-inline: calc(-1 * var(--brzeg)); }
+.porownanie > img { width: 100%; height: auto; }
+.porownanie > #po { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--x)); }
+.porownanie.jest::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--zloto); pointer-events: none; }
+.porownanie.jest::before { content: ''; position: absolute; z-index: 2; top: 50%; left: var(--x); width: 46px; height: 46px; margin: -23px; pointer-events: none; background: var(--zloto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23171614' stroke-width='2.5'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E"); }
+#granica { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.porownanie:has(#granica:focus-visible) { outline: 3px solid var(--zloto); outline-offset: 3px; }
+.znacznik { position: absolute; top: 14px; padding: 6px 12px; background: rgb(22 21 19 / 0.8); color: var(--plytka); font-size: 0.88rem; font-weight: 500; pointer-events: none; }
+.znacznik.lewy { left: 14px; }
+.znacznik.prawy { right: 14px; }
+@media (min-width: 1000px) { .porownanie { margin-inline: 0; } }
+
+/* Czekanie: kafle układają się na obrazie */
+.czekaj { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: rgb(22 21 19 / 0.45); }
+.czekaj-kafle { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); }
+.czekaj-kafle i { border: 1px solid rgb(243 187 52 / 0.45); background: rgb(22 21 19 / 0.6); opacity: 0; transition: opacity 0.35s; }
+.czekaj-kafle i.jest { opacity: 1; }
+.czekaj-tekst { position: relative; display: grid; gap: 6px; max-width: min(360px, calc(100% - 32px)); padding: 18px 22px; background: var(--noc); color: var(--plytka); text-align: center; line-height: 1.4; }
+.czekaj-tekst b { font-family: var(--naglowki); font-stretch: 88%; font-size: 1.8rem; font-weight: 600; color: var(--zloto); font-variant-numeric: tabular-nums; }
+.czekaj-tekst b:empty { display: none; }
+.czekaj-tekst span { font-size: 0.95rem; color: var(--noc-tekst); }
+
+/* Po wyniku */
+.po-wyniku { display: grid; gap: 14px; padding-top: 20px; }
+.wynik-tytul { font-size: 1.08rem; }
+.wynik-tytul b { font-family: var(--naglowki); font-stretch: 88%; font-size: 1.35rem; font-weight: 600; }
+
+/* Kroki i uwaga pod generatorem */
+.narz-kroki { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.narz-nr { font-family: var(--naglowki); font-stretch: 88%; font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--tusz-2); }
+.narz-uwaga { max-width: 52rem; margin-top: 26px; }
+.narz-faq { display: grid; gap: clamp(24px, 3vw, 40px); }
+@media (min-width: 1000px) { .narz-faq { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; } }
+
+/* Generator wnętrz */
+.kadr { position: relative; overflow: hidden; background: var(--noc-2); aspect-ratio: 4 / 5; margin-inline: calc(-1 * var(--brzeg)); }
+.kadr > img { width: 100%; height: 100%; object-fit: cover; }
+.wnetrza .czekaj-kafle { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(8, 1fr); }
+.kadry { display: flex; gap: var(--spoina); overflow-x: auto; padding-top: var(--spoina); }
+.kadry:empty { display: none; }
+.kadry button { flex: 0 0 96px; display: grid; gap: 6px; align-content: start; min-height: 44px; padding: 0 0 8px; border: 0; background: var(--noc-2); color: var(--plytka); text-align: left; font-size: 0.85rem; line-height: 1.2; }
+.kadry button > :last-child { padding-inline: 8px; }
+.kadry button[aria-pressed='true'] { background: var(--plytka); color: var(--tusz); }
+.kadry button:disabled { cursor: progress; }
+.kadry img, .kadry .pusty { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.kadry .pusty { display: grid; place-items: center; padding: 6px; text-align: center; color: var(--noc-tekst); border: 1px dashed var(--noc-linia); }
+.wnetrza .po-wyniku { gap: 16px; padding: 0 0 26px; border-bottom: 1px solid var(--noc-linia); }
+.kafelki-odslony { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.kafelki-odslony button { min-height: 48px; padding: 10px 12px; border: 0; background: var(--noc-2); color: var(--plytka); text-align: left; font-weight: 500; line-height: 1.25; }
+.kafelki-odslony button:hover:not(:disabled) { background: #2e2b26; }
+.kafelki-odslony button[aria-pressed='true'] { background: var(--plytka); color: var(--tusz); }
+.kafelki-odslony button:disabled { opacity: 0.5; cursor: not-allowed; }
+.wlasne { display: grid; gap: 14px; padding-top: 14px; }
+.wlasne-wiersz { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px; align-items: end; }
+.wlasne-wiersz .wgraj { min-height: 64px; padding: 10px 14px; }
+.pole-wyboru { display: grid; gap: 6px; font-size: 0.92rem; }
+.pole-wyboru select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--noc-linia); background: var(--noc-2); color: var(--plytka); }
+@media (max-width: 420px) { .wlasne-wiersz { grid-template-columns: 1fr; } }
+@media (min-width: 1000px) {
+  .wnetrza .narz-siatka { grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr); }
+  .wnetrza .narz-scena { grid-template-columns: minmax(0, 1fr) 96px; gap: var(--spoina); }
+  .kadr { margin: 0; max-height: calc(100vh - var(--gora) - 40px); width: 100%; }
+  .kadry { flex-direction: column; padding-top: 0; overflow-y: auto; max-height: calc(100vh - var(--gora) - 40px); }
+  .kadry button { flex: none; width: 96px; }
+}
+
+/* Kalkulator */
+.kalk { display: grid; gap: var(--spoina); }
+.kalk-dane, .kalk-wynik { background: var(--plytka); padding: clamp(22px, 3vw, 44px); display: grid; gap: 28px; align-content: start; min-width: 0; }
+.kalk-dane .kafelek { background: var(--fuga); }
+.kalk-dane .kafelek:hover { background: #f1efe9; }
+.kalk-dane .kafelek:has(input:checked) { background: var(--tusz); }
+.wymiary { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+.wymiary label { display: grid; gap: 6px; font-weight: 500; line-height: 1.25; align-content: space-between; }
+.wymiary .drobne { grid-column: 1 / -1; }
+.jedn { display: flex; background: #fff; border: 1.5px solid var(--tusz-2); }
+.jedn:focus-within { outline: 3px solid var(--tusz); outline-offset: 2px; }
+.jedn input { flex: 1; min-width: 0; width: 100%; height: 52px; padding: 10px 12px; border: 0; background: none; font-family: var(--naglowki); font-stretch: 90%; font-size: 1.4rem; font-weight: 600; outline: 0; font-variant-numeric: tabular-nums; }
+.jedn i { font-style: normal; padding-right: 12px; align-self: center; color: var(--tusz-2); }
+.powierzchnie { display: grid; gap: var(--spoina); }
+.powierzchnia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 16px; background: var(--fuga); }
+.powierzchnia h3 { grid-column: 1 / -1; font-size: 1.15rem; }
+.powierzchnia small { grid-column: 1 / -1; color: var(--tusz-2); font-size: 0.86rem; }
+.powierzchnia label { display: grid; gap: 4px; font-size: 0.9rem; font-weight: 500; }
+.powierzchnia select { width: 100%; min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--tusz-2); background: #fff; }
+.kalk-wynik h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.kalk-wynik table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.kalk-wynik th, .kalk-wynik td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--linia); vertical-align: baseline; font-weight: 400; }
+.kalk-wynik thead th { font-size: 0.88rem; color: var(--tusz-2); }
+.kalk-wynik thead th + th, .kalk-wynik td { text-align: right; padding-left: 12px; }
+.kalk-wynik tbody td { white-space: nowrap; font-weight: 600; }
+.kalk-wynik caption { text-align: left; font-family: var(--naglowki); font-stretch: 90%; font-weight: 600; font-size: 1.2rem; padding-bottom: 6px; }
+.kalk-wynik .zakup td { font-family: var(--naglowki); font-stretch: 90%; font-size: 1.3rem; }
+.kalk-wynik .zakup small { display: block; font-size: 0.86rem; color: var(--tusz-2); line-height: 1.35; margin-top: 2px; }
+@media (min-width: 1000px) {
+  .kalk { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .kalk-wynik { position: sticky; top: calc(var(--gora) + 20px); }
+}
+@media (max-width: 420px) { .wymiary { grid-template-columns: 1fr; } .powierzchnia { grid-template-columns: 1fr; } }
+
+/* Kontakt: formularz */
+.kontakt { display: grid; gap: var(--spoina); }
+.formularz, .zalaczniki, .kontakt-dane > * { background: var(--plytka); padding: clamp(22px, 3vw, 44px); min-width: 0; }
+.formularz { display: grid; gap: 22px; align-content: start; }
+.formularz h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.pola { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+.pole { display: grid; gap: 6px; align-content: start; }
+.pole.caly { grid-column: 1 / -1; }
+.pole > label, .pole legend { font-weight: 500; }
+.pole small { font-weight: 400; color: var(--tusz-2); }
+.pole input, .pole textarea { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid var(--tusz-2); background: #fff; }
+.pole textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+.pole [aria-invalid='true'] { border-color: var(--blad); border-width: 2px; }
+.pole-blad { color: var(--blad); font-weight: 600; font-size: 0.92rem; }
+.pole-blad:empty { display: none; }
+.formularz .kafelek { background: var(--fuga); }
+.formularz .kafelek:hover { background: #f1efe9; }
+.formularz .kafelek:has(input:checked) { background: var(--tusz); }
+.pulapka { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.koniec { display: grid; gap: 18px; align-content: start; }
+.koniec:focus { outline: none; }
+.koniec h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.zalaczniki { display: grid; gap: 18px; align-content: start; }
+.zalaczniki h2 { font-size: 1.35rem; }
+.zalacznik { display: grid; gap: 12px; }
+.zalacznik img { width: 100%; height: auto; }
+.zalacznik h3 { font-size: 1.1rem; }
+.zalacznik dl { margin: 0; display: grid; gap: 8px; font-size: 0.93rem; }
+.zalacznik dt { font-weight: 600; }
+.zalacznik dd { margin: 0; color: var(--tusz-2); line-height: 1.4; }
+.zalacznik + .zalacznik { padding-top: 18px; border-top: 1px solid var(--linia); }
+.przycisk-tekst { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.kontakt-dane { display: grid; gap: var(--spoina); margin-top: var(--spoina); }
+.kontakt-dane > * { display: grid; gap: 14px; align-content: start; }
+.kontakt-dane h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+.kontakt-dane .duzy { font-family: var(--naglowki); font-stretch: 88%; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; text-decoration: none; font-variant-numeric: tabular-nums; }
+@media (min-width: 1000px) {
+  .kontakt { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  .kontakt-dane { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+}
+@media (max-width: 560px) { .pola { grid-template-columns: 1fr; } }

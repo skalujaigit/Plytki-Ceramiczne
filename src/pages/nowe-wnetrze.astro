@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import Baza from '../layouts/Baza.astro';
+import Faq from '../components/Faq.astro';
+import Kafelki from '../components/narzedzia/Kafelki.astro';
+import Czekaj from '../components/narzedzia/Czekaj.astro';
+import '../style/narzedzia.css';
+import t from '../tresci/nowe-wnetrze.json';
+import firma from '../tresci/firma.json';
+import K from '../dane/plytki.json';
+import S from '../dane/studio.json';
+import przyklad from '../obrazy/przyklad.webp';
+
+const MINI = import.meta.glob<ImageMetadata>('../obrazy/narzedzia/mini/*.webp', { eager: true, import: 'default' });
+const mini = (tekst: string) => MINI[`../obrazy/narzedzia/mini/${tekst.split('.')[0]}.webp`].src;
+const style = [
+  ...K.style.map((s) => ({ id: s.id, nazwa: s.nazwa, obrazy: [s.podloga, s.sciany, s.akcent].map(mini) })),
+  { id: 'wlasne', nazwa: 'Płytka z Twojego zdjęcia', opis: 'Dodasz zdjęcie płytki' },
+];
+const formaty = Object.entries(K.formaty).filter(([, f]) => !('ksztalt' in f));
+---
+
+<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Nowe wnętrze od zera' }]} faq={t.faq}>
+  <section class="srodek narz-wstep">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </section>
+
+  <section class="sekcja ciemna narz wnetrza" id="generator" aria-labelledby="gen-h">
+    <div class="srodek narz-siatka">
+      <h2 id="gen-h" class="ukryte">Generator wnętrz</h2>
+      <div class="narz-scena">
+        <div class="kadr" id="kadrGlowny">
+          <Image id="scena" src={przyklad} widths={[720, 1080]} sizes="(min-width: 1000px) 50vw, 100vw" quality={78} loading="eager" fetchpriority="high" alt="Przykładowe wnętrze przygotowane w generatorze" />
+          <span class="znacznik lewy" id="przykladZnak">Przykład z generatora</span>
+          <Czekaj />
+        </div>
+        <div class="kadry" id="kadry" role="group" aria-label="Zdjęcia tego wnętrza"></div>
+      </div>
+
+      <form class="narz-panel" id="wnForm" novalidate>
+        <div class="po-wyniku" id="poWnetrzu" hidden>
+          <div class="akcje">
+            <button type="button" class="przycisk zloty" id="wyslijWn">Wyślij do salonu</button>
+            <button type="button" class="przycisk" id="pobierzWn">Pobierz obraz</button>
+          </div>
+          <button type="button" class="przycisk szeroki" id="wiecej">Pokaż to wnętrze z innych stron</button>
+          <fieldset class="kafelki-pole">
+            <legend>To samo wnętrze w innych kolorach</legend>
+            <div class="kafelki kafelki-odslony" id="odslony"></div>
+          </fieldset>
+          <p class="drobne">Wizualizacja poglądowa. Rzeczywisty kolor i struktura płytki mogą się różnić.</p>
+        </div>
+        <Kafelki name="pomieszczenie" legenda="Pomieszczenie" opcje={S.pomieszczenia} wybrane="prysznic" />
+        <div class="kafelki-pole">
+          <Kafelki name="styl" legenda="Płytki" opcje={style} wybrane="beton-i-drewno" wariant="probki" />
+          <div class="wlasne" id="wlasnePole" hidden>
+            <p class="drobne">Dodaj zdjęcie jednej płytki na wprost, w dziennym świetle. Wystarczy płytka na ściany albo na podłogę.</p>
+            {
+              [['sciany', 'Płytka na ściany'], ['podloga', 'Płytka na podłogę']].map(([k, n]) => (
+                <div class="wlasne-wiersz">
+                  <label class="wgraj">
+                    <input class="ukryte" type="file" id={`plik-${k}`} accept="image/*" />
+                    <img id={`mini-${k}`} alt={`Dodana ${n.toLowerCase()}`} hidden />
+                    <span><b>{n}</b><small>Zdjęcie JPG, PNG, WebP</small></span>
+                  </label>
+                  <label class="pole-wyboru">Format<select id={`format-${k}`}>{formaty.map(([id, f]) => <option value={id}>{f.nazwa}</option>)}</select></label>
+                </div>
+              ))
+            }
+            <label class="zgoda"><input type="checkbox" id="zgodaP" /><span>Zgadzam się na wysłanie zdjęć płytek do modelu AI, który przygotuje wizualizację. Zdjęć nie zapisujemy.</span></label>
+          </div>
+        </div>
+        <Kafelki name="widok" legenda="Widok z okna" opcje={S.widoki} wybrane="las" />
+        <Kafelki name="swiatlo" legenda="Światło" opcje={S.swiatla} wybrane="slonce" id="poleSwiatlo" />
+        <p class="blad" id="wnBlad" role="alert" hidden></p>
+        <button class="przycisk zloty szeroki" id="zrob">Zrób wnętrze</button>
+        <p class="drobne">Wzory są przykładowe. Jedno wnętrze powstaje zwykle w kilkanaście do kilkudziesięciu sekund.</p>
+      </form>
+    </div>
+    <noscript><p class="srodek narz-noscript">Do generatora potrzebny jest JavaScript. Zadzwoń do salonu: <a href={`tel:${firma.telLink}`}>{firma.tel}</a>.</p></noscript>
+  </section>
+
+  <section class="sekcja" aria-labelledby="kroki-h">
+    <div class="srodek">
+      <h2 id="kroki-h" class="ukryte">Jak to działa</h2>
+      <ol class="siatka narz-kroki">
+        {t.kroki.map((k, i) => <li class="kafel"><span class="narz-nr" aria-hidden="true">{i + 1}</span><h3>{k.tytul}</h3><p>{k.opis}</p></li>)}
+      </ol>
+      <p class="drobne narz-uwaga">{t.uwaga}</p>
+    </div>
+  </section>
+
+  <section class="sekcja" aria-labelledby="faq-h">
+    <div class="srodek narz-faq">
+      <h2 id="faq-h">Pytania o generator wnętrz</h2>
+      <Faq pytania={t.faq} />
+    </div>
+  </section>
+</Baza>
+
+<script>
+  import '../skrypty/wnetrza.js';
+</script>

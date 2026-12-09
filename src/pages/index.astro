@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Baza from '../layouts/Baza.astro';
 import Sciana from '../components/Sciana.astro';
 import PrzedPo from '../components/PrzedPo.astro';
@@ -19,11 +19,17 @@ const OBRAZY: Record<string, { src: ImageMetadata; alt: string }> = {
   'wyposazenie-lazienek': { src: umywalka, alt: 'Umywalka nablatowa na szafce łazienkowej' },
   'projekt-lazienki-3d': { src: projektA1, alt: 'Projekt 3D łazienki z czarnym marmurem i drewnem' },
 };
+// pierwsze zdjęcie ściany w hero to największy element ekranu: przeglądarka ma je pobrać od razu (te same parametry co w Sciana.astro)
+const [lcp, lcpM] = await Promise.all([getImage({ src: szara, width: 1000, format: 'webp', quality: 72 }), getImage({ src: szara, width: 640, format: 'webp', quality: 68 })]);
 const [glowne, ...reszta] = t.oferta.karty.filter((k) => OBRAZY[k.slug]);
 const firmy = t.oferta.karty.find((k) => !OBRAZY[k.slug]);
 ---
 
 <Baza title={t.title} description={t.description} faq={t.faq.pytania}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={lcpM.src} media="(max-width: 700px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={lcp.src} media="(min-width: 701px)" fetchpriority="high" />
+  </Fragment>
   <section class="hero">
     <div class="srodek hero-uklad">
       <div class="hero-tekst">
@@ -155,8 +161,14 @@ const firmy = t.oferta.karty.find((k) => !OBRAZY[k.slug]);
   .zaufanie li { display: flex; align-items: center; gap: 10px; }
   .zaufanie li::before { content: ''; width: 9px; height: 9px; background: var(--zloto); flex: none; }
   @media (max-width: 900px) {
-    .hero-uklad { grid-template-columns: 1fr; }
-    .hero-sciana { justify-self: stretch; width: 100%; }
+    /* telefon: nagłówek, ściana, dopiero potem reszta, żeby efekt był widać od razu */
+    .hero-uklad { grid-template-columns: 1fr; gap: 22px; }
+    .hero-tekst { display: contents; }
+    .hero-sciana { justify-self: stretch; width: 100%; order: 2; }
+    .hero-tekst .lead { order: 3; }
+    .hero-tekst .akcje { order: 4; }
+    .zaufanie { order: 5; }
+    .hero-tekst .akcje .przycisk { flex: 1 1 100%; }
   }
 
   /* Oferta: płytki różnej wielkości ułożone na spoinie */
@@ -184,7 +196,10 @@ const firmy = t.oferta.karty.find((k) => !OBRAZY[k.slug]);
   }
   @media (max-width: 560px) {
     .oferta { grid-template-columns: 1fr; }
-    .oferta-kafel.szeroki { grid-template-columns: 1fr; }
+    /* mniejsze kafle jako wiersze: zdjęcie obok opisu, żeby lista nie ciągnęła się w nieskończoność */
+    .oferta-kafel:not(.duzy):not(.firmy), .oferta-kafel.szeroki { grid-template-rows: none; grid-template-columns: 38% 1fr; }
+    .oferta-kafel:not(.duzy):not(.firmy) :global(img) { aspect-ratio: auto; min-height: 0; height: 100%; }
+    .oferta-opis { align-content: center; }
     .oferta-kafel.firmy { grid-template-columns: 1fr; padding: 0 0 22px; }
     .oferta-kafel.firmy .link { margin-left: clamp(18px, 2vw, 28px); }
   }
@@ -195,7 +210,7 @@ const firmy = t.oferta.karty.find((k) => !OBRAZY[k.slug]);
   .gen-suwak { aspect-ratio: 5 / 4; display: grid; }
   .gen-suwak :global(.przedpo) { aspect-ratio: 5 / 4; }
   .kroki { grid-template-columns: repeat(3, 1fr); margin-top: clamp(36px, 5vw, 72px); counter-reset: krok; }
-  .krok-nr { font-family: var(--naglowki); font-stretch: 84%; font-weight: 600; font-size: 1.05rem; width: 34px; height: 34px; display: grid; place-items: center; background: var(--zloto); color: var(--tusz); margin-bottom: 8px; }
+  .krok-nr { font-family: var(--naglowki); font-weight: 600; font-size: 1.05rem; width: 34px; height: 34px; display: grid; place-items: center; background: var(--zloto); color: var(--tusz); margin-bottom: 8px; }
   @media (max-width: 900px) {
     .gen { grid-template-columns: 1fr; }
     .kroki { grid-template-columns: 1fr; }
@@ -221,7 +236,7 @@ const firmy = t.oferta.karty.find((k) => !OBRAZY[k.slug]);
   .dlaczego-lewa { display: grid; gap: clamp(28px, 4vw, 52px); position: sticky; top: calc(var(--gora) + 32px); }
   .oceny { margin: 0; display: grid; gap: 22px; }
   .oceny div { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
-  .oceny dt { font-family: var(--naglowki); font-stretch: 80%; font-weight: 600; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.9; letter-spacing: -0.04em; min-width: 2.3em; }
+  .oceny dt { font-family: var(--naglowki); font-weight: 600; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.9; letter-spacing: -0.04em; min-width: 2.3em; }
   .oceny dd { margin: 0; color: var(--tusz-2); max-width: 17em; line-height: 1.4; }
   .dlaczego-punkty { grid-template-columns: 1fr 1fr; }
   .wyprzedaz { grid-column: 1 / -1; background: var(--zloto); grid-template-columns: 1fr auto; align-items: center; column-gap: 30px; }

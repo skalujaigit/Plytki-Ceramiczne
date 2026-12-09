@@ -18,9 +18,6 @@ const STYLE = [
 ];
 ---
 
-<link rel="preload" as="image" href={ima.src} media="(max-width: 700px)" fetchpriority="high" slot="head" />
-<link rel="preload" as="image" href={ia.src} media="(min-width: 701px)" fetchpriority="high" slot="head" />
-
 <figure class="sciana" data-sciana data-styl="a" style={`--a:url(${ia.src});--b:url(${ib.src});--am:url(${ima.src});--bm:url(${imb.src});--k:${K};--w:${W}`}>
   <div class="sciana-mur" role="img" aria-label="Ta sama łazienka w dwóch stylach: szary beton z drewnem oraz biały marmur ze złotą armaturą">
     {plytki.map((p) => <i style={`--x:${p.x};--y:${p.y}`}><b class="lico-a" /><b class="lico-b" /></i>)}
@@ -37,7 +34,7 @@ const STYLE = [
   .sciana { margin: 0; display: grid; gap: 14px; }
   .sciana-mur { display: grid; grid-template-columns: repeat(var(--k), 1fr); aspect-ratio: 1000 / 1241; perspective: 1600px; background: var(--linia); }
   .sciana-mur i { position: relative; transform-style: preserve-3d; --opoznienie: calc((var(--x) + var(--y)) * 62ms); transition: transform 0.95s var(--ruch) var(--opoznienie); animation: poloz 0.7s var(--ruch) both; animation-delay: calc(120ms + (var(--x) + var(--y)) * 45ms); }
-  .sciana-mur b { position: absolute; inset: -0.5px; backface-visibility: hidden; background-size: calc(var(--k) * 100%) calc(var(--w) * 100%); background-position: calc(var(--x) / (var(--k) - 1) * 100%) calc(var(--y) / (var(--w) - 1) * 100%); }
+  .sciana-mur b { position: absolute; inset: -1px; backface-visibility: hidden; background-size: calc(var(--k) * 100%) calc(var(--w) * 100%); background-position: calc(var(--x) / (var(--k) - 1) * 100%) calc(var(--y) / (var(--w) - 1) * 100%); }
   .lico-a { background-image: var(--a); }
   .lico-b { background-image: var(--b); transform: rotateY(180deg); }
   .sciana[data-styl='b'] .sciana-mur i { transform: rotateY(180deg); }
