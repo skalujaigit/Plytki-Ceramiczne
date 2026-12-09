@@ -17,6 +17,7 @@ import projektA2 from '../obrazy/projekt-a-2.jpg';
 import projektB1 from '../obrazy/projekt-b-1.jpg';
 import projektB2 from '../obrazy/projekt-b-2.jpg';
 import projektB4 from '../obrazy/projekt-b-4.jpg';
+import marmurTlo from '../obrazy/marmur-tlo.webp';
 
 const OBRAZY: Record<string, { src: ImageMetadata; alt: string }> = {
   'plytki-lazienkowe': { src: jasna, alt: 'Łazienka z białym marmurem na ścianach i podłodze' },
@@ -42,8 +43,8 @@ const STYLE = [
   { id: 'b', nazwa: 'Marmur ze złotem', probki: [await tx('marmur-bialy'), await tx('marmur-czarny')] },
 ];
 // Pas wzorów: każda tekstura z katalogu generatora raz
-const wzory = await Promise.all([...new Map(katalog.plytki.map((p) => [p.arkusz, p.nazwa])).entries()].filter(([a]) => tekstura(a) && !['mozaika-zielona', 'szkliwo-zielone'].includes(a)).map(async ([a, nazwa]) => ({ nazwa, src: await tx(a, 360) })));
-const marmur = await tx('marmur-czarny', 1280);
+const wzory = await Promise.all([...new Map(katalog.plytki.map((p) => [p.arkusz, p.nazwa])).entries()].filter(([a]) => tekstura(a) && !['mozaika-zielona', 'szkliwo-zielone'].includes(a)).map(async ([a, nazwa]) => ({ nazwa, src: await tx(a, 560) })));
+const marmur = (await getImage({ src: marmurTlo, width: 2400, format: 'webp', quality: 80 })).src;
 
 // Kafle w hero: zdjęcie drugiego stylu pocięte na siatkę. Przy przewijaniu kafle „kładą się” od podłogi w górę.
 const KOL = 6;
@@ -65,8 +66,9 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     </script>
   </Fragment>
 
-  <div class="hero-tor" data-tor>
-    <section class="hero" style={`--marmur:url(${marmur})`}>
+  <section class="hero">
+    <Image class="hero-tlo" src={marmurTlo} alt="" widths={[900, 1600, 2400, 3200]} sizes="100vw" quality={80} loading="eager" />
+    <div class="hero-uklad">
       <div class="hero-tekst">
         <div class="hero-srodek">
           <h1>{t.hero.h1}</h1>
@@ -79,15 +81,14 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
         <ul class="hero-fakty">{t.hero.zaufanie.map((z) => <li>{z}</li>)}</ul>
       </div>
 
-      <div class="scena" data-scena>
+      <div class="scena" data-scena data-styl="a">
         <div class="hero-obraz">
           <Image src={szara} alt="Wizualizacja łazienki: szary beton i podłoga jak drewno" widths={[640, 1000]} sizes="(max-width: 900px) 100vw, 50vw" quality={76} loading="eager" fetchpriority="high" />
           <div class="kafle" aria-hidden="true" style={`--foto:url(${jasnaFoto})`}>
             {kafle.map((k) => <i style={`--c:${k.c};--r:${k.r};--d:${k.d}`} />)}
           </div>
           <img class="hero-po" src={jasnaFoto} alt="Ta sama łazienka: biały marmur i złota armatura" width="1000" height="1241" decoding="async" />
-          <span class="hero-postep" aria-hidden="true"></span>
-          <span class="znaczek" data-podpowiedz>Ta sama łazienka, inne płytki</span>
+          <span class="znaczek">Ta sama łazienka, inne płytki</span>
         </div>
         <div class="probki" role="group" aria-label="Styl płytek w łazience">
           {
@@ -102,22 +103,26 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
           }
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <section class="wzory" aria-label="Przykładowe wzory płytek" data-wzory>
-    {
-      [wzory, [...wzory].reverse()].map((rzad, nr) => (
-        <div class="wzory-okno">
-          <ul class:list={['wzory-tor', nr && 'wstecz']} aria-hidden={nr ? 'true' : undefined}>
-            {[0, 1, 2, 3].map((kopia) => rzad.map((w) => <li aria-hidden={kopia ? 'true' : undefined} style={`background-image:url(${w.src})`}><span>{w.nazwa}</span></li>))}
+  <section class="wzory" aria-labelledby="wzory-h" data-wzory>
+    <div class="srodek naglowek" data-wjazd>
+      <h2 id="wzory-h">Wzory, które możesz przymierzyć u siebie</h2>
+      <div class="blok">
+        <p class="lead">To przykładowe wzory z generatora. Pełną ekspozycję zobaczysz w salonie.</p>
+        <a class="link" href="/wizualizacja/">Zobacz je na zdjęciu swojej łazienki</a>
+      </div>
+    </div>
+    <div class="sciana" data-sciana>
+      {
+        [wzory, [...wzory].reverse()].map((rzad, nr) => (
+          <ul class="sciana-rzad" aria-hidden={nr ? 'true' : undefined}>
+            {[0, 1].map((kopia) => rzad.map((w) => <li aria-hidden={kopia ? 'true' : undefined} style={`background-image:url(${w.src})`}><span>{w.nazwa}</span></li>))}
           </ul>
-        </div>
-      ))
-    }
-    <div class="srodek wzory-opis">
-      <p>Przykładowe wzory z generatora. Pełną ekspozycję zobaczysz w salonie.</p>
-      <a class="link" href="/wizualizacja/">Zobacz je na zdjęciu swojej łazienki</a>
+        ))
+      }
+      <span class="sciana-swiatlo" aria-hidden="true"></span>
     </div>
   </section>
 
@@ -176,8 +181,8 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     </div>
   </section>
 
-  <section class="galeria-tor" aria-labelledby="projekt-h" data-galeria>
-    <div class="galeria">
+  <section class="sekcja" aria-labelledby="projekt-h">
+    <div class="galeria" data-galeria tabindex="0" role="region" aria-label="Projekty 3D łazienek">
       <div class="galeria-pas">
         <div class="blok galeria-wstep">
           <h2 id="projekt-h">{t.projekt.naglowek}</h2>
@@ -190,6 +195,10 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
         </div>
         {RENDERY.map((r) => <div class="kadr"><Image src={r.src} alt={r.alt} widths={[640, 1000, 1680]} sizes="(max-width: 900px) 86vw, 60vw" quality={74} loading="lazy" /></div>)}
       </div>
+    </div>
+    <div class="srodek galeria-ster">
+      <button type="button" data-w="-1" aria-label="Poprzedni projekt" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button>
+      <button type="button" data-w="1" aria-label="Następny projekt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button>
     </div>
   </section>
 
@@ -244,21 +253,25 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     .noc .nawigacja :focus-visible { outline-color: var(--tusz); }
   }
 
-  /* Pierwszy ekran: czarny marmur, a na nim łazienka, którą przewijanie wykłada nowymi płytkami kafel po kaflu.
-     --t (0..1) ustawia skrypt: 0 = beton i drewno, 1 = marmur. */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: min(calc(100svh - var(--gora)), 1100px); min-height: 600px; overflow: hidden; color: #fff;
-    background: linear-gradient(100deg, rgb(12 12 12 / 0.93) 22%, rgb(12 12 12 / 0.5) 62%, rgb(12 12 12 / 0.8)), var(--marmur) 30% 50% / cover var(--noc); }
+  /* Pierwszy ekran: czarny marmur (tło liczone w 3200 px), a na nim łazienka, która sama przekłada się na drugi styl
+     kafel po kaflu. --t (0..1): 0 = beton i drewno, 1 = marmur. Zmienia ją atrybut data-styl, resztę robi przejście. */
+  @property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--noc); color: #fff; }
+  .hero-tlo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(12 12 12 / 0.86) 16%, rgb(12 12 12 / 0.3) 58%, rgb(12 12 12 / 0.55)); }
   .hero :focus-visible { outline-color: #fff; }
-  .hero-tekst { display: grid; grid-template-rows: 1fr auto; gap: 40px; padding: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 56px) clamp(26px, 3vw, 40px) max(var(--brzeg), calc((100vw - 1920px) / 2 + var(--brzeg))); }
+  .hero-uklad { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: min(calc(100svh - var(--gora)), 1040px); min-height: 600px; }
+  .hero-tekst { display: grid; grid-template-rows: 1fr auto; gap: 40px; padding: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 56px) clamp(26px, 3vw, 40px) max(var(--brzeg), calc((100vw - 1440px) / 2 + var(--brzeg))); }
   .hero-srodek { display: grid; gap: clamp(22px, 2.4vw, 34px); align-content: center; justify-items: start; }
-  .hero h1 { font-size: clamp(2.4rem, 4.3vw, 5rem); }
+  .hero h1 { font-size: clamp(2.4rem, 4.3vw, 5.2rem); }
   .hero .lead { color: rgb(255 255 255 / 0.72); }
   .hero-fakty { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 8px 24px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.2); font-size: 0.93rem; line-height: 1.4; color: rgb(255 255 255 / 0.62); }
   .hero-fakty li { max-width: 12.5em; }
   .przycisk.jasny { background: #fff; color: var(--tusz); border-color: #fff; }
   .przycisk.jasny:hover { background: transparent; color: #fff; }
 
-  .scena { --t: 0; --mx: 0; --my: 0; --pol: clamp(74px, 7.4vw, 128px); position: relative; display: flex; padding-left: var(--pol); }
+  .scena { --mx: 0; --my: 0; --pol: clamp(74px, 7.4vw, 128px); position: relative; display: flex; padding-left: var(--pol); transition: --t 1.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .scena[data-styl='b'] { --t: 1; }
   .hero-obraz { position: relative; flex: none; height: 100%; aspect-ratio: 1000 / 1241; overflow: hidden; background: #1a1a1a; }
   .hero-obraz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero-po { opacity: clamp(0, calc((var(--t) - 0.95) * 40), 1); }
@@ -267,8 +280,7 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .kafle i { --k: clamp(0, calc((var(--t) * 1.7 - var(--d)) * 3.2), 1); background: var(--foto) calc(var(--c) * 20%) calc(var(--r) * 16.6667%) / 600% 700%; opacity: calc(var(--k) * 4);
     transform: translate3d(0, calc((1 - var(--k)) * -36px), 0) rotateX(calc((1 - var(--k)) * 26deg)) scale(calc(1.16 - var(--k) * 0.16));
     box-shadow: 0 calc((1 - var(--k)) * 26px) calc((1 - var(--k)) * 34px) rgb(0 0 0 / calc((1 - var(--k)) * 0.55)); }
-  .hero-postep { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--zloto); transform-origin: left; scale: var(--t) 1; }
-  .znaczek { position: absolute; left: 18px; bottom: 21px; padding: 6px 13px; background: rgb(255 255 255 / 0.94); color: var(--tusz); font-size: 0.86rem; }
+  .znaczek { position: absolute; left: 18px; bottom: 18px; padding: 6px 13px; background: rgb(255 255 255 / 0.94); color: var(--tusz); font-size: 0.86rem; }
   .znaczek.prawy { left: auto; right: 18px; }
 
   .probki { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--pol) * 2); display: grid; align-content: center; gap: clamp(30px, 4vw, 56px); }
@@ -303,14 +315,8 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   @keyframes zbliz { from { scale: 1.2; } }
   @keyframes poloz { from { opacity: 0; scale: 1.22; translate: 0 -34px; } }
 
-  /* Przypięcie: na dużym ekranie hero stoi w miejscu, a przewijanie układa płytki */
-  @media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-    .js .hero-tor { height: calc(min(100svh - var(--gora), 1100px) + 95vh); }
-    .js .hero { position: sticky; top: var(--gora); }
-  }
-
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; height: auto; min-height: 0; }
+    .hero-uklad { grid-template-columns: 1fr; height: auto; min-height: 0; }
     .hero-tekst { padding: 36px var(--brzeg) 30px; gap: 28px; }
     .hero-tekst .przycisk { width: 100%; }
     .scena { display: block; padding: 0 0 132px; }
@@ -320,21 +326,24 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     .znaczek { bottom: auto; top: 16px; left: 16px; }
   }
 
-  /* Dwa rzędy wzorów jadące w przeciwne strony: prawdziwe tekstury z generatora */
-  .wzory { background: var(--noc); color: #fff; padding-block: 6px clamp(26px, 3vw, 40px); }
-  .wzory-okno { overflow: hidden; margin-bottom: 6px; }
-  .wzory-tor { display: flex; width: max-content; animation: tor 170s linear infinite; }
-  .wzory-tor.wstecz { animation-direction: reverse; }
-  .wzory-okno:hover .wzory-tor { animation-play-state: paused; }
-  @keyframes tor { to { translate: -50% 0; } }
-  .wzory-tor li { position: relative; flex: none; width: clamp(132px, 12.5vw, 208px); aspect-ratio: 1; margin-right: 6px; background-size: 150%; background-position: center; transition: background-size 1.2s var(--ruch); }
-  .wzory-tor li:hover { background-size: 172%; }
-  .wzory-tor span { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; background: rgb(255 255 255 / 0.94); color: var(--tusz); font-size: 0.82rem; opacity: 0; translate: 0 6px; transition: opacity 0.3s, translate 0.3s; }
-  .wzory-tor li:hover span { opacity: 1; translate: 0; }
-  .wzory-opis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 16px; font-size: 0.95rem; color: rgb(255 255 255 / 0.62); }
-  .wzory-opis a { color: #fff; }
+  /* Wzory: ciemna ściana z płytek ułożonych na mijankę. Stoi w półmroku, a plama światła
+     odsłania wzory: sama wędruje po ścianie, a po najechaniu idzie za kursorem (--sx, --sy). */
+  @property --sx { syntax: '<length-percentage>'; inherits: true; initial-value: 30%; }
+  .wzory { background: var(--noc); color: #fff; padding-top: clamp(64px, 7vw, 112px); border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .wzory .lead { color: rgb(255 255 255 / 0.68); }
   .wzory :focus-visible { outline-color: #fff; }
-  @media (prefers-reduced-motion: reduce) { .wzory-okno { overflow-x: auto; } }
+  .sciana { --kafel: clamp(150px, 15vw, 290px); position: relative; overflow: hidden; display: grid; gap: 3px; }
+  .sciana-rzad { display: flex; gap: 3px; width: max-content; animation: tor 160s linear infinite; }
+  .sciana-rzad + .sciana-rzad { margin-left: calc(var(--kafel) / -2); }
+  @keyframes tor { to { translate: calc(-50% - 1.5px) 0; } }
+  .sciana-rzad li { position: relative; flex: none; width: var(--kafel); aspect-ratio: 1; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
+  .sciana-rzad span { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; background: rgb(255 255 255 / 0.94); color: var(--tusz); font-size: 0.84rem; opacity: 0; translate: 0 6px; transition: opacity 0.3s, translate 0.3s; }
+  .sciana-rzad li:hover span { opacity: 1; translate: 0; }
+  .sciana-swiatlo { --sy: 46%; position: absolute; inset: 0; pointer-events: none; animation: swiatlo 16s ease-in-out infinite alternate;
+    background: radial-gradient(circle clamp(150px, 24vw, 460px) at var(--sx) var(--sy), rgb(12 12 12 / 0), rgb(12 12 12 / 0.3) 42%, rgb(12 12 12 / 0.84)); }
+  .sciana-swiatlo.reka { animation: none; }
+  @keyframes swiatlo { to { --sx: 70%; } }
+  @media (prefers-reduced-motion: reduce) { .sciana { overflow-x: auto; } }
 
   /* Wspólne układy sekcji */
   .naglowek { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 20px clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -365,7 +374,7 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .oferta-lista a.aktywna .oferta-opis { grid-template-rows: 1fr; }
   .oferta-lista a.aktywna .oferta-opis span { translate: 14px 0; }
   .oferta-mini { display: none; }
-  .oferta-kadr { position: sticky; top: calc(var(--gora) + 28px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--tlo-2); }
+  .oferta-kadr { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--tlo-2); }
   .oferta-kadr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); scale: 1.12; transition: clip-path 0s 0.9s, scale 0s 0.9s; }
   .oferta-kadr img.aktywna { z-index: 1; clip-path: inset(0); scale: 1; transition: clip-path 0.9s var(--ruch), scale 1.4s var(--ruch); }
   @media (max-width: 900px) {
@@ -381,11 +390,12 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
 
   /* Generator: ciemna sekcja na czarnym marmurze, duży suwak przed i po */
   .ciemna { position: relative; isolation: isolate; overflow: clip; background: var(--noc); color: #fff; }
-  .ciemna::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 12 12 / 0.9) 20%, rgb(12 12 12 / 0.35)), var(--marmur) center / cover; }
+  .ciemna::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 12 12 / 0.82) 20%, rgb(12 12 12 / 0.3)), var(--marmur) 70% 40% / cover; }
   .ciemna .lead, .ciemna .kroki p { color: rgb(255 255 255 / 0.68); }
   .ciemna :focus-visible { outline-color: #fff; }
   .gen { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .porownaj { position: relative; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; }
+  .porownaj { position: relative; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; transition: --p 0.5s var(--ruch); }
+  .porownaj.reka { transition: none; }
   .porownaj img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .porownaj-a { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
   .porownaj .znaczek { bottom: auto; top: 18px; }
@@ -400,19 +410,20 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .kroki p { font-size: 0.97rem; max-width: 30em; }
   @media (max-width: 900px) { .gen, .kroki { grid-template-columns: 1fr; } .porownaj { aspect-ratio: 4 / 3; } }
 
-  /* Projekt 2D i 3D: pas renderów. Domyślnie przewijany palcem w bok; na dużym ekranie skrypt przypina go
-     i pionowe przewijanie przesuwa rendery w poziomie (--g od 0 do 1, --dystans w px). */
-  .galeria-tor { padding-block: var(--odstep); }
+  /* Projekt 2D i 3D: pas renderów przesuwany w bok (palcem, gładzikiem albo strzałkami pod spodem) */
   .galeria { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .galeria-pas { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); width: max-content; padding-inline: max(var(--brzeg), calc((100vw - 1440px) / 2 + var(--brzeg))) var(--brzeg); }
   .galeria-wstep { flex: none; width: min(84vw, 31rem); margin-right: clamp(12px, 4vw, 72px); scroll-snap-align: start; }
-  .galeria-pas .kadr { flex: none; height: clamp(230px, 68vh, 700px); aspect-ratio: 16 / 10; scroll-snap-align: center; }
+  .galeria-pas .kadr { flex: none; height: clamp(230px, 58vh, 620px); aspect-ratio: 16 / 10; scroll-snap-align: center; }
   .galeria-pas .kadr img { height: 100%; aspect-ratio: auto; }
   .punkty { width: 100%; border-top: 1px solid var(--linia); }
   .punkty li { padding-block: 13px; border-bottom: 1px solid var(--linia); }
-  .galeria-tor.jedzie { --g: 0; height: calc(100svh - var(--gora) + var(--dystans, 0px) + 40vh); padding: 0; }
-  .jedzie .galeria { position: sticky; top: var(--gora); height: calc(100svh - var(--gora)); overflow: hidden; display: flex; align-items: center; }
-  .jedzie .galeria-pas { transform: translate3d(calc(var(--g) * var(--dystans, 0px) * -1), 0, 0); will-change: transform; }
+  .galeria-ster { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+  .galeria-ster button { width: 54px; height: 54px; display: grid; place-items: center; background: none; border: 1px solid var(--tusz); color: var(--tusz); transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
+  .galeria-ster button:hover:enabled { background: var(--tusz); color: var(--biel); }
+  .galeria-ster button:disabled { opacity: 0.28; }
+  .galeria-ster svg { width: 22px; height: 22px; }
+  @media (max-width: 900px) { .galeria-ster { display: none; } }
 
   /* Dlaczego salon */
   .dlaczego { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 110px); }
@@ -432,103 +443,27 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
 
 <script>
   const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duzy = matchMedia('(min-width: 901px) and (min-height: 700px)');
   const zakres = (x: number) => Math.min(1, Math.max(0, x));
   const html = document.documentElement;
   const gora = document.querySelector<HTMLElement>('.gora')!;
-  const tor = document.querySelector<HTMLElement>('[data-tor]')!;
-  const hero = tor.querySelector<HTMLElement>('.hero')!;
-  const scena = tor.querySelector<HTMLElement>('[data-scena]')!;
-  const obraz = scena.querySelector<HTMLElement>('.hero-obraz')!;
-  const probki = [...scena.querySelectorAll<HTMLButtonElement>('.probka')];
-  const podpis = scena.querySelector<HTMLElement>('[data-podpowiedz]')!;
   const wzory = document.querySelector<HTMLElement>('[data-wzory]')!;
-  const galeria = document.querySelector<HTMLElement>('[data-galeria]')!;
-  const pas = galeria.querySelector<HTMLElement>('.galeria-pas')!;
-  const porownaj = document.querySelector<HTMLElement>('[data-porownaj]')!;
-  const suwak = porownaj.querySelector('input')!;
 
-  // t: płytki w hero, g: pas renderów, p: suwak przed i po. „cel” wynika z przewijania, „jest” łagodnie go goni.
-  const cel = { t: 0, g: 0, p: 50 };
-  const jest = { t: 0, g: 0, p: 50 };
-  let reczny = false; // klient wybrał styl próbką (telefon, ograniczony ruch)
-  let dotkniety = false; // klient sam ruszył suwak
-  let klatka = 0;
-
-  const naloz = () => {
-    scena.style.setProperty('--t', jest.t.toFixed(4));
-    const styl = jest.t > 0.5 ? 'b' : 'a';
+  // Hero: łazienka co kilka sekund sama przekłada się na drugi styl; próbka płytek wybiera styl na stałe
+  const scena = document.querySelector<HTMLElement>('[data-scena]')!;
+  const probki = [...scena.querySelectorAll<HTMLButtonElement>('.probka')];
+  let zegar = 0;
+  const pokaz = (styl: string) => {
+    scena.dataset.styl = styl;
     probki.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.styl === styl)));
-    if (!spokojnie) podpis.textContent = styl === 'a' ? 'Przewiń, a położymy tu nowe płytki' : 'Ta sama łazienka, inne płytki';
-    galeria.style.setProperty('--g', jest.g.toFixed(4));
-    if (!dotkniety) {
-      porownaj.style.setProperty('--p', jest.p.toFixed(2) + '%');
-      suwak.value = String(Math.round(jest.p));
-    }
   };
-  const krok = () => {
-    klatka = 0;
-    let dalej = false;
-    (Object.keys(cel) as (keyof typeof cel)[]).forEach((k) => {
-      const brak = cel[k] - jest[k];
-      if (Math.abs(brak) < (k === 'p' ? 0.05 : 0.0005)) jest[k] = cel[k];
-      else {
-        jest[k] += brak * 0.13;
-        dalej = true;
-      }
-    });
-    naloz();
-    if (dalej) klatka = requestAnimationFrame(krok);
-  };
-  const rusz = () => {
-    if (spokojnie) {
-      Object.assign(jest, cel);
-      naloz();
-    } else klatka ||= requestAnimationFrame(krok);
-  };
-
-  // Ile drogi przypiętego odcinka już przewinięto (0..1)
-  const droga = (el: HTMLElement, wys: number) => {
-    const r = el.getBoundingClientRect();
-    return zakres((gora.offsetHeight - r.top) / Math.max(1, r.height - wys));
-  };
-  const mierz = () => {
-    const vh = innerHeight;
-    html.classList.toggle('noc', wzory.getBoundingClientRect().bottom > gora.offsetHeight);
-    if (spokojnie) return;
-    if (!reczny) {
-      if (duzy.matches) cel.t = zakres(droga(tor, hero.offsetHeight) / 0.78);
-      else cel.t = zakres((vh * 0.72 - obraz.getBoundingClientRect().top) / (vh * 0.5));
-    }
-    if (galeria.classList.contains('jedzie')) cel.g = zakres((droga(galeria, vh - gora.offsetHeight) - 0.1) / 0.82);
-    cel.p = 90 - 54 * zakres((vh * 0.92 - porownaj.getBoundingClientRect().top) / (vh * 0.8));
-    rusz();
-  };
-
-  // Pas renderów przypinamy tylko wtedy, gdy jest na to miejsce i ruch jest dozwolony
-  const ustaw = () => {
-    const jedzie = duzy.matches && !spokojnie;
-    galeria.classList.toggle('jedzie', jedzie);
-    if (jedzie) galeria.style.setProperty('--dystans', Math.max(0, pas.scrollWidth - innerWidth) + 'px');
-    mierz();
-  };
-
   probki.forEach((p) =>
     p.addEventListener('click', () => {
-      const naB = p.dataset.styl === 'b';
-      if (duzy.matches && !spokojnie) {
-        // na dużym ekranie styl wynika z przewinięcia, więc po prostu przewijamy do właściwego miejsca
-        const start = tor.getBoundingClientRect().top + scrollY - gora.offsetHeight;
-        scrollTo({ top: start + (naB ? (tor.offsetHeight - hero.offsetHeight) * 0.8 : 0), behavior: 'smooth' });
-      } else {
-        reczny = true;
-        cel.t = naB ? 1 : 0;
-        rusz();
-      }
+      clearInterval(zegar);
+      pokaz(p.dataset.styl!);
     }),
   );
-
   if (!spokojnie) {
+    zegar = window.setInterval(() => !document.hidden && pokaz(scena.dataset.styl === 'a' ? 'b' : 'a'), 5200);
     scena.addEventListener('pointermove', (e) => {
       const r = scena.getBoundingClientRect();
       scena.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
@@ -540,10 +475,32 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     });
   }
 
+  // Ściana wzorów: światło idzie za kursorem
+  const sciana = document.querySelector<HTMLElement>('[data-sciana]')!;
+  const swiatlo = sciana.querySelector<HTMLElement>('.sciana-swiatlo')!;
+  sciana.addEventListener('pointermove', (e) => {
+    const r = sciana.getBoundingClientRect();
+    swiatlo.classList.add('reka');
+    swiatlo.style.setProperty('--sx', e.clientX - r.left + 'px');
+    swiatlo.style.setProperty('--sy', e.clientY - r.top + 'px');
+  });
+
+  // Suwak przed i po: odsłania się przy przewijaniu, dopóki klient sam go nie złapie
+  const porownaj = document.querySelector<HTMLElement>('[data-porownaj]')!;
+  const suwak = porownaj.querySelector('input')!;
   suwak.addEventListener('input', () => {
-    dotkniety = true;
+    porownaj.classList.add('reka');
     porownaj.style.setProperty('--p', suwak.value + '%');
   });
+  const mierz = () => {
+    html.classList.toggle('noc', wzory.getBoundingClientRect().bottom > gora.offsetHeight);
+    if (spokojnie || porownaj.classList.contains('reka')) return;
+    const p = 90 - 54 * zakres((innerHeight * 0.92 - porownaj.getBoundingClientRect().top) / (innerHeight * 0.8));
+    porownaj.style.setProperty('--p', p.toFixed(1) + '%');
+    suwak.value = String(Math.round(p));
+  };
+  addEventListener('scroll', mierz, { passive: true });
+  mierz();
 
   // Oferta: zdjęcie w kadrze idzie za pozycją listy
   document.querySelectorAll<HTMLElement>('[data-oferta]').forEach((oferta) => {
@@ -554,8 +511,14 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     });
   });
 
-  addEventListener('scroll', mierz, { passive: true });
-  addEventListener('resize', ustaw);
-  addEventListener('load', ustaw);
-  ustaw();
+  // Pas renderów: strzałki przesuwają o większą część ekranu i gasną na końcach
+  const galeria = document.querySelector<HTMLElement>('[data-galeria]')!;
+  const ster = [...document.querySelectorAll<HTMLButtonElement>('[data-w]')];
+  const stan = () => {
+    ster[0].disabled = galeria.scrollLeft < 8;
+    ster[1].disabled = galeria.scrollLeft > galeria.scrollWidth - galeria.clientWidth - 8;
+  };
+  ster.forEach((b) => b.addEventListener('click', () => galeria.scrollBy({ left: Number(b.dataset.w) * galeria.clientWidth * 0.7, behavior: 'smooth' })));
+  galeria.addEventListener('scroll', stan, { passive: true });
+  stan();
 </script>
