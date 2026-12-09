@@ -2,12 +2,13 @@
 @import '@fontsource-variable/hanken-grotesk/wght.css';
 
 :root {
-  --biel: #fff;
-  --tlo-2: #f4f4f1;
-  --tusz: #141414;
-  --tusz-2: #6a6a66;
-  --linia: #e4e4df;
-  --zielen: #2f9e62;
+  --biel: #0b0b0c;
+  --tlo-2: #151516;
+  --tusz: #f4f2ee;
+  --tusz-2: #a3a09a;
+  --linia: #2c2c2b;
+  --zielen: #49c486;
+  --zloto: #c9a76b;
   --kroj: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --gora: 76px;
   --brzeg: clamp(20px, 4vw, 56px);
@@ -16,7 +17,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--gora) + 16px); }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--gora) + 16px); }
 body { margin: 0; background: var(--biel); color: var(--tusz); font-family: var(--kroj); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -52,10 +53,10 @@ p { text-wrap: pretty; }
 .pomin:focus { top: 12px; }
 
 /* Nagłówek strony */
-.gora { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--linia); }
+.gora { position: sticky; top: 0; z-index: 50; background: rgb(11 11 12 / 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--linia); }
 .gora > .srodek { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 40px); height: var(--gora); }
 .marka { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; font-size: 1.05rem; letter-spacing: -0.015em; white-space: nowrap; }
-.marka img { width: 36px; height: 36px; padding: 5px; background: var(--tusz); }
+.marka img { width: 36px; height: 36px; padding: 5px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16); }
 .nawigacja { margin-inline: auto; }
 .menu { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); }
 .menu > li { position: relative; }
@@ -63,14 +64,14 @@ p { text-wrap: pretty; }
 .menu > li > a:hover, .menu-rozwin:hover, .menu > li > a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
 .menu-rozwin::after { content: ''; width: 6px; height: 6px; border-right: 1px solid; border-bottom: 1px solid; rotate: 45deg; translate: 0 -2px; transition: rotate 0.2s, translate 0.2s; }
 .menu-rozwin[aria-expanded='true']::after { rotate: 225deg; translate: 0 2px; }
-.podmenu { position: absolute; top: calc(100% - 6px); left: -24px; min-width: 320px; padding: 10px; background: var(--biel); border: 1px solid var(--linia); box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.28); display: grid; }
+.podmenu { position: absolute; top: calc(100% - 6px); left: -24px; min-width: 320px; padding: 10px; background: var(--biel); border: 1px solid var(--linia); box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.7); display: grid; }
 .podmenu a { display: grid; gap: 1px; padding: 12px 14px; text-decoration: none; }
 .podmenu a:hover { background: var(--tlo-2); }
 .podmenu b { font-weight: 500; }
 .podmenu span { font-size: 0.9rem; color: var(--tusz-2); }
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--tusz-2); white-space: nowrap; }
 .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--zielen); }
-.status i.zamkniete { background: #b9b9b3; }
+.status i.zamkniete { background: #6d6b66; }
 .gora-tel { font-weight: 500; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .burger { display: none; width: 46px; height: 46px; margin-left: auto; margin-right: -10px; background: none; border: 0; place-items: center; }
 .burger span, .burger span::before { display: block; width: 24px; height: 1.5px; background: var(--tusz); transition: translate 0.25s, rotate 0.25s; }
@@ -127,7 +128,7 @@ p { text-wrap: pretty; }
 .stopka-firma .marka, .stopka-firma a { color: var(--tusz); }
 .stopka-dol { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: clamp(44px, 6vw, 80px); padding-block: 22px; border-top: 1px solid var(--linia); font-size: 0.88rem; color: var(--tusz-2); }
 .stopka-dol a { color: var(--tusz); }
-.stopka-dol i { font-style: normal; color: #2f6df6; }
+.stopka-dol i { font-style: normal; color: #6f9bff; }
 @media (max-width: 900px) { .stopka-siatka { grid-template-columns: 1fr 1fr; } .stopka-firma { grid-column: 1 / -1; } .stopka { padding-bottom: 68px; } }
 
 /* Dolny pasek na telefonie */

@@ -7,7 +7,8 @@ import firma from '../tresci/firma.json';
 import katalog from '../dane/plytki.json';
 import { tekstura } from '../dane/obrazy';
 import jasna from '../obrazy/lazienka-jasna.webp';
-import szara from '../obrazy/lazienka-szara.webp';
+import heroCiemny from '../obrazy/hero-ciemny.webp';
+import heroJasny from '../obrazy/hero-jasny.webp';
 import przed from '../obrazy/przed.webp';
 import po from '../obrazy/po.webp';
 import salonKominek from '../obrazy/salon-kominek.webp';
@@ -17,7 +18,6 @@ import projektA2 from '../obrazy/projekt-a-2.jpg';
 import projektB1 from '../obrazy/projekt-b-1.jpg';
 import projektB2 from '../obrazy/projekt-b-2.jpg';
 import projektB4 from '../obrazy/projekt-b-4.jpg';
-import marmurTlo from '../obrazy/marmur-tlo.webp';
 
 const OBRAZY: Record<string, { src: ImageMetadata; alt: string }> = {
   'plytki-lazienkowe': { src: jasna, alt: 'Łazienka z białym marmurem na ścianach i podłodze' },
@@ -37,19 +37,20 @@ const karty = t.oferta.karty.filter((k) => OBRAZY[k.slug]);
 const ocena = firma.oceny[0];
 const tx = async (nazwa: string, width = 420) => (await getImage({ src: tekstura(nazwa)!, width, format: 'webp', quality: 72 })).src;
 
-// Próbki w hero: płytki, z których „zbudowane” są oba style tej samej łazienki
+// Próbki w hero: płytki obu stylów tego samego projektu
 const STYLE = [
-  { id: 'a', nazwa: 'Beton i drewno', probki: [await tx('beton-jasny'), await tx('dab')] },
-  { id: 'b', nazwa: 'Marmur ze złotem', probki: [await tx('marmur-bialy'), await tx('marmur-czarny')] },
+  { id: 'a', nazwa: 'Ciemny elegancki', probki: [await tx('marmur-czarny', 200), await tx('orzech', 200)] },
+  { id: 'b', nazwa: 'Jasny marmur', probki: [await tx('marmur-bialy', 200), await tx('trawertyn', 200)] },
 ];
 // Pas wzorów: każda tekstura z katalogu generatora raz
 const wzory = await Promise.all([...new Map(katalog.plytki.map((p) => [p.arkusz, p.nazwa])).entries()].filter(([a]) => tekstura(a) && !['mozaika-zielona', 'szkliwo-zielone'].includes(a)).map(async ([a, nazwa]) => ({ nazwa, src: await tx(a, 560) })));
-const marmur = (await getImage({ src: marmurTlo, width: 2400, format: 'webp', quality: 80 })).src;
 
-// Kafle w hero: zdjęcie drugiego stylu pocięte na siatkę. Przy przewijaniu kafle „kładą się” od podłogi w górę.
-const KOL = 6;
-const RZ = 7;
-const jasnaFoto = (await getImage({ src: jasna, width: 1000, format: 'webp', quality: 76 })).src;
+// Hero: projekt 3D salonu przerobiony generatorem na fotorealistyczną łazienkę, w dwóch stylach płytek (2612 px).
+// Jasna wersja jest pocięta na siatkę kafli, które kładą się na ciemnej od podłogi w górę.
+const KOL = 10;
+const RZ = 6;
+const fotoB = (await getImage({ src: heroJasny, width: 2612, format: 'webp', quality: 80 })).src;
+const fotoBm = (await getImage({ src: heroJasny, width: 1200, format: 'webp', quality: 76 })).src;
 const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   const c = i % KOL;
   const r = Math.floor(i / KOL);
@@ -59,49 +60,45 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
 
 <Czysta title={t.title} description={t.description} faq={t.faq.pytania}>
   <Fragment slot="head">
-    <link rel="preload" as="image" href={jasnaFoto} />
     <script is:inline>
-      document.documentElement.classList.add('noc');
       addEventListener('pagereveal', (e) => e.viewTransition && document.documentElement.classList.add('vt'));
     </script>
   </Fragment>
 
-  <section class="hero">
-    <Image class="hero-tlo" src={marmurTlo} alt="" widths={[900, 1600, 2400, 3200]} sizes="100vw" quality={80} loading="eager" />
-    <div class="hero-uklad">
-      <div class="hero-tekst">
-        <div class="hero-srodek">
-          <h1>{t.hero.h1}</h1>
-          <p class="lead">{t.hero.lead}</p>
-          <div class="akcje">
-            <a class="przycisk jasny" href="/wizualizacja/">{t.hero.cta1}</a>
-            <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{t.hero.cta2}</a>
-          </div>
+  <section class="hero" data-scena data-styl="a">
+    <div class="hero-kadr">
+      <div class="hero-foto">
+        <Image src={heroCiemny} alt="Projekt łazienki z salonu: czarny marmur, drewno i kabina walk-in" widths={[1200, 1800, 2612]} sizes="100vw" quality={80} loading="eager" fetchpriority="high" />
+        <div class="kafle" aria-hidden="true" style={`--foto:url(${fotoB});--foto-m:url(${fotoBm})`}>
+          {kafle.map((k) => <i style={`--c:${k.c};--r:${k.r};--d:${k.d}`} />)}
         </div>
-        <ul class="hero-fakty">{t.hero.zaufanie.map((z) => <li>{z}</li>)}</ul>
+        <img class="hero-po" srcset={`${fotoBm} 1200w, ${fotoB} 2612w`} sizes="100vw" src={fotoB} alt="Ten sam projekt w jasnym marmurze ze złotą armaturą" width="2612" height="1632" decoding="async" />
       </div>
-
-      <div class="scena" data-scena data-styl="a">
-        <div class="hero-obraz">
-          <Image src={szara} alt="Wizualizacja łazienki: szary beton i podłoga jak drewno" widths={[640, 1000]} sizes="(max-width: 900px) 100vw, 50vw" quality={76} loading="eager" fetchpriority="high" />
-          <div class="kafle" aria-hidden="true" style={`--foto:url(${jasnaFoto})`}>
-            {kafle.map((k) => <i style={`--c:${k.c};--r:${k.r};--d:${k.d}`} />)}
-          </div>
-          <img class="hero-po" src={jasnaFoto} alt="Ta sama łazienka: biały marmur i złota armatura" width="1000" height="1241" decoding="async" />
-          <span class="znaczek">Ta sama łazienka, inne płytki</span>
+    </div>
+    <div class="srodek hero-uklad">
+      <div class="hero-srodek">
+        <h1>{t.hero.h1}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="akcje">
+          <a class="przycisk" href="/wizualizacja/">{t.hero.cta1}</a>
+          <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{t.hero.cta2}</a>
         </div>
-        <div class="probki" role="group" aria-label="Styl płytek w łazience">
-          {
-            STYLE.map((s, i) => (
-              <button class="probka" type="button" data-styl={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-                <span class="probka-plytki" aria-hidden="true">
-                  {s.probki.map((src, j) => <i style={`background-image:url(${src});--i:${i * 2 + j}`} />)}
-                </span>
-                <span class="probka-nazwa">{s.nazwa}</span>
-              </button>
-            ))
-          }
-        </div>
+      </div>
+      <ul class="hero-fakty">{t.hero.zaufanie.map((z) => <li>{z}</li>)}</ul>
+    </div>
+    <div class="przelacznik">
+      <p>Ten sam projekt salonu, inne płytki</p>
+      <div class="probki" role="group" aria-label="Styl płytek w łazience">
+        {
+          STYLE.map((s, i) => (
+            <button class="probka" type="button" data-styl={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="probka-plytki" aria-hidden="true">
+                {s.probki.map((src) => <i style={`background-image:url(${src})`} />)}
+              </span>
+              <span class="probka-nazwa">{s.nazwa}</span>
+            </button>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -153,14 +150,14 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     </div>
   </section>
 
-  <section class="sekcja ciemna" aria-labelledby="gen-h" style={`--marmur:url(${marmur})`}>
+  <section class="sekcja tlo" aria-labelledby="gen-h">
     <div class="srodek">
       <div class="dwa gen">
         <div class="blok" data-wjazd>
           <h2 id="gen-h">{t.generator.naglowek}</h2>
           <p class="lead">{t.generator.tekst}</p>
           <div class="akcje">
-            <a class="przycisk jasny" href="/wizualizacja/">{t.generator.cta}</a>
+            <a class="przycisk" href="/wizualizacja/">{t.generator.cta}</a>
             <a class="link" href="/nowe-wnetrze/">{t.generator.cta2}</a>
           </div>
         </div>
@@ -234,102 +231,77 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
 
 <style is:global>
   @property --p { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
-  :root { --noc: #0c0c0c; --zloto: #c9a76b; }
-
-  /* Nagłówek nad ciemnym początkiem strony */
-  .gora { transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
-  .noc .gora { background: var(--noc); backdrop-filter: none; color: #fff; border-color: rgb(255 255 255 / 0.1); }
-  .noc .gora .status { color: rgb(255 255 255 / 0.62); }
-  .noc .gora .przycisk { background: #fff; color: var(--tusz); border-color: #fff; }
-  .noc .gora .przycisk:hover { background: transparent; color: #fff; }
-  .noc .gora :focus-visible { outline-color: #fff; }
-  .noc .marka img { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16); }
-  .noc .burger span, .noc .burger span::before { background: #fff; }
-  .noc .podmenu, .noc .podmenu :focus-visible { color: var(--tusz); outline-color: var(--tusz); }
-  @media (max-width: 1040px) {
-    .noc .gora { background: var(--noc); }
-    .noc .nawigacja { color: var(--tusz); }
-    .noc .nawigacja .status { color: var(--tusz-2); }
-    .noc .nawigacja :focus-visible { outline-color: var(--tusz); }
-  }
-
-  /* Pierwszy ekran: czarny marmur (tło liczone w 3200 px), a na nim łazienka, która sama przekłada się na drugi styl
-     kafel po kaflu. --t (0..1): 0 = beton i drewno, 1 = marmur. Zmienia ją atrybut data-styl, resztę robi przejście. */
+  /* Pierwszy ekran: zdjęcie projektu na cały ekran. Co kilka sekund łazienka sama przekłada się na drugi styl
+     kafel po kaflu. --t (0..1): 0 = ciemny styl, 1 = jasny marmur. Zmienia ją atrybut data-styl, resztę robi przejście. */
   @property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
-  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--noc); color: #fff; }
-  .hero-tlo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(12 12 12 / 0.86) 16%, rgb(12 12 12 / 0.3) 58%, rgb(12 12 12 / 0.55)); }
+  .hero { --hh: min(calc(100svh - var(--gora)), 1100px); --fh: max(var(--hh), 620px); position: relative; isolation: isolate; height: var(--hh); min-height: 620px; overflow: hidden; background: #000; color: #fff; transition: --t 2s cubic-bezier(0.65, 0, 0.35, 1); }
+  .hero[data-styl='b'] { --t: 1; }
   .hero :focus-visible { outline-color: #fff; }
-  .hero-uklad { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: min(calc(100svh - var(--gora)), 1040px); min-height: 600px; }
-  .hero-tekst { display: grid; grid-template-rows: 1fr auto; gap: 40px; padding: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 56px) clamp(26px, 3vw, 40px) max(var(--brzeg), calc((100vw - 1440px) / 2 + var(--brzeg))); }
-  .hero-srodek { display: grid; gap: clamp(22px, 2.4vw, 34px); align-content: center; justify-items: start; }
-  .hero h1 { font-size: clamp(2.4rem, 4.3vw, 5.2rem); }
-  .hero .lead { color: rgb(255 255 255 / 0.72); }
-  .hero-fakty { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 8px 24px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.2); font-size: 0.93rem; line-height: 1.4; color: rgb(255 255 255 / 0.62); }
-  .hero-fakty li { max-width: 12.5em; }
-  .przycisk.jasny { background: #fff; color: var(--tusz); border-color: #fff; }
-  .przycisk.jasny:hover { background: transparent; color: #fff; }
-
-  .scena { --mx: 0; --my: 0; --pol: clamp(74px, 7.4vw, 128px); position: relative; display: flex; padding-left: var(--pol); transition: --t 1.9s cubic-bezier(0.65, 0, 0.35, 1); }
-  .scena[data-styl='b'] { --t: 1; }
-  .hero-obraz { position: relative; flex: none; height: 100%; aspect-ratio: 1000 / 1241; overflow: hidden; background: #1a1a1a; }
-  .hero-obraz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-kadr { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  /* przyciemnienie pod tekst (z lewej) i pod dolny pasek */
+  .hero-kadr::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 6 7 / 0.92), rgb(6 6 7 / 0.7) 30%, rgb(6 6 7 / 0) 62%), linear-gradient(0deg, rgb(6 6 7 / 0.72), rgb(6 6 7 / 0) 30%); }
+  /* zdjęcie zawsze w swoich proporcjach (2612 x 1632) i zawsze zakrywa kadr, żeby siatka kafli trafiała w obraz */
+  .hero-foto { position: absolute; top: 50%; left: 50%; width: max(100%, calc(var(--fh) * 1.6005)); aspect-ratio: 2612 / 1632; translate: -50% -50%; }
+  .hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hero-po { opacity: clamp(0, calc((var(--t) - 0.95) * 40), 1); }
-  .kafle { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(7, 1fr); perspective: 900px; }
-  /* --k: postęp jednego kafla. Kafle z dołu ściany (małe --d) lądują pierwsze. */
-  .kafle i { --k: clamp(0, calc((var(--t) * 1.7 - var(--d)) * 3.2), 1); background: var(--foto) calc(var(--c) * 20%) calc(var(--r) * 16.6667%) / 600% 700%; opacity: calc(var(--k) * 4);
-    transform: translate3d(0, calc((1 - var(--k)) * -36px), 0) rotateX(calc((1 - var(--k)) * 26deg)) scale(calc(1.16 - var(--k) * 0.16));
-    box-shadow: 0 calc((1 - var(--k)) * 26px) calc((1 - var(--k)) * 34px) rgb(0 0 0 / calc((1 - var(--k)) * 0.55)); }
-  .znaczek { position: absolute; left: 18px; bottom: 18px; padding: 6px 13px; background: rgb(255 255 255 / 0.94); color: var(--tusz); font-size: 0.86rem; }
-  .znaczek.prawy { left: auto; right: 18px; }
+  .kafle { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(6, 1fr); perspective: 1400px; }
+  /* --k: postęp jednego kafla. Kafle z dołu (małe --d) lądują pierwsze. Siatka 10 x 6 jak w KOL i RZ. */
+  .kafle i { --k: clamp(0, calc((var(--t) * 1.7 - var(--d)) * 3.2), 1); background: var(--foto-m) calc(var(--c) * 11.1111%) calc(var(--r) * 20%) / 1000% 600%; opacity: calc(var(--k) * 4);
+    transform: translate3d(0, calc((1 - var(--k)) * -40px), 0) rotateX(calc((1 - var(--k)) * 26deg)) scale(calc(1.14 - var(--k) * 0.14));
+    box-shadow: 0 calc((1 - var(--k)) * 30px) calc((1 - var(--k)) * 40px) rgb(0 0 0 / calc((1 - var(--k)) * 0.6)); }
+  @media (min-width: 901px) { .kafle i { background-image: var(--foto); } }
 
-  .probki { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--pol) * 2); display: grid; align-content: center; gap: clamp(30px, 4vw, 56px); }
-  .probka { display: grid; gap: 14px; padding: 0; background: none; border: 0; text-align: left; color: inherit; }
-  .probka-plytki { position: relative; display: block; aspect-ratio: 1 / 0.96; transition: translate 0.6s var(--ruch); }
-  .probka-plytki i { position: absolute; left: 0; top: 0; width: 70%; aspect-ratio: 1; background-size: 190%; background-position: 30% 40%; rotate: -5deg; translate: calc(var(--mx) * -8px) calc(var(--my) * -8px);
-    box-shadow: 0 1px 1px rgb(0 0 0 / 0.4), 0 18px 30px -10px rgb(0 0 0 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.24);
-    transition: translate 0.5s var(--ruch), box-shadow 0.5s var(--ruch), rotate 0.6s var(--ruch); overflow: hidden; }
-  .probka-plytki i + i { left: auto; top: auto; right: 0; bottom: 0; width: 52%; rotate: 4deg; background-position: 60% 55%; translate: calc(var(--mx) * -16px) calc(var(--my) * -16px); }
-  /* światło wędruje po szkliwie za kursorem */
-  .probka-plytki i::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at calc(50% + var(--mx) * 60%) calc(50% + var(--my) * 60%), rgb(255 255 255 / 0.55), transparent 58%); mix-blend-mode: soft-light; }
-  .probka-nazwa { font-size: 0.9rem; line-height: 1.3; max-width: calc(var(--pol) - 14px); color: rgb(255 255 255 / 0.58); justify-self: start; padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
+  .hero-uklad { display: grid; grid-template-rows: 1fr auto; gap: 32px; height: 100%; padding-block: clamp(40px, 5vw, 72px) clamp(26px, 3vw, 40px); }
+  .hero-srodek { display: grid; gap: clamp(22px, 2.4vw, 34px); align-content: center; justify-items: start; max-width: 52rem; }
+  .hero h1 { font-size: clamp(2.5rem, 4.5vw, 5.4rem); }
+  .hero .lead { color: rgb(255 255 255 / 0.78); }
+  .hero-fakty { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 8px 24px; max-width: min(44rem, calc(100% - 340px)); padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.24); font-size: 0.93rem; line-height: 1.4; color: rgb(255 255 255 / 0.72); }
+  .hero-fakty li { max-width: 12.5em; }
+
+  /* przełącznik stylu: dwie pary próbek na ciemnej szybie w rogu zdjęcia */
+  .przelacznik { position: absolute; right: max(var(--brzeg), calc((100vw - 1440px) / 2 + var(--brzeg))); bottom: clamp(26px, 3vw, 40px); padding: 16px 20px 18px; background: rgb(10 10 11 / 0.66); backdrop-filter: blur(16px); border: 1px solid rgb(255 255 255 / 0.14); }
+  .przelacznik p { font-size: 0.86rem; color: rgb(255 255 255 / 0.72); margin-bottom: 14px; }
+  .probki { display: flex; gap: 26px; }
+  .probka { display: grid; gap: 12px; justify-items: start; padding: 0; background: none; border: 0; text-align: left; color: inherit; }
+  .probka-plytki { position: relative; display: block; width: 92px; height: 66px; transition: translate 0.5s var(--ruch); }
+  .probka-plytki i { position: absolute; left: 0; top: 0; width: 58px; aspect-ratio: 1; background-size: 200%; background-position: 30% 40%; rotate: -5deg; box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.26); transition: rotate 0.5s var(--ruch); }
+  .probka-plytki i + i { left: auto; top: auto; right: 0; bottom: 0; width: 44px; rotate: 4deg; background-position: 60% 55%; }
+  .probka-nazwa { font-size: 0.9rem; color: rgb(255 255 255 / 0.62); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
   .probka[aria-pressed='true'] .probka-nazwa { color: #fff; border-color: var(--zloto); }
-  .probka[aria-pressed='true'] .probka-plytki, .probka:hover .probka-plytki { translate: 0 -7px; }
-  .probka:hover i { rotate: -7deg; }
-  .probka:hover i + i { rotate: 6deg; }
-  .probka:focus-visible { outline-offset: 10px; }
+  .probka[aria-pressed='true'] .probka-plytki, .probka:hover .probka-plytki { translate: 0 -4px; }
+  .probka:hover i { rotate: -8deg; }
+  .probka:hover i + i { rotate: 7deg; }
+  .probka:focus-visible { outline-offset: 8px; }
+  .znaczek { position: absolute; left: 18px; bottom: 18px; padding: 6px 13px; background: rgb(255 255 255 / 0.94); color: #141414; font-size: 0.86rem; }
+  .znaczek.prawy { left: auto; right: 18px; }
 
   /* Wejście na stronę: jedna sekwencja. Nie gra, gdy strona wchodzi przejściem między podstronami (.vt). */
   @media (prefers-reduced-motion: no-preference) {
-    html:not(.vt) .hero-srodek > *, html:not(.vt) .hero-fakty { animation: wstan 1.2s var(--ruch) backwards; }
-    html:not(.vt) .hero-srodek > :nth-child(2) { animation-delay: 0.12s; }
-    html:not(.vt) .hero-srodek > :nth-child(3) { animation-delay: 0.24s; }
-    html:not(.vt) .hero-fakty { animation-delay: 0.5s; }
-    html:not(.vt) .hero-obraz { animation: odslon 1.5s var(--ruch) backwards 0.1s; }
-    html:not(.vt) .hero-obraz > img:first-child { animation: zbliz 2.4s var(--ruch) backwards 0.1s; }
-    html:not(.vt) .probka-plytki i { animation: poloz 0.95s var(--ruch) backwards; animation-delay: calc(0.9s + var(--i) * 0.13s); }
-    html:not(.vt) .probka-nazwa { animation: wstan 0.9s var(--ruch) backwards 1.5s; }
+    html:not(.vt) .hero-foto { animation: wejscie 2.2s var(--ruch) backwards; }
+    html:not(.vt) .hero-srodek > *, html:not(.vt) .hero-fakty, html:not(.vt) .przelacznik { animation: wstan 1.2s var(--ruch) backwards 0.25s; }
+    html:not(.vt) .hero-srodek > :nth-child(2) { animation-delay: 0.37s; }
+    html:not(.vt) .hero-srodek > :nth-child(3) { animation-delay: 0.49s; }
+    html:not(.vt) .hero-fakty { animation-delay: 0.75s; }
+    html:not(.vt) .przelacznik { animation-delay: 0.95s; }
   }
+  @keyframes wejscie { from { opacity: 0; scale: 1.08; } }
   @keyframes wstan { from { opacity: 0; translate: 0 34px; } }
-  @keyframes odslon { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-  @keyframes zbliz { from { scale: 1.2; } }
-  @keyframes poloz { from { opacity: 0; scale: 1.22; translate: 0 -34px; } }
 
   @media (max-width: 900px) {
-    .hero-uklad { grid-template-columns: 1fr; height: auto; min-height: 0; }
-    .hero-tekst { padding: 36px var(--brzeg) 30px; gap: 28px; }
-    .hero-tekst .przycisk { width: 100%; }
-    .scena { display: block; padding: 0 0 132px; }
-    .hero-obraz { height: auto; width: 100%; }
-    .probka-nazwa { max-width: none; }
-    .probki { top: auto; left: var(--brzeg); right: var(--brzeg); width: auto; grid-template-columns: 148px 148px; justify-content: start; gap: 26px; }
-    .znaczek { bottom: auto; top: 16px; left: 16px; }
+    .hero { --fh: 96vw; display: flex; flex-direction: column; height: auto; min-height: 0; background: var(--biel); }
+    .hero-uklad { order: 1; display: block; height: auto; padding-block: 36px 30px; }
+    .hero-srodek { margin-bottom: 28px; }
+    .hero-uklad .przycisk { width: 100%; }
+    .hero-fakty { max-width: none; }
+    .hero-kadr { order: 2; position: relative; inset: auto; z-index: 0; height: var(--fh); }
+    .hero-kadr::after { background: none; }
+    .przelacznik { order: 3; position: static; padding: 22px var(--brzeg) 30px; background: none; border: 0; backdrop-filter: none; }
   }
 
   /* Wzory: ciemna ściana z płytek ułożonych na mijankę. Stoi w półmroku, a plama światła
      odsłania wzory: sama wędruje po ścianie, a po najechaniu idzie za kursorem (--sx, --sy). */
   @property --sx { syntax: '<length-percentage>'; inherits: true; initial-value: 30%; }
-  .wzory { background: var(--noc); color: #fff; padding-top: clamp(64px, 7vw, 112px); border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .wzory { color: #fff; padding-top: clamp(64px, 7vw, 112px); border-top: 1px solid rgb(255 255 255 / 0.1); }
   .wzory .lead { color: rgb(255 255 255 / 0.68); }
   .wzory :focus-visible { outline-color: #fff; }
   .sciana { --kafel: clamp(150px, 15vw, 290px); position: relative; overflow: hidden; display: grid; gap: 3px; }
@@ -337,10 +309,10 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .sciana-rzad + .sciana-rzad { margin-left: calc(var(--kafel) / -2); }
   @keyframes tor { to { translate: calc(-50% - 1.5px) 0; } }
   .sciana-rzad li { position: relative; flex: none; width: var(--kafel); aspect-ratio: 1; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
-  .sciana-rzad span { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; background: rgb(255 255 255 / 0.94); color: var(--tusz); font-size: 0.84rem; opacity: 0; translate: 0 6px; transition: opacity 0.3s, translate 0.3s; }
+  .sciana-rzad span { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; background: rgb(255 255 255 / 0.94); color: #141414; font-size: 0.84rem; opacity: 0; translate: 0 6px; transition: opacity 0.3s, translate 0.3s; }
   .sciana-rzad li:hover span { opacity: 1; translate: 0; }
   .sciana-swiatlo { --sy: 46%; position: absolute; inset: 0; pointer-events: none; animation: swiatlo 16s ease-in-out infinite alternate;
-    background: radial-gradient(circle clamp(150px, 24vw, 460px) at var(--sx) var(--sy), rgb(12 12 12 / 0), rgb(12 12 12 / 0.3) 42%, rgb(12 12 12 / 0.84)); }
+    background: radial-gradient(circle clamp(150px, 24vw, 460px) at var(--sx) var(--sy), rgb(11 11 12 / 0), rgb(11 11 12 / 0.3) 42%, rgb(11 11 12 / 0.86)); }
   .sciana-swiatlo.reka { animation: none; }
   @keyframes swiatlo { to { --sx: 70%; } }
   @media (prefers-reduced-motion: reduce) { .sciana { overflow-x: auto; } }
@@ -351,7 +323,7 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .blok { display: grid; gap: clamp(20px, 2.2vw, 30px); justify-items: start; align-content: start; }
   .kadr { overflow: hidden; background: var(--tlo-2); }
   .kadr img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .wiersz { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: clamp(40px, 5vw, 72px); padding-block: 26px; border-block: 1px solid #d8d8d2; text-decoration: none; }
+  .wiersz { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: clamp(40px, 5vw, 72px); padding-block: 26px; border-block: 1px solid var(--linia); text-decoration: none; }
   .wiersz > span:first-child { color: var(--tusz-2); max-width: 60em; }
   .wiersz b { font-weight: 500; color: var(--tusz); margin-right: 14px; }
   .wiersz .link { white-space: nowrap; }
@@ -364,7 +336,7 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   /* Oferta: duża lista, zdjęcie zmienia się razem z pozycją pod kursorem */
   .oferta { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
   .oferta-lista { border-top: 1px solid var(--linia); }
-  .oferta-lista a { display: grid; padding-block: clamp(16px, 1.7vw, 26px); border-bottom: 1px solid var(--linia); text-decoration: none; color: #a7a7a0; transition: color 0.4s; }
+  .oferta-lista a { display: grid; padding-block: clamp(16px, 1.7vw, 26px); border-bottom: 1px solid var(--linia); text-decoration: none; color: #6b6964; transition: color 0.4s; }
   .oferta-tytul { font-size: clamp(1.7rem, 3.5vw, 3.3rem); font-weight: 300; letter-spacing: -0.032em; line-height: 1.1; transition: translate 0.5s var(--ruch); }
   .oferta-opis { display: grid; grid-template-rows: 0fr; color: var(--tusz-2); transition: grid-template-rows 0.5s var(--ruch); }
   .oferta-opis span { overflow: hidden; max-width: 34em; }
@@ -389,10 +361,6 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   }
 
   /* Generator: ciemna sekcja na czarnym marmurze, duży suwak przed i po */
-  .ciemna { position: relative; isolation: isolate; overflow: clip; background: var(--noc); color: #fff; }
-  .ciemna::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 12 12 / 0.82) 20%, rgb(12 12 12 / 0.3)), var(--marmur) 70% 40% / cover; }
-  .ciemna .lead, .ciemna .kroki p { color: rgb(255 255 255 / 0.68); }
-  .ciemna :focus-visible { outline-color: #fff; }
   .gen { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
   .porownaj { position: relative; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; transition: --p 0.5s var(--ruch); }
   .porownaj.reka { transition: none; }
@@ -400,19 +368,19 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   .porownaj-a { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
   .porownaj .znaczek { bottom: auto; top: 18px; }
   .porownaj-linia { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; background: #fff; pointer-events: none; }
-  .porownaj-linia i { position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; margin: -27px; display: grid; place-items: center; background: #fff; color: var(--tusz); border-radius: 50%; box-shadow: 0 6px 24px -8px rgb(0 0 0 / 0.5); }
+  .porownaj-linia i { position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; margin: -27px; display: grid; place-items: center; background: #fff; color: #141414; border-radius: 50%; box-shadow: 0 6px 24px -8px rgb(0 0 0 / 0.5); }
   .porownaj-linia svg { width: 22px; height: 22px; }
   .porownaj input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
   .porownaj:has(input:focus-visible) .porownaj-linia i { outline: 2px solid #fff; outline-offset: 3px; }
   .kroki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 56px); margin-top: clamp(52px, 6.5vw, 96px); }
   .kroki li { display: grid; gap: 8px; align-content: start; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.22); }
   .kroki span { font-size: 2.3rem; font-weight: 200; line-height: 1; color: var(--zloto); margin-bottom: 10px; }
-  .kroki p { font-size: 0.97rem; max-width: 30em; }
+  .kroki p { font-size: 0.97rem; max-width: 30em; color: var(--tusz-2); }
   @media (max-width: 900px) { .gen, .kroki { grid-template-columns: 1fr; } .porownaj { aspect-ratio: 4 / 3; } }
 
   /* Projekt 2D i 3D: pas renderów przesuwany w bok (palcem, gładzikiem albo strzałkami pod spodem) */
-  .galeria { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-  .galeria-pas { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); width: max-content; padding-inline: max(var(--brzeg), calc((100vw - 1440px) / 2 + var(--brzeg))) var(--brzeg); }
+  .galeria { --wciecie: max(var(--brzeg), calc((100vw - 1440px) / 2 + var(--brzeg))); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--wciecie); scrollbar-width: none; }
+  .galeria-pas { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); width: max-content; padding-inline: var(--wciecie) var(--brzeg); }
   .galeria-wstep { flex: none; width: min(84vw, 31rem); margin-right: clamp(12px, 4vw, 72px); scroll-snap-align: start; }
   .galeria-pas .kadr { flex: none; height: clamp(230px, 58vh, 620px); aspect-ratio: 16 / 10; scroll-snap-align: center; }
   .galeria-pas .kadr img { height: 100%; aspect-ratio: auto; }
@@ -428,10 +396,10 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
   /* Dlaczego salon */
   .dlaczego { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 110px); }
   .ocena { display: grid; gap: 10px; }
-  .ocena b { font-size: clamp(5rem, 10vw, 9.5rem); font-weight: 200; letter-spacing: -0.05em; line-height: 0.9; }
+  .ocena b { font-size: clamp(5rem, 10vw, 9.5rem); font-weight: 200; color: var(--zloto); letter-spacing: -0.05em; line-height: 0.9; }
   .ocena span { color: var(--tusz-2); max-width: 22em; }
   .powody { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(20px, 3vw, 56px); align-content: start; }
-  .powody li { display: grid; gap: 8px; align-content: start; padding-top: 22px; border-top: 1px solid #d8d8d2; }
+  .powody li { display: grid; gap: 8px; align-content: start; padding-top: 22px; border-top: 1px solid var(--linia); }
   .powody p { color: var(--tusz-2); font-size: 0.97rem; }
   @media (max-width: 900px) { .dlaczego { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .powody { grid-template-columns: 1fr; } }
@@ -444,11 +412,8 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
 <script>
   const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const zakres = (x: number) => Math.min(1, Math.max(0, x));
-  const html = document.documentElement;
-  const gora = document.querySelector<HTMLElement>('.gora')!;
-  const wzory = document.querySelector<HTMLElement>('[data-wzory]')!;
 
-  // Hero: łazienka co kilka sekund sama przekłada się na drugi styl; próbka płytek wybiera styl na stałe
+  // Hero: projekt co kilka sekund sam przekłada się na drugi styl; próbka płytek wybiera styl na stałe
   const scena = document.querySelector<HTMLElement>('[data-scena]')!;
   const probki = [...scena.querySelectorAll<HTMLButtonElement>('.probka')];
   let zegar = 0;
@@ -462,18 +427,7 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
       pokaz(p.dataset.styl!);
     }),
   );
-  if (!spokojnie) {
-    zegar = window.setInterval(() => !document.hidden && pokaz(scena.dataset.styl === 'a' ? 'b' : 'a'), 5200);
-    scena.addEventListener('pointermove', (e) => {
-      const r = scena.getBoundingClientRect();
-      scena.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-      scena.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-    });
-    scena.addEventListener('pointerleave', () => {
-      scena.style.setProperty('--mx', '0');
-      scena.style.setProperty('--my', '0');
-    });
-  }
+  if (!spokojnie) zegar = window.setInterval(() => !document.hidden && pokaz(scena.dataset.styl === 'a' ? 'b' : 'a'), 5600);
 
   // Ściana wzorów: światło idzie za kursorem
   const sciana = document.querySelector<HTMLElement>('[data-sciana]')!;
@@ -493,7 +447,6 @@ const kafle = Array.from({ length: KOL * RZ }, (_, i) => {
     porownaj.style.setProperty('--p', suwak.value + '%');
   });
   const mierz = () => {
-    html.classList.toggle('noc', wzory.getBoundingClientRect().bottom > gora.offsetHeight);
     if (spokojnie || porownaj.classList.contains('reka')) return;
     const p = 90 - 54 * zakres((innerHeight * 0.92 - porownaj.getBoundingClientRect().top) / (innerHeight * 0.8));
     porownaj.style.setProperty('--p', p.toFixed(1) + '%');
