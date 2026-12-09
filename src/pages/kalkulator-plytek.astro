@@ -1,0 +1,105 @@
+---
+import Baza from '../layouts/Baza.astro';
+import Faq from '../components/Faq.astro';
+import Kafelki from '../components/narzedzia/Kafelki.astro';
+import '../style/narzedzia.css';
+import t from '../tresci/kalkulator-plytek.json';
+import K from '../dane/plytki.json';
+
+const MINI = import.meta.glob<ImageMetadata>('../obrazy/narzedzia/mini/*.webp', { eager: true, import: 'default' });
+const mini = (tekst: string) => MINI[`../obrazy/narzedzia/mini/${tekst.split('.')[0]}.webp`].src;
+const style = K.style.map((s) => ({ id: s.id, nazwa: s.nazwa, obrazy: [s.podloga, s.sciany, s.akcent].map(mini) }));
+const wymiary = [
+  ['dl', 'Długość', 'm', 'decimal'],
+  ['sz', 'Szerokość', 'm', 'decimal'],
+  ['wy', 'Wysokość płytek na ścianach', 'm', 'decimal'],
+  ['drzwi', 'Liczba drzwi', 'szt.', 'numeric'],
+  ['okno', 'Okna razem', 'm²', 'decimal'],
+  ['wanna', 'Podłoga pod zabudową wanny', 'm²', 'decimal'],
+] as const;
+const powierzchnie = [['podloga', 'Podłoga'], ['sciany', 'Ściany'], ['akcent', 'Ściana akcentowa']] as const;
+---
+
+<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Kalkulator płytek' }]} faq={t.faq}>
+  <section class="srodek narz-wstep">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </section>
+
+  <section class="sekcja narz-pod" aria-labelledby="kalk-h">
+    <div class="srodek kalk">
+      <form class="kalk-dane" id="kalkulator" novalidate>
+        <h2 id="kalk-h" class="ukryte">Kalkulator</h2>
+        <Kafelki name="styl" legenda="Styl płytek" opcje={style} wariant="probki" />
+        <fieldset class="kafelki-pole" id="wymiary">
+          <legend>Wymiary łazienki</legend>
+          <div class="wymiary">
+            {
+              wymiary.map(([n, etykieta, j, tryb]) => (
+                <label>
+                  {etykieta}
+                  <span class="jedn"><input name={n} inputmode={tryb} autocomplete="off" /><i>{j}</i></span>
+                </label>
+              ))
+            }
+            <p class="drobne">Drzwi liczymy jako 90 x 200 cm. Ściana akcentowa to jedna dłuższa ściana.</p>
+          </div>
+        </fieldset>
+        <fieldset class="kafelki-pole">
+          <legend>Format i układ</legend>
+          <div class="powierzchnie">
+            {
+              powierzchnie.map(([k, n]) => (
+                <div class="powierzchnia">
+                  <h3>{n}</h3>
+                  <small id={`plytka-${k}`}></small>
+                  <label>Format<select id={`format-${k}`}></select></label>
+                  <label>Układ<select id={`uklad-${k}`}></select></label>
+                </div>
+              ))
+            }
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="kalk-wynik" aria-labelledby="wynik-h">
+        <h2 id="wynik-h">Twój wynik</h2>
+        <table>
+          <caption class="ukryte">Powierzchnie do wyłożenia</caption>
+          <thead><tr><th scope="col">Powierzchnia</th><th scope="col">Do ułożenia</th><th scope="col">Z zapasem</th></tr></thead>
+          <tbody id="tabM2"></tbody>
+        </table>
+        <table class="zakup">
+          <caption>Do zamówienia</caption>
+          <tbody id="tabZakup"></tbody>
+        </table>
+        <p class="ukryte" aria-live="polite" id="kalkOgloszenie"></p>
+        <p class="drobne">Klej i fuga orientacyjnie. Liczba m² w paczce jest przykładowa, dokładną poda salon dla wybranej płytki.</p>
+        <div class="akcje">
+          <a class="przycisk zloty" href="/kontakt/#formularz" id="wyslijKalk">Wyślij wynik do salonu</a>
+        </div>
+        <noscript><p class="drobne">Kalkulator potrzebuje JavaScriptu. Wymiary możesz też podać w formularzu kontaktowym.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja" aria-labelledby="porady-h">
+    <div class="srodek">
+      <div class="naglowek-sekcji"><h2 id="porady-h">Porady przed zakupem płytek</h2></div>
+      <ul class="siatka narz-kroki">
+        {t.porady.map((p) => <li class="kafel"><h3>{p.tytul}</h3><p>{p.opis}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sekcja" aria-labelledby="faq-h">
+    <div class="srodek narz-faq">
+      <h2 id="faq-h">Pytania o kalkulator płytek</h2>
+      <Faq pytania={t.faq} />
+    </div>
+  </section>
+</Baza>
+
+<script>
+  import '../skrypty/kalkulator-strona.js';
+</script>

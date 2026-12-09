@@ -8,6 +8,8 @@ import t from '../tresci/glowna.json';
 import firma from '../tresci/firma.json';
 import jasna from '../obrazy/lazienka-jasna.webp';
 import szara from '../obrazy/lazienka-szara.webp';
+import przed from '../obrazy/przed.webp';
+import po from '../obrazy/po.webp';
 import salonKominek from '../obrazy/salon-kominek.webp';
 import umywalka from '../obrazy/umywalka.webp';
 import projektA1 from '../obrazy/projekt-a-1.jpg';
@@ -88,7 +90,7 @@ const firmy = t.oferta.karty.find((k) => !OBRAZY[k.slug]);
           </div>
         </div>
         <div class="gen-suwak">
-          <PrzedPo przed={szara} po={jasna} altPrzed="Łazienka z szarymi płytkami i podłogą jak drewno" altPo="Ta sama łazienka z białym marmurem i złotą armaturą" etykietaPrzed="Beton i drewno" etykietaPo="Marmur ze złotem" />
+          <PrzedPo przed={przed} po={po} altPrzed="Łazienka z umywalką przed zmianą płytek" altPo="Ta sama łazienka z nowymi płytkami z generatora: jasny marmur i ciepła ściana akcentowa" etykietaPrzed="Przed" etykietaPo="Po" />
         </div>
       </div>
       <ol class="siatka kroki">

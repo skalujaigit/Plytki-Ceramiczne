@@ -1,0 +1,142 @@
+---
+import Baza from '../layouts/Baza.astro';
+import Faq from '../components/Faq.astro';
+import Kafelki from '../components/narzedzia/Kafelki.astro';
+import '../style/narzedzia.css';
+import t from '../tresci/kontakt.json';
+import firma from '../tresci/firma.json';
+
+const terminy = [
+  { id: 'do 1 miesiąca', nazwa: 'Do 1 miesiąca' },
+  { id: '1-3 miesiące', nazwa: 'Za 1-3 miesiące' },
+  { id: 'później', nazwa: 'Później' },
+];
+const [zgodaTekst, zgodaReszta] = t.formularz.zgoda.split('Więcej w polityce prywatności.');
+---
+
+<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Kontakt' }]} faq={t.faq}>
+  <section class="srodek narz-wstep">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <div class="akcje">
+      <a class="przycisk" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
+    </div>
+  </section>
+
+  <section class="sekcja narz-pod" id="formularz" aria-labelledby="form-h">
+    <div class="srodek kontakt">
+      <div class="formularz">
+        <form id="lead" class="formularz-pola" novalidate data-mail={firma.mail} data-tel={firma.tel}>
+          <h2 id="form-h">{t.formularz.naglowek}</h2>
+          <p class="lead">{t.formularz.tekst}</p>
+          <div class="pola">
+            <div class="pole">
+              <label for="imie">Imię</label>
+              <input id="imie" name="imie" autocomplete="given-name" maxlength="60" required aria-describedby="imie-blad" />
+              <p class="pole-blad" id="imie-blad"></p>
+            </div>
+            <div class="pole">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="telefon-blad" />
+              <p class="pole-blad" id="telefon-blad"></p>
+            </div>
+            <div class="pole">
+              <label for="email">E-mail <small>(nieobowiązkowo)</small></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="email-blad" />
+              <p class="pole-blad" id="email-blad"></p>
+            </div>
+            <div class="pole">
+              <label for="miejscowosc">Miejscowość <small>(nieobowiązkowo)</small></label>
+              <input id="miejscowosc" name="miejscowosc" autocomplete="address-level2" maxlength="80" />
+            </div>
+            <div class="pole caly">
+              <Kafelki name="termin" legenda="Kiedy planujesz remont?" opcje={terminy} wybrane="1-3 miesiące" />
+            </div>
+            <div class="pole caly">
+              <label for="wiadomosc">Wiadomość <small>(np. jakie pomieszczenie i ile metrów)</small></label>
+              <textarea id="wiadomosc" name="wiadomosc" rows="4" maxlength="1500"></textarea>
+            </div>
+            <div class="pulapka" aria-hidden="true">
+              <label for="www">Strona www</label>
+              <input id="www" name="www" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="pole caly">
+              <label class="zgoda">
+                <input type="checkbox" name="zgoda" required aria-describedby="zgoda-blad" />
+                <span>{zgodaTekst}{zgodaReszta !== undefined && <a class="link" href="/polityka-prywatnosci/">Więcej w polityce prywatności.</a>}</span>
+              </label>
+              <p class="pole-blad" id="zgoda-blad"></p>
+            </div>
+          </div>
+          <div id="turnstile"></div>
+          <p class="blad" id="leadBlad" role="alert" hidden></p>
+          <div class="akcje">
+            <button class="przycisk zloty" id="leadWyslij">Wyślij zapytanie</button>
+          </div>
+        </form>
+
+        <div class="koniec" id="dzieki" tabindex="-1" hidden>
+          <h2>Dziękujemy, zapytanie dotarło do salonu</h2>
+          <p class="lead">Salon oddzwoni w godzinach pracy: {firma.godziny.map((g) => `${g.skrot} ${g.od}-${g.do}`).join(', ')}.</p>
+          <p>Pilne? Zadzwoń: <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a></p>
+          <button type="button" class="przycisk-tekst" data-wroc>Wyślij kolejne zapytanie</button>
+        </div>
+
+        <div class="koniec" id="reczny" tabindex="-1" hidden>
+          <h2>Formularz zostanie podłączony przy wdrożeniu</h2>
+          <p class="lead">Twoje zapytanie nie zostało jeszcze wysłane. Zadzwoń albo wyślij je e-mailem: treść z Twoimi danymi przygotowaliśmy za Ciebie.</p>
+          <div class="akcje">
+            <a class="przycisk zloty" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
+            <a class="przycisk" id="mailto" href={`mailto:${firma.mail}`} data-zdarzenie="mail_click">Napisz e-mail</a>
+          </div>
+          <p class="drobne"><a class="link" id="pobierzMini" download="wizualizacja.jpg" href="#" hidden>Pobierz wizualizację</a> Obrazu nie da się dołączyć do e-maila automatycznie, dodaj go jako załącznik.</p>
+          <button type="button" class="przycisk-tekst" data-wroc>Wróć do formularza</button>
+        </div>
+      </div>
+
+      <div class="kontakt-bok">
+      <aside class="zalaczniki" aria-labelledby="zalaczniki-h">
+        <h2 id="zalaczniki-h" tabindex="-1">Dołączone do zapytania</h2>
+        <p class="drobne" id="bezZal">Nic jeszcze nie dołączyłeś. Możesz napisać bez tego albo najpierw <a class="link" href="/wizualizacja/">zrobić wizualizację</a> lub <a class="link" href="/kalkulator-plytek/">policzyć płytki</a>.</p>
+        <div class="zalacznik" id="zalWiz" hidden>
+          <img alt="Twoja wizualizacja" width="640" height="400" hidden />
+          <h3></h3>
+          <dl></dl>
+          <button type="button" class="przycisk-tekst" id="usunWiz">Usuń z zapytania</button>
+        </div>
+        <div class="zalacznik" id="zalKalk" hidden>
+          <h3></h3>
+          <dl></dl>
+          <button type="button" class="przycisk-tekst" id="usunKalk">Usuń z zapytania</button>
+        </div>
+      </aside>
+      <div class="kontakt-tel">
+        <h2>Telefon i e-mail</h2>
+        <a class="duzy" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
+        <a class="link" href={`mailto:${firma.mail}`}>{firma.mail}</a>
+        <p>{firma.ulica}, {firma.kod} {firma.miasto}</p>
+        <p class="drobne">{firma.godziny.map((g) => `${g.dni} ${g.od}-${g.do}`).join(', ')}</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="srodek kontakt-dane">
+      <div>
+        <h2>Dojazd</h2>
+        <p>{t.dojazd}</p>
+        <a class="link" href={firma.mapaTrasa} target="_blank" rel="noopener" data-zdarzenie="trasa_click">Wyznacz trasę w Mapach Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja" aria-labelledby="faq-h">
+    <div class="srodek narz-faq">
+      <h2 id="faq-h">Pytania o kontakt</h2>
+      <Faq pytania={t.faq} />
+    </div>
+  </section>
+</Baza>
+
+<script>
+  import '../skrypty/kontakt.js';
+</script>

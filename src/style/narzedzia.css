@@ -82,18 +82,18 @@
 .czekaj-kafle i { border: 1px solid rgb(243 187 52 / 0.45); background: rgb(22 21 19 / 0.6); opacity: 0; transition: opacity 0.35s; }
 .czekaj-kafle i.jest { opacity: 1; }
 .czekaj-tekst { position: relative; display: grid; gap: 6px; max-width: min(360px, calc(100% - 32px)); padding: 18px 22px; background: var(--noc); color: var(--plytka); text-align: center; line-height: 1.4; }
-.czekaj-tekst b { font-family: var(--naglowki); font-stretch: 88%; font-size: 1.8rem; font-weight: 600; color: var(--zloto); font-variant-numeric: tabular-nums; }
+.czekaj-tekst b { font-family: var(--naglowki); font-size: 1.8rem; font-weight: 600; color: var(--zloto); font-variant-numeric: tabular-nums; }
 .czekaj-tekst b:empty { display: none; }
 .czekaj-tekst span { font-size: 0.95rem; color: var(--noc-tekst); }
 
 /* Po wyniku */
 .po-wyniku { display: grid; gap: 14px; padding-top: 20px; }
 .wynik-tytul { font-size: 1.08rem; }
-.wynik-tytul b { font-family: var(--naglowki); font-stretch: 88%; font-size: 1.35rem; font-weight: 600; }
+.wynik-tytul b { font-family: var(--naglowki); font-size: 1.35rem; font-weight: 600; }
 
 /* Kroki i uwaga pod generatorem */
 .narz-kroki { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.narz-nr { font-family: var(--naglowki); font-stretch: 88%; font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--tusz-2); }
+.narz-nr { font-family: var(--naglowki); font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--tusz-2); }
 .narz-uwaga { max-width: 52rem; margin-top: 26px; }
 .narz-faq { display: grid; gap: clamp(24px, 3vw, 40px); }
 @media (min-width: 1000px) { .narz-faq { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; } }
@@ -157,7 +157,8 @@
 .kalk-wynik tbody td { white-space: nowrap; font-weight: 600; }
 .kalk-wynik caption { text-align: left; font-family: var(--naglowki); font-stretch: 90%; font-weight: 600; font-size: 1.2rem; padding-bottom: 6px; }
 .kalk-wynik .zakup td { font-family: var(--naglowki); font-stretch: 90%; font-size: 1.3rem; }
-.kalk-wynik .zakup small { display: block; font-size: 0.86rem; color: var(--tusz-2); line-height: 1.35; margin-top: 2px; }
+.kalk-wynik th small { display: block; font-family: var(--tekst); font-stretch: 100%; font-size: 0.86rem; color: var(--tusz-2); line-height: 1.35; margin-top: 2px; }
+.sekcja.narz-pod { padding-top: clamp(32px, 4vw, 56px); }
 @media (min-width: 1000px) {
   .kalk { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
   .kalk-wynik { position: sticky; top: calc(var(--gora) + 20px); }
@@ -166,8 +167,9 @@
 
 /* Kontakt: formularz */
 .kontakt { display: grid; gap: var(--spoina); }
-.formularz, .zalaczniki, .kontakt-dane > * { background: var(--plytka); padding: clamp(22px, 3vw, 44px); min-width: 0; }
-.formularz { display: grid; gap: 22px; align-content: start; }
+.formularz, .zalaczniki, .kontakt-tel, .kontakt-dane > * { background: var(--plytka); padding: clamp(22px, 3vw, 44px); min-width: 0; }
+.formularz { align-content: start; }
+.formularz-pola { display: grid; gap: 22px; }
 .formularz h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
 .pola { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
 .pole { display: grid; gap: 6px; align-content: start; }
@@ -197,11 +199,13 @@
 .zalacznik + .zalacznik { padding-top: 18px; border-top: 1px solid var(--linia); }
 .przycisk-tekst { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
 .kontakt-dane { display: grid; gap: var(--spoina); margin-top: var(--spoina); }
-.kontakt-dane > * { display: grid; gap: 14px; align-content: start; }
-.kontakt-dane h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
-.kontakt-dane .duzy { font-family: var(--naglowki); font-stretch: 88%; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; text-decoration: none; font-variant-numeric: tabular-nums; }
+.kontakt-bok { display: grid; gap: var(--spoina); align-content: start; min-width: 0; }
+.kontakt-tel, .kontakt-dane > * { display: grid; gap: 14px; align-content: start; justify-items: start; }
+.kontakt-dane p { max-width: 62em; }
+.kontakt-tel h2, .kontakt-dane h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+.kontakt-tel .duzy { font-family: var(--naglowki); font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; text-decoration: none; font-variant-numeric: tabular-nums; }
 @media (min-width: 1000px) {
   .kontakt { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
-  .kontakt-dane { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
 }
 @media (max-width: 560px) { .pola { grid-template-columns: 1fr; } }
+.formularz .kafelki-pole legend { font-family: var(--tekst); font-stretch: 100%; font-size: 1rem; font-weight: 500; letter-spacing: 0; margin-bottom: 6px; }
