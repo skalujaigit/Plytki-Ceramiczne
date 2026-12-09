@@ -1,5 +1,5 @@
 ---
-// Nowy układ („czysto”). Na razie tylko strona główna; po akceptacji zastąpi Baza.astro na wszystkich stronach.
+// Układ wszystkich stron: nagłówek, okruszki, sekcja z adresem salonu, stopka, pasek na telefonie.
 import '../style/czysto.css';
 import { getImage } from 'astro:assets';
 import firma from '../tresci/firma.json';
@@ -112,6 +112,16 @@ if (faq.length)
     </header>
 
     <main id="tresc">
+      {
+        okruszki.length > 0 && (
+          <nav class="srodek" aria-label="Okruszki">
+            <ol class="okruszki">
+              <li><a href="/">Strona główna</a></li>
+              {okruszki.map((o) => <li>{o.href ? <a href={o.href}>{o.nazwa}</a> : <span aria-current="page">{o.nazwa}</span>}</li>)}
+            </ol>
+          </nav>
+        )
+      }
       <slot />
       {
         salon && (

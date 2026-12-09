@@ -1,6 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import Kafelki from '../components/narzedzia/Kafelki.astro';
 import Czekaj from '../components/narzedzia/Czekaj.astro';
@@ -30,13 +30,13 @@ const zakres = [
 ];
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Płytki na Twoim zdjęciu' }]} faq={t.faq}>
-  <section class="srodek narz-wstep">
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Płytki na Twoim zdjęciu' }]} faq={t.faq}>
+  <section class="srodek czolo">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
   </section>
 
-  <section class="sekcja ciemna narz" id="generator" aria-labelledby="gen-h">
+  <section class="sekcja tlo narz" id="generator" aria-labelledby="gen-h">
     <div class="srodek narz-siatka">
       <h2 id="gen-h" class="ukryte">Generator płytek na zdjęciu</h2>
       <div class="narz-scena">
@@ -51,8 +51,8 @@ const zakres = [
         <div class="po-wyniku" id="poWyniku" hidden>
           <p class="wynik-tytul"><b id="wynikTyt"></b> <span id="wynikOpis"></span></p>
           <div class="akcje">
-            <a class="przycisk zloty" href="/kontakt/#formularz" id="wyslijWiz">Wyślij do salonu</a>
-            <button type="button" class="przycisk" id="pobierzWiz">Pobierz obraz</button>
+            <a class="przycisk" href="/kontakt/#formularz" id="wyslijWiz">Wyślij do salonu</a>
+            <button type="button" class="przycisk obrys" id="pobierzWiz">Pobierz obraz</button>
           </div>
           <p class="drobne" id="limitInfo" hidden></p>
           <p class="drobne">Wizualizacja poglądowa. Rzeczywisty kolor i struktura płytki mogą się różnić.</p>
@@ -77,7 +77,7 @@ const zakres = [
         </label>
         <div id="turnstile"></div>
         <p class="blad" id="aiBlad" role="alert" hidden></p>
-        <button class="przycisk zloty szeroki" id="generuj">Pokaż płytki na zdjęciu</button>
+        <button class="przycisk szeroki" id="generuj">Pokaż płytki na zdjęciu</button>
         <p class="drobne">Wzory są przykładowe. Pełną ekspozycję zobaczysz w salonie.</p>
       </form>
     </div>
@@ -95,12 +95,12 @@ const zakres = [
   </section>
 
   <section class="sekcja" aria-labelledby="faq-h">
-    <div class="srodek narz-faq">
+    <div class="srodek kolumny">
       <h2 id="faq-h">Pytania o wizualizację</h2>
       <Faq pytania={t.faq} />
     </div>
   </section>
-</Baza>
+</Czysta>
 
 <script>
   import '../skrypty/wizualizacja.js';

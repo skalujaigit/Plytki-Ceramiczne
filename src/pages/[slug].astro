@@ -1,7 +1,7 @@
 ---
 // Podstrony oferty i miejscowości: jedna trasa, treść z plików src/tresci/<slug>.json
 import { Image } from 'astro:assets';
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Bloki from '../components/Bloki.astro';
 import { obraz } from '../dane/obrazy';
 import firma from '../tresci/firma.json';
@@ -17,25 +17,24 @@ const o = obraz(t.obraz);
 const faq = t.bloki.filter((b: any) => b.typ === 'faq').flatMap((b: any) => b.pytania);
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: [...OFERTA, ...OKOLICE].find((p) => p.href === `/${t.slug}/`)?.nazwa ?? t.h1 }]} faq={faq}>
-  <header class="srodek czolo">
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: [...OFERTA, ...OKOLICE].find((p) => p.href === `/${t.slug}/`)?.nazwa ?? t.h1 }]} faq={faq}>
+  <header class="srodek czolo z-obrazem">
     <div class="czolo-tekst">
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       <div class="akcje">
-        <a class="przycisk zloty" href="/kontakt/">Zapytaj o cenę</a>
-        <a class="przycisk" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
+        <a class="przycisk" href="/kontakt/">Zapytaj o cenę</a>
+        <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
       </div>
     </div>
-    {o && <Image class="czolo-obraz" src={o.src} alt={o.alt} widths={[480, 760, 1080, 1400]} sizes="(max-width: 900px) 100vw, 46vw" quality={72} loading="eager" fetchpriority="high" />}
+    {o && <Image class="czolo-obraz" src={o.src} alt={o.alt} widths={[480, 760, 1080, 1400, 1680]} sizes="(max-width: 900px) 100vw, 46vw" quality={72} loading="eager" fetchpriority="high" />}
   </header>
   <Bloki bloki={t.bloki} />
-</Baza>
+</Czysta>
 
 <style>
-  .czolo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding-top: clamp(28px, 4vw, 56px); }
+  .z-obrazem { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; justify-items: stretch; }
   .czolo-tekst { display: grid; gap: clamp(20px, 2.2vw, 30px); justify-items: start; }
-  .czolo h1 { font-size: clamp(2.3rem, 4.9vw, 4.3rem); }
-  .czolo :global(.czolo-obraz) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; max-height: calc(100svh - 240px); }
-  @media (max-width: 900px) { .czolo { grid-template-columns: 1fr; } }
+  .z-obrazem :global(.czolo-obraz) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; max-height: calc(100svh - 220px); }
+  @media (max-width: 900px) { .z-obrazem { grid-template-columns: 1fr; } }
 </style>

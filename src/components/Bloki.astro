@@ -20,8 +20,8 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
       const odwroc = o ? strona++ % 2 === 1 : false;
       return (
         <section class="sekcja">
-          <div class:list={['srodek', 'b-tekst', o && 'z-obrazem', odwroc && 'odwroc']}>
-            {o && <Image src={o.src} alt={o.alt} widths={[480, 760, 1080]} sizes="(max-width: 900px) 100vw, 48vw" quality={72} loading="lazy" />}
+          <div class:list={['srodek', 'kolumny', o && 'z-obrazem', odwroc && 'odwroc']}>
+            {o && <Image src={o.src} alt={o.alt} widths={[480, 760, 1080, 1400]} sizes="(max-width: 900px) 100vw, 48vw" quality={72} loading="lazy" />}
             <h2>{b.naglowek}</h2>
             <div class="b-akapity">{b.akapity.map((a: string) => <p>{a}</p>)}</div>
           </div>
@@ -33,7 +33,7 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
         <section class="sekcja">
           <div class="srodek">
             <div class="naglowek-sekcji"><h2>{b.naglowek}</h2>{b.wstep && <p class="lead">{b.wstep}</p>}</div>
-            <ul class:list={['siatka', 'b-karty', `po-${b.pozycje.length % 3 === 0 ? 3 : 2}`]}>
+            <ul class:list={['siatka', `po-${b.pozycje.length % 3 === 0 ? 3 : 2}`]}>
               {b.pozycje.map((p: any) => <li class="kafel"><h3>{p.tytul}</h3><p>{p.opis}</p></li>)}
             </ul>
           </div>
@@ -42,10 +42,10 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
     if (b.typ === 'kroki')
       return (
         <section class="sekcja">
-          <div class="srodek b-kroki">
+          <div class="srodek kolumny">
             <h2>{b.naglowek}</h2>
             <ol class="siatka">
-              {b.kroki.map((k: any, i: number) => <li class="kafel"><span class="b-nr" aria-hidden="true">{i + 1}</span><div><h3>{k.tytul}</h3><p>{k.opis}</p></div></li>)}
+              {b.kroki.map((k: any, i: number) => <li class="kafel b-krok"><span aria-hidden="true">{i + 1}</span><h3>{k.tytul}</h3><p>{k.opis}</p></li>)}
             </ol>
           </div>
         </section>
@@ -55,12 +55,9 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
         <section class="sekcja">
           <div class="srodek">
             <div class="naglowek-sekcji"><h2>{b.naglowek}</h2>{b.wstep && <p class="lead">{b.wstep}</p>}</div>
-            <ul class="siatka b-plytki">
+            <ul class="b-plytki">
               {b.ids.map(plytka).filter(Boolean).map((p: any) => (
-                <li>
-                  <span class="probka" data-probka><Image src={tekstura(p.arkusz)!} alt="" width={420} height={420} quality={70} loading="lazy" /></span>
-                  <span class="probka-nazwa">{p.nazwa}</span>
-                </li>
+                <li><Image src={tekstura(p.arkusz)!} alt="" width={360} height={450} fit="cover" quality={70} loading="lazy" />{p.nazwa}</li>
               ))}
             </ul>
           </div>
@@ -70,9 +67,9 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
       return (
         <section class="sekcja">
           <div class="srodek">
-            <div class="b-narzedzie ciemna">
+            <div class="wezwanie">
               <div><h2>{b.naglowek}</h2><p class="lead">{b.tekst}</p></div>
-              <a class="przycisk zloty" href={b.href}>{b.przycisk}</a>
+              <a class="przycisk" href={b.href}>{b.przycisk}</a>
             </div>
           </div>
         </section>
@@ -80,11 +77,11 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
     if (b.typ === 'faq')
       return (
         <section class="sekcja">
-          <div class="srodek b-faq">
+          <div class="srodek kolumny">
             <div class="b-faq-lewa">
               <h2>{b.naglowek}</h2>
               <p class="lead">Masz inne pytanie? Zadzwoń, odpowiemy od ręki.</p>
-              <a class="przycisk" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
+              <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
             </div>
             <Faq pytania={b.pytania} />
           </div>
@@ -94,57 +91,32 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
 }
 
 <style>
-  .b-tekst { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 80px); align-items: start; }
-  .b-akapity { display: grid; gap: 18px; font-size: 1.12rem; color: var(--tusz-2); max-width: 40em; }
-  .b-tekst.z-obrazem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
-  .b-tekst.z-obrazem :global(img) { grid-row: 1 / 3; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
-  .b-tekst.z-obrazem h2 { align-self: end; }
-  .b-tekst.odwroc :global(img) { grid-column: 2; }
-  .b-tekst.odwroc h2, .b-tekst.odwroc .b-akapity { grid-column: 1; }
-  .b-tekst.odwroc h2 { grid-row: 1; }
+  .b-akapity { display: grid; gap: 18px; font-size: 1.08rem; color: var(--tusz-2); max-width: 40em; }
+  /* tekst ze zdjęciem: zdjęcie na pół szerokości, nagłówek i akapity obok */
+  .z-obrazem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .z-obrazem :global(img) { grid-row: 1 / 3; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  .z-obrazem h2 { align-self: end; }
+  .odwroc :global(img) { grid-column: 2; }
+  .odwroc h2, .odwroc .b-akapity { grid-column: 1; }
+  .odwroc h2 { grid-row: 1; }
 
-  .b-karty.po-3 { grid-template-columns: repeat(3, 1fr); }
-  .b-karty.po-2 { grid-template-columns: repeat(2, 1fr); }
+  .po-3 { grid-template-columns: repeat(3, 1fr); }
+  .po-2 { grid-template-columns: repeat(2, 1fr); }
+  .b-krok { grid-template-columns: 2.2rem 1fr; column-gap: 12px; }
+  .b-krok span { grid-row: 1 / 3; font-size: 1.9rem; font-weight: 300; line-height: 1; color: var(--zloto); }
+  .b-krok p { grid-column: 2; }
 
-  .b-kroki { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 80px); align-items: start; }
-  .b-kroki h2 { position: sticky; top: calc(var(--gora) + 32px); }
-  .b-kroki .kafel { grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
-  .b-kroki .kafel div { display: grid; gap: 8px; }
-  .b-nr { width: 38px; height: 38px; display: grid; place-items: center; background: var(--zloto); font-family: var(--naglowki); font-weight: 600; font-size: 1.1rem; }
+  /* próbki płytek jak we wzorniku na stronie głównej */
+  .b-plytki { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px clamp(10px, 1.2vw, 20px); }
+  .b-plytki li { display: grid; gap: 12px; align-content: start; font-size: 0.86rem; line-height: 1.35; color: var(--tusz-2); }
+  .b-plytki :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
 
-  .b-plytki { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-  .b-plytki li { display: grid; background: var(--plytka); }
-  .probka { position: relative; overflow: hidden; aspect-ratio: 1; }
-  .probka :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  /* światło na szkliwie: odblask idzie za kursorem */
-  .probka::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgb(255 255 255 / 0.6), transparent 46%); mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.35s; }
-  .probka:hover::after { opacity: 1; }
-  .probka-nazwa { padding: 12px 14px 14px; font-weight: 500; font-size: 0.98rem; }
-
-  .b-narzedzie { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; padding: clamp(28px, 4.5vw, 64px); }
-  .b-narzedzie div { display: grid; gap: 14px; }
-  .b-narzedzie h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
-
-  .b-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 80px); align-items: start; }
-  .b-faq-lewa { display: grid; gap: 22px; justify-items: start; position: sticky; top: calc(var(--gora) + 32px); }
+  .b-faq-lewa { display: grid; gap: 20px; justify-items: start; }
 
   @media (max-width: 900px) {
-    .b-tekst, .b-tekst.z-obrazem, .b-kroki, .b-faq { grid-template-columns: 1fr; }
-    .b-tekst.z-obrazem :global(img), .b-tekst.odwroc :global(img) { grid-column: 1; grid-row: auto; order: -1; }
-    .b-tekst.odwroc h2 { grid-row: auto; }
-    .b-kroki h2, .b-faq-lewa { position: static; }
-    .b-karty.po-3, .b-karty.po-2 { grid-template-columns: 1fr; }
-    .b-narzedzie { grid-template-columns: 1fr; justify-items: start; }
+    .z-obrazem { grid-template-columns: 1fr; grid-template-rows: none; }
+    .z-obrazem :global(img), .odwroc :global(img) { grid-column: 1; grid-row: auto; order: -1; }
+    .odwroc h2 { grid-row: auto; }
+    .po-3, .po-2 { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) { .b-plytki { grid-template-columns: repeat(2, 1fr); } }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-probka]').forEach((el) =>
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-      el.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-    }),
-  );
-</script>

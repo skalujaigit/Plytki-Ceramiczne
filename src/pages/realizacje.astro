@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import { obraz } from '../dane/obrazy';
 import t from '../tresci/realizacje.json';
@@ -13,15 +13,15 @@ const projekty = await Promise.all(
 );
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Realizacje' }]} faq={t.faq}>
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Realizacje' }]} faq={t.faq}>
   <header class="srodek czolo">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
   </header>
 
   {
-    projekty.map((p) => (
-      <section class="sekcja" aria-labelledby={`projekt-${p.id}`}>
+    projekty.map((p, nr) => (
+      <section class:list={['sekcja', nr === 0 && 'blisko']} aria-labelledby={`projekt-${p.id}`}>
         <div class="srodek">
           <div class="projekt-opis">
             <h2 id={`projekt-${p.id}`}>{p.tytul}</h2>
@@ -41,48 +41,40 @@ const projekty = await Promise.all(
 
   <section class="sekcja">
     <div class="srodek">
-      <div class="zacheta ciemna">
+      <div class="wezwanie">
         <div><h2>Chcesz zobaczyć tak swoją łazienkę?</h2><p class="lead">Zacznij od zdjęcia albo zapytaj o projekt 2D i 3D w salonie.</p></div>
-        <div class="akcje"><a class="przycisk zloty" href="/wizualizacja/">Wgraj zdjęcie łazienki</a><a class="przycisk" href="/projekt-lazienki-3d/">Jak powstaje projekt</a></div>
+        <div class="akcje"><a class="przycisk" href="/wizualizacja/">Wgraj zdjęcie łazienki</a><a class="przycisk obrys" href="/projekt-lazienki-3d/">Jak powstaje projekt</a></div>
       </div>
     </div>
   </section>
 
   <section class="sekcja">
-    <div class="srodek pytania"><h2>Pytania o projekty</h2><Faq pytania={t.faq} /></div>
+    <div class="srodek kolumny"><h2>Pytania o projekty</h2><Faq pytania={t.faq} /></div>
   </section>
 
   <dialog class="powiekszenie" aria-label="Powiększony widok projektu">
     <img alt="" />
-    <form method="dialog"><button class="przycisk" aria-label="Zamknij">Zamknij</button></form>
+    <form method="dialog"><button class="przycisk maly" aria-label="Zamknij">Zamknij</button></form>
   </dialog>
-</Baza>
+</Czysta>
 
 <style>
-  .czolo { display: grid; gap: 22px; padding-top: clamp(28px, 4vw, 56px); max-width: none; }
-  .czolo h1 { font-size: clamp(2.3rem, 4.9vw, 4.3rem); max-width: 14em; }
-  .sekcja:first-of-type { padding-top: clamp(44px, 6vw, 80px); }
-  .projekt-opis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(24px, 3vw, 40px); }
-  .projekt-opis p { color: var(--tusz-2); font-size: 1.08rem; }
-  .mozaika { display: grid; gap: var(--spoina); grid-template-columns: repeat(2, 1fr); }
+  .projekt-opis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(24px, 3vw, 40px); }
+  .projekt-opis p { color: var(--tusz-2); max-width: 36em; }
+  .mozaika { display: grid; gap: 6px; grid-template-columns: repeat(2, 1fr); }
   .mozaika a { display: block; overflow: hidden; cursor: zoom-in; }
-  .mozaika :global(img) { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 0.9s var(--ruch); }
+  .mozaika :global(img) { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 1.2s var(--ruch); }
   .mozaika a:hover :global(img) { scale: 1.03; }
   /* 4 widoki: jeden duży i trzy mniejsze, jak płytka wielkoformatowa obok małych */
   .mozaika.ile-4 { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, 1fr); }
   .mozaika.ile-4 a:first-child { grid-row: 1 / 4; }
   .mozaika.ile-4 a:first-child :global(img) { aspect-ratio: auto; }
-  .zacheta { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; padding: clamp(28px, 4.5vw, 64px); }
-  .zacheta > div:first-child { display: grid; gap: 14px; }
-  .zacheta h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
-  .pytania { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 80px); align-items: start; }
-  .powiekszenie { border: 0; padding: 0; background: var(--noc); max-width: min(96vw, 1680px); max-height: 94vh; }
-  .powiekszenie::backdrop { background: rgb(22 21 19 / 0.88); }
+  .powiekszenie { border: 0; padding: 0; background: #000; max-width: min(96vw, 1680px); max-height: 94vh; }
+  .powiekszenie::backdrop { background: rgb(0 0 0 / 0.88); }
   .powiekszenie img { max-width: 100%; max-height: 94vh; }
   .powiekszenie form { position: absolute; top: 12px; right: 12px; }
-  .powiekszenie .przycisk { background: var(--plytka); border-color: var(--plytka); min-height: 44px; }
   @media (max-width: 900px) {
-    .projekt-opis, .pytania, .zacheta { grid-template-columns: 1fr; }
+    .projekt-opis { grid-template-columns: 1fr; }
     .mozaika, .mozaika.ile-4 { grid-template-columns: 1fr; grid-template-rows: none; }
     .mozaika.ile-4 a:first-child { grid-row: auto; }
     .mozaika.ile-4 a:first-child :global(img) { aspect-ratio: 16 / 10; }

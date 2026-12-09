@@ -1,5 +1,5 @@
 ---
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import Kafelki from '../components/narzedzia/Kafelki.astro';
 import '../style/narzedzia.css';
@@ -14,16 +14,16 @@ const terminy = [
 const [zgodaTekst, zgodaReszta] = t.formularz.zgoda.split('Więcej w polityce prywatności.');
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Kontakt' }]} faq={t.faq}>
-  <section class="srodek narz-wstep">
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Kontakt' }]} faq={t.faq}>
+  <section class="srodek czolo">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
     <div class="akcje">
-      <a class="przycisk" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
+      <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
     </div>
   </section>
 
-  <section class="sekcja narz-pod" id="formularz" aria-labelledby="form-h">
+  <section class="sekcja blisko" id="formularz" aria-labelledby="form-h">
     <div class="srodek kontakt">
       <div class="formularz">
         <form id="lead" class="formularz-pola" novalidate data-mail={firma.mail} data-tel={firma.tel}>
@@ -71,7 +71,7 @@ const [zgodaTekst, zgodaReszta] = t.formularz.zgoda.split('Więcej w polityce pr
           <div id="turnstile"></div>
           <p class="blad" id="leadBlad" role="alert" hidden></p>
           <div class="akcje">
-            <button class="przycisk zloty" id="leadWyslij">Wyślij zapytanie</button>
+            <button class="przycisk" id="leadWyslij">Wyślij zapytanie</button>
           </div>
         </form>
 
@@ -86,8 +86,8 @@ const [zgodaTekst, zgodaReszta] = t.formularz.zgoda.split('Więcej w polityce pr
           <h2>Formularz zostanie podłączony przy wdrożeniu</h2>
           <p class="lead">Twoje zapytanie nie zostało jeszcze wysłane. Zadzwoń albo wyślij je e-mailem: treść z Twoimi danymi przygotowaliśmy za Ciebie.</p>
           <div class="akcje">
-            <a class="przycisk zloty" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
-            <a class="przycisk" id="mailto" href={`mailto:${firma.mail}`} data-zdarzenie="mail_click">Napisz e-mail</a>
+            <a class="przycisk" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
+            <a class="przycisk obrys" id="mailto" href={`mailto:${firma.mail}`} data-zdarzenie="mail_click">Napisz e-mail</a>
           </div>
           <p class="drobne"><a class="link" id="pobierzMini" download="wizualizacja.jpg" href="#" hidden>Pobierz wizualizację</a> Obrazu nie da się dołączyć do e-maila automatycznie, dodaj go jako załącznik.</p>
           <button type="button" class="przycisk-tekst" data-wroc>Wróć do formularza</button>
@@ -130,12 +130,12 @@ const [zgodaTekst, zgodaReszta] = t.formularz.zgoda.split('Więcej w polityce pr
   </section>
 
   <section class="sekcja" aria-labelledby="faq-h">
-    <div class="srodek narz-faq">
+    <div class="srodek kolumny">
       <h2 id="faq-h">Pytania o kontakt</h2>
       <Faq pytania={t.faq} />
     </div>
   </section>
-</Baza>
+</Czysta>
 
 <script>
   import '../skrypty/kontakt.js';

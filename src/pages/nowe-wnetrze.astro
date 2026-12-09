@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import Kafelki from '../components/narzedzia/Kafelki.astro';
 import Czekaj from '../components/narzedzia/Czekaj.astro';
@@ -20,13 +20,13 @@ const style = [
 const formaty = Object.entries(K.formaty).filter(([, f]) => !('ksztalt' in f));
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Nowe wnętrze od zera' }]} faq={t.faq}>
-  <section class="srodek narz-wstep">
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Nowe wnętrze od zera' }]} faq={t.faq}>
+  <section class="srodek czolo">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
   </section>
 
-  <section class="sekcja ciemna narz wnetrza" id="generator" aria-labelledby="gen-h">
+  <section class="sekcja tlo narz wnetrza" id="generator" aria-labelledby="gen-h">
     <div class="srodek narz-siatka">
       <h2 id="gen-h" class="ukryte">Generator wnętrz</h2>
       <div class="narz-scena">
@@ -41,10 +41,10 @@ const formaty = Object.entries(K.formaty).filter(([, f]) => !('ksztalt' in f));
       <form class="narz-panel" id="wnForm" novalidate>
         <div class="po-wyniku" id="poWnetrzu" hidden>
           <div class="akcje">
-            <button type="button" class="przycisk zloty" id="wyslijWn">Wyślij do salonu</button>
-            <button type="button" class="przycisk" id="pobierzWn">Pobierz obraz</button>
+            <button type="button" class="przycisk" id="wyslijWn">Wyślij do salonu</button>
+            <button type="button" class="przycisk obrys" id="pobierzWn">Pobierz obraz</button>
           </div>
-          <button type="button" class="przycisk szeroki" id="wiecej">Pokaż to wnętrze z innych stron</button>
+          <button type="button" class="przycisk obrys szeroki" id="wiecej">Pokaż to wnętrze z innych stron</button>
           <fieldset class="kafelki-pole">
             <legend>To samo wnętrze w innych kolorach</legend>
             <div class="kafelki kafelki-odslony" id="odslony"></div>
@@ -74,7 +74,7 @@ const formaty = Object.entries(K.formaty).filter(([, f]) => !('ksztalt' in f));
         <Kafelki name="widok" legenda="Widok z okna" opcje={S.widoki} wybrane="las" />
         <Kafelki name="swiatlo" legenda="Światło" opcje={S.swiatla} wybrane="slonce" id="poleSwiatlo" />
         <p class="blad" id="wnBlad" role="alert" hidden></p>
-        <button class="przycisk zloty szeroki" id="zrob">Zrób wnętrze</button>
+        <button class="przycisk szeroki" id="zrob">Zrób wnętrze</button>
         <p class="drobne">Wzory są przykładowe. Jedno wnętrze powstaje zwykle w kilkanaście do kilkudziesięciu sekund.</p>
       </form>
     </div>
@@ -92,12 +92,12 @@ const formaty = Object.entries(K.formaty).filter(([, f]) => !('ksztalt' in f));
   </section>
 
   <section class="sekcja" aria-labelledby="faq-h">
-    <div class="srodek narz-faq">
+    <div class="srodek kolumny">
       <h2 id="faq-h">Pytania o generator wnętrz</h2>
       <Faq pytania={t.faq} />
     </div>
   </section>
-</Baza>
+</Czysta>
 
 <script>
   import '../skrypty/wnetrza.js';

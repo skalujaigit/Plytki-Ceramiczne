@@ -1,5 +1,5 @@
 ---
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import Kafelki from '../components/narzedzia/Kafelki.astro';
 import '../style/narzedzia.css';
@@ -20,13 +20,13 @@ const wymiary = [
 const powierzchnie = [['podloga', 'Podłoga'], ['sciany', 'Ściany'], ['akcent', 'Ściana akcentowa']] as const;
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Kalkulator płytek' }]} faq={t.faq}>
-  <section class="srodek narz-wstep">
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Kalkulator płytek' }]} faq={t.faq}>
+  <section class="srodek czolo">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
   </section>
 
-  <section class="sekcja narz-pod" aria-labelledby="kalk-h">
+  <section class="sekcja blisko" aria-labelledby="kalk-h">
     <div class="srodek kalk">
       <form class="kalk-dane" id="kalkulator" novalidate>
         <h2 id="kalk-h" class="ukryte">Kalkulator</h2>
@@ -76,7 +76,7 @@ const powierzchnie = [['podloga', 'Podłoga'], ['sciany', 'Ściany'], ['akcent',
         <p class="ukryte" aria-live="polite" id="kalkOgloszenie"></p>
         <p class="drobne">Klej i fuga orientacyjnie. Liczba m² w paczce jest przykładowa, dokładną poda salon dla wybranej płytki.</p>
         <div class="akcje">
-          <a class="przycisk zloty" href="/kontakt/#formularz" id="wyslijKalk">Wyślij wynik do salonu</a>
+          <a class="przycisk" href="/kontakt/#formularz" id="wyslijKalk">Wyślij wynik do salonu</a>
         </div>
         <noscript><p class="drobne">Kalkulator potrzebuje JavaScriptu. Wymiary możesz też podać w formularzu kontaktowym.</p></noscript>
       </div>
@@ -93,12 +93,12 @@ const powierzchnie = [['podloga', 'Podłoga'], ['sciany', 'Ściany'], ['akcent',
   </section>
 
   <section class="sekcja" aria-labelledby="faq-h">
-    <div class="srodek narz-faq">
+    <div class="srodek kolumny">
       <h2 id="faq-h">Pytania o kalkulator płytek</h2>
       <Faq pytania={t.faq} />
     </div>
   </section>
-</Baza>
+</Czysta>
 
 <script>
   import '../skrypty/kalkulator-strona.js';

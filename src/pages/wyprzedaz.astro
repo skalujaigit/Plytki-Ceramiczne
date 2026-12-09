@@ -1,7 +1,7 @@
 ---
 // Wyprzedaż: salon dopisuje pozycje w src/tresci/wyprzedaz.json (wzór pól w kluczu „wzor”). Pusta lista = zachęta do telefonu.
 import { Image } from 'astro:assets';
-import Baza from '../layouts/Baza.astro';
+import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import { obraz } from '../dane/obrazy';
 import t from '../tresci/wyprzedaz.json';
@@ -10,13 +10,13 @@ type Pozycja = typeof t.wzor;
 const pozycje = t.pozycje as Pozycja[];
 ---
 
-<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Wyprzedaż' }]} faq={t.faq}>
+<Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Wyprzedaż' }]} faq={t.faq}>
   <header class="srodek czolo">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
   </header>
 
-  <section class="sekcja">
+  <section class="sekcja blisko">
     <div class="srodek">
       {
         pozycje.length ? (
@@ -41,8 +41,8 @@ const pozycje = t.pozycje as Pozycja[];
           <div class="pusto">
             <p>{t.pusto}</p>
             <div class="akcje">
-              <a class="przycisk zloty" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
-              <a class="przycisk" href="/kontakt/">Napisz do salonu</a>
+              <a class="przycisk" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
+              <a class="przycisk obrys" href="/kontakt/">Napisz do salonu</a>
             </div>
           </div>
         )
@@ -51,24 +51,19 @@ const pozycje = t.pozycje as Pozycja[];
   </section>
 
   <section class="sekcja">
-    <div class="srodek pytania"><h2>Pytania o wyprzedaż</h2><Faq pytania={t.faq} /></div>
+    <div class="srodek kolumny"><h2>Pytania o wyprzedaż</h2><Faq pytania={t.faq} /></div>
   </section>
-</Baza>
+</Czysta>
 
 <style>
-  .czolo { display: grid; gap: 22px; padding-top: clamp(28px, 4vw, 56px); }
-  .czolo h1 { font-size: clamp(2.3rem, 4.9vw, 4.3rem); max-width: 14em; }
-  .sekcja:first-of-type { padding-top: clamp(44px, 6vw, 80px); }
-  .pusto { background: var(--zloto); padding: clamp(28px, 4.5vw, 64px); display: grid; gap: 26px; }
-  .pusto p { font-family: var(--naglowki); font-weight: 500; font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.25; letter-spacing: -0.015em; max-width: 34em; }
-  .pusto .przycisk.zloty { background: var(--tusz); border-color: var(--tusz); color: var(--plytka); }
+  .pusto { display: grid; gap: 28px; padding-block: clamp(28px, 3.4vw, 48px); border-block: 1px solid var(--linia); }
+  .pusto p { font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 300; line-height: 1.25; letter-spacing: -0.025em; max-width: 30em; }
   .pozycje { grid-template-columns: repeat(3, 1fr); }
-  .pozycja { background: var(--plytka); display: grid; align-content: start; }
+  .pozycja { display: grid; gap: 18px; align-content: start; }
   .pozycja :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .pozycja div { display: grid; gap: 10px; padding: clamp(18px, 2vw, 28px); }
-  .pozycja h2 { font-size: 1.4rem; }
+  .pozycja div { display: grid; gap: 8px; justify-items: start; }
+  .pozycja h2 { font-size: 1.3rem; font-weight: 400; letter-spacing: -0.02em; }
   .cena s { color: var(--tusz-2); margin-right: 8px; }
-  .cena b { font-size: 1.2rem; }
-  .pytania { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 80px); align-items: start; }
-  @media (max-width: 900px) { .pozycje, .pytania { grid-template-columns: 1fr; } }
+  .cena b { font-size: 1.15rem; font-weight: 500; color: var(--zloto); }
+  @media (max-width: 900px) { .pozycje { grid-template-columns: 1fr; } }
 </style>
