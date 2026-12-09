@@ -1,0 +1,19 @@
+{
+  "title": "Kalkulator płytek: ile płytek kupić | Salon Pawlak",
+  "description": "Policz, ile płytek, paczek, kleju i fugi potrzebujesz do łazienki. Kalkulator doliczy zapas: 10% przy układzie prostym, 15% przy jodełce i karo.",
+  "h1": "Kalkulator płytek: policz, ile płytek kupić",
+  "lead": "Kalkulator płytek policzy, ile metrów i paczek potrzebujesz do łazienki. Wpisz wymiary z miarki, a zapas na docinki doliczymy sami: 10%, a przy jodełce i karo 15%. Klej i fugę liczymy orientacyjnie.",
+  "porady": [
+    { "tytul": "Zapas zależy od układu", "opis": "Przy układzie prostym, cegiełce i pionowym dolicz 10% na docinki. Przy jodełce i karo dolicz 15%, bo płytki tnie się pod kątem i zostaje więcej odpadu." },
+    { "tytul": "Kupuj pełne paczki", "opis": "Płytki sprzedaje się w paczkach, a liczba m² w paczce zależy od płytki. Wynik zawsze zaokrąglaj w górę do pełnej paczki. Dokładną zawartość paczki poda salon dla wybranego wzoru." },
+    { "tytul": "Jedna partia na całą łazienkę", "opis": "Płytki z różnych partii produkcyjnych mogą minimalnie różnić się odcieniem. Kup całość naraz i zostaw kilka płytek na przyszłe naprawy." },
+    { "tytul": "Odejmij to, czego nie kafelkujesz", "opis": "Drzwi, okna i podłogę pod zabudową wanny odejmij od powierzchni. Kalkulator przyjmuje drzwi 90 x 200 cm." },
+    { "tytul": "Duży format, większe docinki", "opis": "Przy płytkach 60 x 120 cm i większych w małej łazience zostaje więcej odpadu. Gdy ścian jest dużo i są krótkie, warto wziąć zapas z górnej granicy." }
+  ],
+  "faq": [
+    { "q": "Ile płytek kupić z zapasem?", "a": "Przy układzie prostym i cegiełce dolicz 10% zapasu na docinki, a przy jodełce i karo 15%. Wynik zaokrąglij w górę do pełnych paczek. Kalkulator płytek na stronie Salonu Pawlak liczy zapas automatycznie po wybraniu układu." },
+    { "q": "Jak obliczyć metry kwadratowe płytek do łazienki?", "a": "Podłoga to długość razy szerokość pomieszczenia. Ściany to obwód łazienki razy wysokość, do której kładziesz płytki, minus drzwi i okna. Do sumy dodaj zapas na docinki i zaokrąglij do pełnych paczek." },
+    { "q": "Ile kleju i fugi potrzeba na metr kwadratowy?", "a": "Zużycie kleju i fugi zależy od formatu płytki, szerokości fugi i równości podłoża, dlatego kalkulator podaje je orientacyjnie. Dokładne zużycie sprawdzisz na opakowaniu produktu albo zapytasz w salonie przy zakupie płytek." },
+    { "q": "Czy wynik kalkulatora jest dokładny?", "a": "Kalkulator daje dobre przybliżenie, ale liczba m² w paczce jest przykładowa. Dokładną zawartość paczki dla wybranej płytki poda Salon Płytek Tomasz Pawlak w Borysewie koło Poddębic. Przy skomplikowanym układzie warto policzyć ilość w projekcie łazienki." }
+  ]
+}

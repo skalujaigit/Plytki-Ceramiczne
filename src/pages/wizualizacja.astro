@@ -1,0 +1,107 @@
+---
+import { getImage } from 'astro:assets';
+import Baza from '../layouts/Baza.astro';
+import Faq from '../components/Faq.astro';
+import Kafelki from '../components/narzedzia/Kafelki.astro';
+import Czekaj from '../components/narzedzia/Czekaj.astro';
+import '../style/narzedzia.css';
+import t from '../tresci/wizualizacja.json';
+import firma from '../tresci/firma.json';
+import K from '../dane/plytki.json';
+import umywalka from '../obrazy/umywalka.webp';
+import wanna from '../obrazy/wanna.webp';
+import wc from '../obrazy/wc.webp';
+
+const MINI = import.meta.glob<ImageMetadata>('../obrazy/narzedzia/mini/*.webp', { eager: true, import: 'default' });
+const mini = (tekst: string) => MINI[`../obrazy/narzedzia/mini/${tekst.split('.')[0]}.webp`].src;
+const style = K.style.map((s) => ({ id: s.id, nazwa: s.nazwa, obrazy: [s.podloga, s.sciany, s.akcent].map(mini) }));
+const przyklady = await Promise.all(
+  ([['umywalka', 'Z umywalką', umywalka], ['wanna', 'Z wanną', wanna], ['wc', 'Z prysznicem', wc]] as const).map(async ([id, nazwa, img]) => ({
+    id, nazwa,
+    obrazy: [(await getImage({ src: img, width: 320, height: 240, fit: 'cover', format: 'webp', quality: 70 })).src],
+    dane: { src: img.src, w: img.width, h: img.height },
+  })),
+);
+const zakres = [
+  { id: 'plytki', nazwa: 'Same płytki' },
+  { id: 'podloga', nazwa: 'Tylko podłoga' },
+  { id: 'sciany', nazwa: 'Tylko ściany' },
+  { id: 'calosc', nazwa: 'Płytki, meble i armatura' },
+];
+---
+
+<Baza title={t.title} description={t.description} okruszki={[{ nazwa: 'Płytki na Twoim zdjęciu' }]} faq={t.faq}>
+  <section class="srodek narz-wstep">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </section>
+
+  <section class="sekcja ciemna narz" id="generator" aria-labelledby="gen-h">
+    <div class="srodek narz-siatka">
+      <h2 id="gen-h" class="ukryte">Generator płytek na zdjęciu</h2>
+      <div class="narz-scena">
+        <div class="porownanie" id="porownanie">
+          <img id="przed" src={umywalka.src} width={umywalka.width} height={umywalka.height} alt="Przykładowa łazienka przed zmianą płytek" fetchpriority="high" />
+          <img id="po" alt="Ta sama łazienka z wybranymi płytkami" hidden />
+          <span class="znacznik lewy" id="znPrzed" aria-hidden="true" hidden>Przed</span>
+          <span class="znacznik prawy" id="znPo" aria-hidden="true" hidden>Po</span>
+          <input type="range" id="granica" min="0" max="100" value="50" aria-label="Porównaj zdjęcie przed i po zmianie płytek" hidden />
+          <Czekaj />
+        </div>
+        <div class="po-wyniku" id="poWyniku" hidden>
+          <p class="wynik-tytul"><b id="wynikTyt"></b> <span id="wynikOpis"></span></p>
+          <div class="akcje">
+            <a class="przycisk zloty" href="/kontakt/#formularz" id="wyslijWiz">Wyślij do salonu</a>
+            <button type="button" class="przycisk" id="pobierzWiz">Pobierz obraz</button>
+          </div>
+          <p class="drobne" id="limitInfo" hidden></p>
+          <p class="drobne">Wizualizacja poglądowa. Rzeczywisty kolor i struktura płytki mogą się różnić.</p>
+        </div>
+      </div>
+
+      <form class="narz-panel" id="aiForm" novalidate>
+        <fieldset class="kafelki-pole">
+          <legend>Zdjęcie</legend>
+          <label class="wgraj">
+            <input class="ukryte" type="file" id="plik" accept="image/*" />
+            <span><b>Dodaj zdjęcie łazienki</b><small>Aparat albo plik JPG, PNG, WebP do 25 MB</small></span>
+          </label>
+          <p class="drobne" id="wlasneInfo" hidden>Używasz swojego zdjęcia. Możesz też wrócić do przykładu poniżej.</p>
+        </fieldset>
+        <Kafelki name="przyklad" legenda="Albo zacznij od przykładowej łazienki" opcje={przyklady} wariant="zdjecie" />
+        <Kafelki name="styl" legenda="Styl" opcje={style} wariant="probki" />
+        <Kafelki name="zakres" legenda="Co zmienić" opcje={zakres} />
+        <label class="zgoda" id="zgodaZdjecie" hidden>
+          <input type="checkbox" id="zgodaZ" />
+          <span>Zgadzam się na wysłanie zdjęcia do modelu AI, który przygotuje wizualizację. Zdjęcia nie zapisujemy. Upewnij się, że nie widać na nim osób.</span>
+        </label>
+        <div id="turnstile"></div>
+        <p class="blad" id="aiBlad" role="alert" hidden></p>
+        <button class="przycisk zloty szeroki" id="generuj">Pokaż płytki na zdjęciu</button>
+        <p class="drobne">Wzory są przykładowe. Pełną ekspozycję zobaczysz w salonie.</p>
+      </form>
+    </div>
+    <noscript><p class="srodek narz-noscript">Do podglądu płytek potrzebny jest JavaScript. Zadzwoń do salonu: <a href={`tel:${firma.telLink}`}>{firma.tel}</a>.</p></noscript>
+  </section>
+
+  <section class="sekcja" aria-labelledby="kroki-h">
+    <div class="srodek">
+      <h2 id="kroki-h" class="ukryte">Jak to działa</h2>
+      <ol class="siatka narz-kroki">
+        {t.kroki.map((k, i) => <li class="kafel"><span class="narz-nr" aria-hidden="true">{i + 1}</span><h3>{k.tytul}</h3><p>{k.opis}</p></li>)}
+      </ol>
+      <p class="drobne narz-uwaga">{t.uwaga}</p>
+    </div>
+  </section>
+
+  <section class="sekcja" aria-labelledby="faq-h">
+    <div class="srodek narz-faq">
+      <h2 id="faq-h">Pytania o wizualizację</h2>
+      <Faq pytania={t.faq} />
+    </div>
+  </section>
+</Baza>
+
+<script>
+  import '../skrypty/wizualizacja.js';
+</script>

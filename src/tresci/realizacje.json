@@ -1,0 +1,25 @@
+{
+  "title": "Projekty łazienek 3D: realizacje | Salon Pawlak Poddębice",
+  "description": "Projekty łazienek 3D przygotowane w salonie płytek w Borysewie koło Poddębic: czarny marmur ze złotem, jasny marmur z miedzią. Zobacz widoki.",
+  "h1": "Projekty łazienek 3D z naszego salonu",
+  "lead": "Projekty łazienek 3D pokazują, jak może wyglądać Twoja łazienka, zanim kupisz płytki. Poniżej dwa projekty przygotowane w salonie w Borysewie koło Poddębic. To wizualizacje komputerowe, a nie zdjęcia gotowych łazienek.",
+  "projekty": [
+    {
+      "id": "a",
+      "tytul": "Czarny marmur, drewno i złota armatura",
+      "opis": "Ściany w płytkach imitujących czarny marmur ze złotymi żyłkami, obok płytki drewnopodobne. Kabina prysznicowa typu walk-in ze złotą deszczownicą, dwie umywalki nablatowe i złota armatura. Łazienka z oknem, pokazana z dwóch stron.",
+      "obrazy": ["projekt-a-1", "projekt-a-2"]
+    },
+    {
+      "id": "b",
+      "tytul": "Jasny marmur, ciemna ściana dekoracyjna i miedź",
+      "opis": "Jasne płytki imitujące biały marmur i ciemna ściana dekoracyjna. Wanna wolnostojąca, szafka podumywalkowa w szaro-beżowym kolorze z drewnianym blatem, okrągłe lustro, podwieszane WC i bidet oraz kabina z deszczownicą i armatura w kolorze miedzi. Cztery widoki tej samej łazienki.",
+      "obrazy": ["projekt-b-1", "projekt-b-2", "projekt-b-3", "projekt-b-4"]
+    }
+  ],
+  "faq": [
+    { "q": "Czy to zdjęcia wykonanych łazienek?", "a": "Nie. To wizualizacje 3D z projektów łazienek przygotowanych w Salonie Płytek Tomasz Pawlak. Pokazują, jak wygląda projekt, który dostaje klient: łazienkę z płytkami i wyposażeniem widzianą z kilku stron." },
+    { "q": "Czy mogę zamówić podobny projekt swojej łazienki?", "a": "Tak. Salon Pawlak w Borysewie koło Poddębic przygotowuje projekty łazienek w 2D i 3D dopasowane do wymiarów pomieszczenia. Cenę i termin ustalisz telefonicznie pod numerem 507 057 218 albo przez formularz zapytania." },
+    { "q": "Czy płytki z projektu kupię w salonie?", "a": "Płytki i wyposażenie do projektu dobiera się w salonie, spośród tego, co jest dostępne. Dzięki temu łazienka z wizualizacji jest możliwa do zbudowania, a ilość płytek łatwo policzyć." }
+  ]
+}

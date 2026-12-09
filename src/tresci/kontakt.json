@@ -1,0 +1,18 @@
+{
+  "title": "Kontakt i dojazd: salon płytek Poddębice | Salon Pawlak",
+  "description": "Salon Płytek Tomasz Pawlak, Borysew 22C, 99-200 Poddębice. Tel. 507 057 218, pn-pt 8:00-17:00, sobota od 8:00. Zapytaj o cenę i dostępność płytek.",
+  "h1": "Kontakt z salonem płytek w Poddębicach",
+  "lead": "Salon płytek w Poddębicach znajdziesz pod adresem Borysew 22C. Zadzwoń, przyjedź albo wyślij zapytanie o cenę i dostępność. Jeśli masz wizualizację łazienki, dołącz ją, a oddzwonimy z konkretem.",
+  "formularz": {
+    "naglowek": "Zapytaj o cenę i dostępność",
+    "tekst": "Napisz, czego szukasz, i podaj telefon. Jeśli zrobiłeś wizualizację, dołączymy ją do zapytania, więc salon zobaczy wybrane płytki. Oddzwonimy w godzinach pracy salonu.",
+    "zgoda": "Zgadzam się na kontakt w sprawie tego zapytania. Administratorem danych jest Handel Artykułami Przemysłowymi Tomasz Pawlak, Borysew 22C, 99-200 Poddębice. Dane służą tylko do odpowiedzi na zapytanie i możesz poprosić o ich usunięcie. Więcej w polityce prywatności."
+  },
+  "dojazd": "Salon jest w Borysewie 22C, około 2 km od centrum Poddębic: z placu Kościuszki jedziesz ulicą Kaliską w stronę Borysewa. Z Uniejowa jedziesz drogą krajową nr 72 (około 16 km), z Łęczycy drogą wojewódzką nr 703 przez Poddębice (około 30 km), ze Zduńskiej Woli przez Szadek drogami nr 710 i 473 (około 38 km), a z Sieradza przez Zadzim drogami nr 479 i 473 (około 40 km).",
+  "faq": [
+    { "q": "Jaki jest adres salonu płytek Pawlak?", "a": "Salon Płytek Ceramicznych Tomasz Pawlak mieści się pod adresem Borysew 22C, 99-200 Poddębice, w województwie łódzkim, około 2 km od centrum Poddębic." },
+    { "q": "Jak skontaktować się z salonem płytek w Poddębicach?", "a": "Zadzwoń pod numer 507 057 218, napisz na adres pphutomaszpawlak@wp.pl albo wyślij zapytanie przez formularz na stronie. Salon oddzwania w godzinach pracy: od poniedziałku do piątku 8:00-17:00, w soboty od 8:00." },
+    { "q": "Co napisać w zapytaniu o płytki?", "a": "Najlepiej podaj, do jakiego pomieszczenia szukasz płytek, ile metrów potrzebujesz i kiedy planujesz remont. Jeśli zrobiłeś wizualizację w generatorze, dołącz ją. Dzięki temu salon Pawlak oddzwoni z konkretną propozycją." },
+    { "q": "Czy salon płytek Pawlak jest otwarty w sobotę?", "a": "Tak, salon w Borysewie koło Poddębic jest otwarty w soboty od 8:00. Godzinę zamknięcia w sobotę warto potwierdzić telefonicznie pod numerem 507 057 218." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Generator wnętrz z płytkami | Salon Pawlak Poddębice",
+  "description": "Nie masz zdjęcia? Wybierz pomieszczenie, płytki, światło i widok z okna. Zobacz gotowe wnętrze z kilku stron i w innych kolorach.",
+  "h1": "Zaprojektuj wnętrze z płytkami od zera",
+  "lead": "Generator wnętrz z płytkami przyda się, gdy nie masz jeszcze zdjęcia, bo dom jest w budowie albo łazienka w stanie surowym. Wybierasz pomieszczenie, płytki, światło i widok z okna, a potem oglądasz to samo wnętrze z innych stron i w innych kolorach.",
+  "kroki": [
+    { "tytul": "Wybierz pomieszczenie", "opis": "Łazienka z prysznicem lub z wanną, WC dla gości, łazienka na poddaszu, kuchnia, salon z kominkiem, hol albo taras." },
+    { "tytul": "Dobierz płytki i nastrój", "opis": "Płytka na ściany i na podłogę, format, światło (poranek, słońce, złota godzina, wieczór z LED) i widok z okna." },
+    { "tytul": "Obejrzyj z innych stron", "opis": "Zobacz drugi kadr, widok z góry i detal, a potem to samo wnętrze w innych kolorach. Wybraną wersję wyślij do salonu." }
+  ],
+  "uwaga": "Wizualizacja jest poglądowa: rzeczywisty kolor i struktura płytki mogą się różnić. Jeśli dodasz zdjęcie płytki, trafia ono do modelu AI tylko po to, żeby przygotować wizualizację, i nie jest przez nas zapisywane.",
+  "faq": [
+    { "q": "Do czego służy generator wnętrz z płytkami?", "a": "Generator wnętrz na stronie Salonu Płytek Tomasz Pawlak tworzy wnętrze od zera: wybierasz pomieszczenie, płytki, światło i widok z okna. Przydaje się, gdy nie masz jeszcze zdjęcia łazienki, na przykład w nowym domu." },
+    { "q": "Jakie pomieszczenia można zaprojektować?", "a": "W generatorze wybierzesz łazienkę z prysznicem, łazienkę z wanną, WC dla gości, łazienkę na poddaszu, kuchnię, salon z kominkiem, hol wejściowy albo taras. W każdym z nich ustawisz płytki na ściany i na podłogę." },
+    { "q": "Czy mogę dodać zdjęcie płytki, którą widziałem w salonie?", "a": "Tak. Zrób zdjęcie jednej płytki na wprost, w dziennym świetle, i dodaj je jako płytkę na ściany albo na podłogę. Generator pokaże ją we wnętrzu, ale kolor i struktura na wizualizacji mogą się różnić od prawdziwej płytki." },
+    { "q": "Co zrobić z gotową wizualizacją wnętrza?", "a": "Możesz pobrać obraz i pokazać go domownikom albo wykonawcy, albo wysłać go do salonu Pawlak w Borysewie koło Poddębic razem z zapytaniem o cenę. Salon oddzwoni, wiedząc, jakie płytki Ci się spodobały." }
+  ]
+}

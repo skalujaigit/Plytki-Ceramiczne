@@ -1,0 +1,31 @@
+{
+  "nazwa": "Salon Płytek Ceramicznych i Wyposażenia Łazienek Tomasz Pawlak",
+  "nazwaKrotka": "Salon Pawlak",
+  "nazwaPrawna": "Handel Artykułami Przemysłowymi Tomasz Pawlak",
+  "nip": "8281046764",
+  "ulica": "Borysew 22C",
+  "kod": "99-200",
+  "miasto": "Poddębice",
+  "wojewodztwo": "łódzkie",
+  "tel": "507 057 218",
+  "telLink": "+48507057218",
+  "mail": "pphutomaszpawlak@wp.pl",
+  "godziny": [
+    { "dni": "poniedziałek-piątek", "skrot": "pn-pt", "od": "8:00", "do": "17:00", "schema": "Mo-Fr" },
+    { "dni": "sobota", "skrot": "sob.", "od": "8:00", "do": "14:00", "schema": "Sa" }
+  ],
+  "facebook": "https://www.facebook.com/plytkiceramicznepoddebice/",
+  "instagram": "https://www.instagram.com/tomaszpaw/",
+  "mapaTrasa": "https://www.google.com/maps/dir/?api=1&destination=Salon+P%C5%82ytek+Ceramicznych+Tomasz+Pawlak%2C+Borysew+22C%2C+99-200+Podd%C4%99bice",
+  "geo": { "lat": 51.8817, "lng": 18.9355 },
+  "rokZalozenia": 1997,
+  "oceny": [
+    {
+      "wartosc": "9,1",
+      "opis": "średnia z 70 opinii w plebiscycie Orły Łazienek, laureat w latach 2022, 2023 i 2024",
+      "zrodlo": "Orły Łazienek",
+      "url": "https://www.orlylazienek.pl/profile-385901-salon-plytek-ceramicznych-tomasz-pawlak"
+    }
+  ],
+  "marki": ["Paradyż"]
+}

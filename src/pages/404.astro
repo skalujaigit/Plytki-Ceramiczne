@@ -1,0 +1,25 @@
+---
+import Baza from '../layouts/Baza.astro';
+import t from '../tresci/404.json';
+---
+
+<Baza title={t.title} description={t.tekst} salon={false} noindex>
+  <section class="srodek brak">
+    <div class="brak-plytki" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <h1>{t.h1}</h1>
+      <p class="lead">{t.tekst}</p>
+      <div class="akcje"><a class="przycisk zloty" href="/">Strona główna</a><a class="przycisk" href="/wizualizacja/">Płytki na Twoim zdjęciu</a></div>
+    </div>
+  </section>
+</Baza>
+
+<style>
+  .brak { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 6vw, 90px); align-items: center; padding-top: var(--sekcja); }
+  .brak > div:last-child { display: grid; gap: 24px; justify-items: start; }
+  /* ściana z jedną brakującą płytką */
+  .brak-plytki { display: grid; grid-template-columns: repeat(3, clamp(56px, 9vw, 110px)); gap: var(--spoina); }
+  .brak-plytki i { aspect-ratio: 1; background: var(--plytka); }
+  .brak-plytki i:nth-child(5) { background: none; outline: 2px dashed var(--linia); outline-offset: -2px; }
+  @media (max-width: 760px) { .brak { grid-template-columns: 1fr; } }
+</style>

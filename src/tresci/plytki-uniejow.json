@@ -1,0 +1,51 @@
+{
+  "slug": "plytki-uniejow",
+  "title": "Płytki Uniejów: salon 20 minut drogi | Salon Pawlak",
+  "description": "Płytki dla Uniejowa: salon płytek i wyposażenia łazienek w Borysewie koło Poddębic, około 16 km drogą krajową 72. Gres, glazura, projekt 3D.",
+  "h1": "Płytki dla Uniejowa, 20 minut od Ciebie",
+  "lead": "Szukasz płytek w Uniejowie i okolicy? Salon Płytek Tomasz Pawlak jest w Borysewie koło Poddębic, około 16 km od Uniejowa. Gres, glazurę i wyposażenie łazienek obejrzysz na żywo, a projekt łazienki zrobisz na miejscu.",
+  "obraz": "lazienka-jasna",
+  "bloki": [
+    {
+      "typ": "tekst",
+      "naglowek": "Jak dojechać z Uniejowa",
+      "akapity": [
+        "Z Uniejowa jedziesz drogą krajową nr 72 w stronę Poddębic. To około 16 km, czyli mniej więcej 20 minut samochodem. Salon jest w Borysewie 22C, na obrzeżach Poddębic, około 2 km od centrum miasta.",
+        "Najprościej wpisać adres w nawigację albo użyć przycisku „Wyznacz trasę” na tej stronie. W tygodniu salon jest otwarty w godzinach 8:00-17:00, w soboty od 8:00."
+      ]
+    },
+    {
+      "typ": "kroki",
+      "naglowek": "Jedna wizyta zamiast trzech",
+      "kroki": [
+        { "tytul": "Przed wyjazdem zrób zdjęcie łazienki", "opis": "Wgraj je do generatora na stronie i zobacz kilka stylów. Wiesz, czego szukać, zanim wsiądziesz do auta." },
+        { "tytul": "Zabierz wymiary", "opis": "Długość, szerokość i wysokość ścian, okno i drzwi. Z wymiarami policzymy płytki od razu." },
+        { "tytul": "Wybierz płytki na ekspozycji", "opis": "Kolor i fakturę ocenisz w ręku i w dziennym świetle, a nie na ekranie." },
+        { "tytul": "Wróć z planem", "opis": "Z listą płytek, ilością z zapasem i, jeśli chcesz, z projektem łazienki 2D i 3D." }
+      ]
+    },
+    {
+      "typ": "plytki",
+      "naglowek": "Przykładowe style do łazienki",
+      "wstep": "Przykładowe wzory z generatora, od jasnego marmuru po ciepły trawertyn. Pełną ekspozycję zobaczysz w salonie.",
+      "ids": ["marmur-bialy", "trawertyn", "dab", "lastryko"]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Sprawdź płytki u siebie, zanim przyjedziesz",
+      "tekst": "Wgraj zdjęcie łazienki i wybierz styl. Wizualizację możesz wysłać do salonu, żeby salon wiedział, czego szukasz, zanim przyjedziesz. Wizualizacja jest poglądowa: rzeczywisty kolor i struktura płytki mogą się różnić.",
+      "przycisk": "Wgraj zdjęcie łazienki",
+      "href": "/wizualizacja/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania z Uniejowa",
+      "pytania": [
+        { "q": "Gdzie kupić płytki blisko Uniejowa?", "a": "Płytki blisko Uniejowa kupisz w Salonie Płytek Ceramicznych Tomasz Pawlak, Borysew 22C, 99-200 Poddębice. To około 16 km drogą krajową nr 72, czyli mniej więcej 20 minut jazdy samochodem." },
+        { "q": "Czy z Uniejowa opłaca się jechać do salonu, a nie do marketu?", "a": "W salonie Pawlak w Borysewie dostaniesz doradztwo przy wyborze płytek i projekt łazienki w 2D i 3D, czego zwykle nie oferują markety budowlane. Dojazd z Uniejowa zajmuje około 20 minut." },
+        { "q": "Jak przygotować się do wizyty w salonie płytek?", "a": "Zmierz łazienkę (ściany, wysokość, okno, drzwi), zrób zdjęcie z rogu pomieszczenia i zapisz, co chcesz zmienić. Możesz też wcześniej sprawdzić style w generatorze na stronie salonu i wysłać wizualizację, żeby salon wiedział, czego szukasz." },
+        { "q": "Czy salon jest otwarty w soboty?", "a": "Tak, Salon Płytek Tomasz Pawlak w Borysewie koło Poddębic jest otwarty w soboty od 8:00. Godzinę zamknięcia w sobotę najlepiej potwierdzić telefonicznie pod numerem 507 057 218, zwłaszcza jeśli jedziesz z Uniejowa." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "plytki-leczyca",
+  "title": "Płytki Łęczyca: salon płytek koło Poddębic | Salon Pawlak",
+  "description": "Płytki dla Łęczycy: salon w Borysewie koło Poddębic, około 30 km drogą 703. Gres, glazura, wyposażenie łazienek i projekt łazienki 3D.",
+  "h1": "Płytki dla Łęczycy w salonie koło Poddębic",
+  "lead": "Płytki dla Łęczycy i okolic wybierzesz w Salonie Płytek Tomasz Pawlak w Borysewie koło Poddębic. To około 30 km drogą wojewódzką 703. Zanim przyjedziesz, policz płytki w kalkulatorze i zabierz wynik ze sobą.",
+  "obraz": "projekt-a-2",
+  "bloki": [
+    {
+      "typ": "karty",
+      "naglowek": "Co załatwisz w salonie w Borysewie",
+      "wstep": "Z Łęczycy jedziesz raz, więc warto wiedzieć, co zrobisz na miejscu.",
+      "pozycje": [
+        { "tytul": "Płytki na ściany i podłogę", "opis": "Gres, glazura i mozaiki w różnych stylach, do łazienki, kuchni, przedpokoju i na taras." },
+        { "tytul": "Wyposażenie łazienki", "opis": "Kabiny prysznicowe i wyposażenie dobrane od razu do wybranych płytek." },
+        { "tytul": "Projekt 2D i 3D", "opis": "Zobaczysz łazienkę przed remontem i pokażesz projekt swojej ekipie." },
+        { "tytul": "Liczenie ilości", "opis": "Z wymiarami policzymy płytki z zapasem i pełne paczki, żeby nie zabrakło w połowie prac." }
+      ]
+    },
+    {
+      "typ": "tekst",
+      "naglowek": "Dojazd z Łęczycy",
+      "akapity": [
+        "Z Łęczycy do salonu jest około 30 km, czyli mniej więcej 40 minut samochodem. Jedziesz drogą wojewódzką nr 703 do Poddębic, przez miasto, a potem ulicą Kaliską do Borysewa. Salon jest pod adresem Borysew 22C.",
+        "Jeśli chcesz mieć pewność, że ktoś poświęci Ci więcej czasu, zadzwoń przed wyjazdem pod numer 507 057 218."
+      ],
+      "obraz": "umywalka"
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Policz płytki przed wyjazdem",
+      "tekst": "Wpisz wymiary łazienki, wybierz układ i sprawdź, ile metrów i paczek potrzebujesz. Kalkulator doliczy zapas: 10% przy układzie prostym, 15% przy jodełce i karo.",
+      "przycisk": "Otwórz kalkulator płytek",
+      "href": "/kalkulator-plytek/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania z Łęczycy",
+      "pytania": [
+        { "q": "Ile jedzie się z Łęczycy do salonu płytek Pawlak?", "a": "Z Łęczycy do Salonu Płytek Tomasz Pawlak w Borysewie 22C koło Poddębic jest około 30 km. Jazda drogą wojewódzką nr 703 przez Poddębice zajmuje mniej więcej 40 minut." },
+        { "q": "Jak policzyć płytki do łazienki przed wizytą w salonie?", "a": "Zmierz długość i szerokość podłogi oraz wysokość, do której chcesz kłaść płytki na ścianach. Odejmij drzwi i okna, a potem dodaj zapas na docinki: 10% przy układzie prostym, 15% przy jodełce i karo. Kalkulator na stronie salonu zrobi to automatycznie." },
+        { "q": "Dlaczego warto kupić płytki z zapasem?", "a": "Zapas pokrywa docinki przy ścianach i ewentualne pęknięcia. Płytki z późniejszej dostawy mogą mieć inny odcień, bo pochodzą z innej partii produkcyjnej. Dlatego lepiej kupić od razu nieco więcej i zostawić kilka płytek na przyszłe naprawy." },
+        { "q": "Czy mogę wysłać zapytanie o płytki z Łęczycy bez przyjazdu?", "a": "Tak. Na stronie salonu Pawlak jest formularz zapytania, do którego możesz dołączyć wizualizację łazienki, planowany termin remontu i wymiary. Salon oddzwoni z informacją o dostępności i cenie." },
+        { "q": "Czy salon Pawlak robi projekty łazienek dla klientów z Łęczycy?", "a": "Tak, Salon Płytek Tomasz Pawlak przygotowuje projekty łazienek w 2D i 3D, także dla klientów spoza Poddębic. Cenę i termin projektu ustalisz telefonicznie pod numerem 507 057 218." }
+      ]
+    }
+  ]
+}

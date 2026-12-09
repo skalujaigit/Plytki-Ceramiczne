@@ -1,0 +1,77 @@
+{
+  "title": "Płytki i projekty łazienek Poddębice | Salon Pawlak",
+  "description": "Salon płytek w Borysewie koło Poddębic, od 1997 r. Gres, glazura, wyposażenie łazienek, projekt 3D i podgląd płytek na zdjęciu Twojej łazienki.",
+  "hero": {
+    "h1": "Płytki Poddębice: zobacz je najpierw w swojej łazience",
+    "lead": "Zrób zdjęcie łazienki telefonem, wybierz styl i po kilkunastu sekundach zobacz nowe płytki u siebie. Resztę dobierzemy razem w salonie w Borysewie.",
+    "cta1": "Wgraj zdjęcie łazienki",
+    "cta2": "Zadzwoń: 507 057 218",
+    "zaufanie": [
+      "Od 1997 roku",
+      "9,1 z 70 opinii w Orłach Łazienek",
+      "Projekty łazienek 2D i 3D"
+    ]
+  },
+  "oferta": {
+    "naglowek": "Płytki, wyposażenie i projekt w jednym salonie",
+    "wstep": "Salon płytek w Poddębicach (Borysew 22C) obsługuje klientów indywidualnych i firmy. Przyjedź, obejrzyj płytki na żywo i zabierz do domu gotowy plan łazienki.",
+    "karty": [
+      { "slug": "plytki-lazienkowe", "tytul": "Płytki łazienkowe", "opis": "Glazura, gres i mozaiki na ściany i podłogę. Style nowoczesne, klasyczne, loftowe i inne." },
+      { "slug": "gres", "tytul": "Gres", "opis": "Do domu, na taras i do garażu. Pomożemy dobrać płytkę do miejsca, w którym ma leżeć." },
+      { "slug": "wyposazenie-lazienek", "tytul": "Wyposażenie łazienek", "opis": "Kabiny prysznicowe i wyposażenie dobrane do płytek, w jednym miejscu i przy jednej rozmowie." },
+      { "slug": "projekt-lazienki-3d", "tytul": "Projekt łazienki 3D", "opis": "Projekt w 2D i 3D: zobaczysz całą łazienkę, zanim kupisz pierwszą paczkę płytek." },
+      { "slug": "dla-firm", "tytul": "Dla firm remontowych", "opis": "Obsługa klientów hurtowych i wykonawców: zamówienia dla wielu łazienek naraz." }
+    ]
+  },
+  "generator": {
+    "naglowek": "Twoja łazienka w nowych płytkach, zanim cokolwiek kupisz",
+    "tekst": "Wgrywasz zdjęcie łazienki, wybierasz styl i po chwili oglądasz efekt z suwakiem przed i po. Wizualizacja jest poglądowa: rzeczywisty kolor i struktura płytki mogą się różnić, dlatego ostateczny wybór najlepiej zrobić w salonie.",
+    "kroki": [
+      { "tytul": "Zrób zdjęcie", "opis": "Telefonem, z rogu łazienki, w dziennym świetle. Możesz też zacząć od przykładowej łazienki." },
+      { "tytul": "Wybierz styl", "opis": "Jasny marmur, beton i drewno, styl skandynawski albo ciemny i elegancki. Zmienisz podłogę, ściany albo wszystko." },
+      { "tytul": "Wyślij do salonu", "opis": "Wizualizacja trafi do nas razem z Twoim telefonem. Oddzwonimy z propozycją płytek, które dostaniesz w salonie." }
+    ],
+    "cta": "Wgraj zdjęcie łazienki",
+    "cta2": "Nie masz zdjęcia? Zaprojektuj wnętrze od zera"
+  },
+  "projekt": {
+    "naglowek": "Projekt łazienki w 2D i 3D",
+    "tekst": "Zanim kupisz płytki, możesz zobaczyć całą łazienkę z różnych stron. Projekt pomaga dobrać płytki do wymiarów, ustawić wyposażenie i uniknąć niespodzianek przy remoncie. Pokazujesz go potem wykonawcy.",
+    "punkty": [
+      "Rzut łazienki w 2D z rozkładem płytek i wyposażenia",
+      "Widoki 3D, na których ocenisz kolory i proporcje",
+      "Płytki i wyposażenie dobrane do Twoich wymiarów",
+      "Plan, który możesz pokazać wykonawcy"
+    ],
+    "cta": "Zapytaj o projekt łazienki"
+  },
+  "dlaczego": {
+    "naglowek": "Dlaczego salon, a nie market budowlany",
+    "punkty": [
+      { "tytul": "Rozmowa z kimś, kto zna te płytki", "opis": "Powiemy, która płytka nadaje się pod prysznic, która na taras, a która tylko na ścianę. Bez zgadywania po etykiecie." },
+      { "tytul": "Projekt 2D i 3D", "opis": "Widzisz gotową łazienkę, zanim zacznie się remont. Łatwiej wtedy podjąć decyzję i policzyć, ile płytek kupić." },
+      { "tytul": "Płytki na zdjęciu Twojej łazienki", "opis": "Generator na tej stronie pokaże nowe płytki u Ciebie. Wizualizację wysyłasz do salonu jednym przyciskiem." },
+      { "tytul": "Od 1997 roku", "opis": "Salon działa od 1997 roku. W plebiscycie Orły Łazienek ma średnią 9,1 z 70 opinii i tytuł laureata w latach 2022-2024." }
+    ]
+  },
+  "wyprzedaz": {
+    "naglowek": "Wyprzedaż i końcówki serii",
+    "tekst": "Czasem zostaje kilka lub kilkanaście metrów płytek z jednej serii. To dobra okazja na małą łazienkę, WC albo przedpokój. Sprawdź, co jest teraz dostępne.",
+    "cta": "Zobacz wyprzedaż"
+  },
+  "salon": {
+    "naglowek": "Obejrzyj płytki na żywo w Borysewie",
+    "tekst": "Kolor, połysk i fakturę płytki najlepiej ocenić w ręku i w dziennym świetle. Salon jest w Borysewie 22C, około 2 km od centrum Poddębic. Przyjedź z wymiarami łazienki, a pomożemy dobrać płytki i policzyć ich ilość."
+  },
+  "faq": {
+    "naglowek": "Najczęstsze pytania",
+    "pytania": [
+      { "q": "Gdzie kupić płytki w Poddębicach?", "a": "Salon Płytek Ceramicznych Tomasz Pawlak jest w Borysewie 22C, 99-200 Poddębice, około 2 km od centrum miasta. Sprzedaje gres, glazurę, mozaiki i wyposażenie łazienek, robi też projekty łazienek w 2D i 3D." },
+      { "q": "W jakich godzinach jest otwarty salon płytek Pawlak?", "a": "Salon Pawlak w Borysewie koło Poddębic jest otwarty od poniedziałku do piątku w godzinach 8:00-17:00 oraz w soboty od 8:00. Przed przyjazdem w sobotę najlepiej zadzwonić pod numer 507 057 218." },
+      { "q": "Czy mogę zobaczyć płytki w swojej łazience przed zakupem?", "a": "Tak. Na stronie salonu Pawlak wgrywasz zdjęcie łazienki, wybierasz styl i po kilkunastu sekundach widzisz nowe płytki u siebie. To podgląd poglądowy, więc ostateczny kolor i fakturę warto sprawdzić w salonie." },
+      { "q": "Czy salon w Poddębicach robi projekty łazienek 3D?", "a": "Tak. Salon Płytek Tomasz Pawlak przygotowuje projekty łazienek w 2D i 3D. Cenę i termin projektu ustalisz telefonicznie pod numerem 507 057 218 albo przez formularz zapytania." },
+      { "q": "Ile płytek kupić z zapasem?", "a": "Przy układzie prostym i cegiełce zwykle doliczamy 10% zapasu na docinki, a przy jodełce i karo 15%. Ilość zaokrągla się w górę do pełnych paczek. Dokładnie policzysz to w kalkulatorze płytek na stronie salonu." },
+      { "q": "Czy salon obsługuje firmy remontowe?", "a": "Tak. Salon Pawlak w Borysewie obsługuje zarówno klientów indywidualnych, jak i hurtowych, w tym firmy remontowe i wykonawców z Poddębic i okolic. Warunki współpracy ustalisz bezpośrednio z salonem." }
+    ]
+  }
+}

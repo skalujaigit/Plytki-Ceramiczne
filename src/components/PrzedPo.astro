@@ -1,0 +1,37 @@
+---
+// Suwak porównania dwóch zdjęć tego samego kadru. Działa myszą, palcem i strzałkami (zwykły input range).
+import { Image } from 'astro:assets';
+interface Props { przed: ImageMetadata; po: ImageMetadata; altPrzed: string; altPo: string; etykietaPrzed?: string; etykietaPo?: string; sizes?: string }
+const { przed, po, altPrzed, altPo, etykietaPrzed = 'Przed', etykietaPo = 'Po', sizes = '(max-width: 900px) 100vw, 55vw' } = Astro.props;
+const widths = [480, 760, 1080, 1400];
+---
+
+<div class="przedpo" style="--p:50%" data-przedpo>
+  <Image src={po} alt={altPo} widths={widths} sizes={sizes} quality={72} loading="lazy" />
+  <Image class="przedpo-przed" src={przed} alt={altPrzed} widths={widths} sizes={sizes} quality={72} loading="lazy" />
+  <span class="przedpo-etykieta lewa" aria-hidden="true">{etykietaPrzed}</span>
+  <span class="przedpo-etykieta prawa" aria-hidden="true">{etykietaPo}</span>
+  <span class="przedpo-linia" aria-hidden="true"><i></i></span>
+  <input type="range" min="0" max="100" value="50" aria-label={`Porównaj: ${etykietaPrzed} i ${etykietaPo}`} />
+</div>
+
+<style>
+  .przedpo { position: relative; overflow: hidden; background: var(--noc-2); touch-action: pan-y; }
+  .przedpo :global(img) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: inherit; }
+  .przedpo :global(.przedpo-przed) { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  .przedpo-etykieta { position: absolute; top: 14px; padding: 6px 12px; background: rgb(22 21 19 / 0.78); color: var(--plytka); font-size: 0.88rem; font-weight: 500; }
+  .przedpo-etykieta.lewa { left: 14px; }
+  .przedpo-etykieta.prawa { right: 14px; }
+  .przedpo-linia { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--zloto); pointer-events: none; }
+  .przedpo-linia i { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; background: var(--zloto); display: grid; place-items: center; }
+  .przedpo-linia i::before { content: ''; width: 20px; height: 12px; background: linear-gradient(var(--tusz) 0 0) 0 50% / 100% 2px no-repeat; clip-path: polygon(0 50%, 30% 0, 30% 42%, 70% 42%, 70% 0, 100% 50%, 70% 100%, 70% 58%, 30% 58%, 30% 100%); background: var(--tusz); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  input:focus-visible ~ .przedpo-linia, .przedpo:has(input:focus-visible) .przedpo-linia i { outline: 3px solid var(--plytka); outline-offset: 2px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-przedpo]').forEach((el) => {
+    const suwak = el.querySelector('input')!;
+    suwak.addEventListener('input', () => el.style.setProperty('--p', suwak.value + '%'));
+  });
+</script>

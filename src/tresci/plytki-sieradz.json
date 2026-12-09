@@ -1,0 +1,52 @@
+{
+  "slug": "plytki-sieradz",
+  "title": "Płytki Sieradz: salon i projekt łazienki | Salon Pawlak",
+  "description": "Płytki i projekt łazienki dla Sieradza: salon w Borysewie koło Poddębic, około 40 km przez Zadzim. Gres, glazura, projekt łazienki 2D i 3D.",
+  "h1": "Płytki i projekt łazienki dla Sieradza",
+  "lead": "Płytki dla Sieradza i okolic, a do tego projekt łazienki w 2D i 3D, przygotujemy w Salonie Płytek Tomasz Pawlak w Borysewie koło Poddębic. Z Sieradza to około 40 km przez Zadzim.",
+  "obraz": "projekt-b-3",
+  "bloki": [
+    {
+      "typ": "tekst",
+      "naglowek": "Remont łazienki zaczyna się od planu",
+      "akapity": [
+        "Płytki kupuje się raz na wiele lat, więc warto zobaczyć łazienkę, zanim ekipa zacznie kuć. W salonie w Borysewie przygotujemy projekt łazienki w 2D i 3D, z płytkami i wyposażeniem dobranymi do Twoich wymiarów.",
+        "Projekt pomaga też porozumieć się z wykonawcą: widać na nim, gdzie stanie kabina, wanna i umywalka i jakie płytki trafią na każdą ścianę."
+      ],
+      "obraz": "projekt-b-4"
+    },
+    {
+      "typ": "kroki",
+      "naglowek": "Jak to wygląda, gdy jedziesz z Sieradza",
+      "kroki": [
+        { "tytul": "Wyślij zapytanie", "opis": "Podaj wymiary łazienki, termin remontu i dołącz zdjęcia. Salon oddzwoni i umówi się z Tobą." },
+        { "tytul": "Przyjedź do Borysewa", "opis": "Około 40 km drogą wojewódzką nr 479 przez Zadzim, a dalej drogą nr 473 w stronę Poddębic. Mniej więcej 50 minut." },
+        { "tytul": "Wybierz płytki i wyposażenie", "opis": "Na ekspozycji ocenisz kolor i fakturę płytek, a do nich dobierzesz wyposażenie." },
+        { "tytul": "Obejrzyj projekt", "opis": "Zobaczysz łazienkę w 2D i 3D i zmienisz to, co nie pasuje, zanim kupisz materiał." }
+      ]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Umów się na rozmowę o projekcie",
+      "tekst": "Napisz, jaką łazienkę planujesz i kiedy chcesz zacząć remont. Salon oddzwoni w godzinach pracy.",
+      "przycisk": "Wyślij zapytanie",
+      "href": "/kontakt/"
+    },
+    {
+      "typ": "plytki",
+      "naglowek": "Przykładowe wzory do projektu",
+      "wstep": "Przykładowe wzory z naszego generatora, podobne do materiałów z projektów salonu. Pełną ekspozycję płytek zobaczysz w Borysewie.",
+      "ids": ["marmur-bialy", "marmur-czarny", "beton-grafit", "heksagon"]
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania z Sieradza",
+      "pytania": [
+        { "q": "Gdzie zrobić projekt łazienki blisko Sieradza?", "a": "Projekt łazienki w 2D i 3D przygotowuje Salon Płytek Ceramicznych Tomasz Pawlak w Borysewie 22C koło Poddębic. Z Sieradza to około 40 km, mniej więcej 50 minut jazdy przez Zadzim." },
+        { "q": "Ile kosztuje projekt łazienki?", "a": "Cena projektu łazienki zależy od wielkości pomieszczenia i zakresu prac. Salon Pawlak podaje cenę i termin projektu po krótkiej rozmowie, telefonicznie pod numerem 507 057 218 albo po wysłaniu zapytania przez formularz na stronie." },
+        { "q": "Co powinien zawierać dobry projekt łazienki?", "a": "Dobry projekt łazienki pokazuje układ pomieszczenia z góry, widoki ścian z rozkładem płytek, ustawienie wyposażenia i widoki 3D, na których ocenisz kolory. Z takim projektem łatwiej policzyć materiał i przekazać pracę wykonawcy." },
+        { "q": "Czy mogę przyjechać do salonu bez umawiania się?", "a": "Salon w Borysewie jest otwarty od poniedziałku do piątku w godzinach 8:00-17:00 i w soboty od 8:00, więc możesz przyjechać w tych godzinach. Jeśli jedziesz z Sieradza po projekt, zadzwoń wcześniej, żeby ktoś miał dla Ciebie więcej czasu." }
+      ]
+    }
+  ]
+}

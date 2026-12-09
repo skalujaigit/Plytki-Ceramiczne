@@ -1,0 +1,19 @@
+{
+  "title": "Płytki na zdjęciu Twojej łazienki | Salon Pawlak",
+  "description": "Wgraj zdjęcie łazienki i zobacz ją w nowych płytkach w kilkanaście sekund. Darmowy podgląd od salonu płytek w Borysewie koło Poddębic.",
+  "h1": "Zobacz płytki na zdjęciu swojej łazienki",
+  "lead": "Zrób zdjęcie łazienki telefonem, wybierz styl i po kilkunastu sekundach zobacz nowe płytki u siebie. Suwak pokaże łazienkę przed i po, a wizualizację wyślesz od razu do salonu w Borysewie koło Poddębic.",
+  "kroki": [
+    { "tytul": "Dodaj zdjęcie", "opis": "Zrób je z rogu łazienki, w dziennym świetle, tak żeby było widać podłogę i co najmniej jedną ścianę. Możesz też zacząć od przykładowej łazienki." },
+    { "tytul": "Wybierz styl i co zmienić", "opis": "Jasny marmur, beton i drewno, skandynawski, ciemny elegancki albo glamour ze złotem. Zmienisz podłogę, ściany albo całość." },
+    { "tytul": "Porównaj i wyślij", "opis": "Przesuń suwak, żeby zobaczyć przed i po. Pobierz obraz albo wyślij go do salonu razem z zapytaniem o cenę." }
+  ],
+  "uwaga": "Wizualizacja jest poglądowa: rzeczywisty kolor i struktura płytki mogą się różnić, a wzory w generatorze są przykładowe. Zdjęcie trafia do modelu AI tylko po to, żeby przygotować wizualizację, i nie jest przez nas zapisywane. Upewnij się, że nie widać na nim osób.",
+  "faq": [
+    { "q": "Czy generator płytek na zdjęciu łazienki jest darmowy?", "a": "Tak. Podgląd płytek na zdjęciu łazienki na stronie Salonu Płytek Tomasz Pawlak jest bezpłatny. Możesz sprawdzić kilka stylów, pobrać obraz albo wysłać go do salonu w Borysewie koło Poddębic." },
+    { "q": "Jak zrobić dobre zdjęcie łazienki do wizualizacji?", "a": "Stań w rogu łazienki lub w drzwiach, trzymaj telefon poziomo na wysokości klatki piersiowej i zrób zdjęcie w dziennym świetle. Na zdjęciu powinna być widoczna podłoga i co najmniej jedna ściana. Uporządkuj drobiazgi i upewnij się, że w kadrze nie ma osób." },
+    { "q": "Czy płytki na wizualizacji to płytki dostępne w salonie?", "a": "Wzory w generatorze są przykładowe i pokazują kierunek: marmur, beton, drewno, cegiełkę czy lastryko. Podobne płytki oraz pełną ekspozycję zobaczysz w salonie Pawlak w Borysewie. Wyślij wizualizację, a salon podpowie, co ma najbliżej Twojego wyboru." },
+    { "q": "Czy moje zdjęcie jest gdzieś zapisywane?", "a": "Nie. Zdjęcie jest przesyłane do dostawcy modelu AI wyłącznie po to, żeby przygotować wizualizację, i salon go nie zapisuje. Gotowy obraz zostaje w Twojej przeglądarce, dopóki sam go nie pobierzesz albo nie wyślesz do salonu." },
+    { "q": "Ile trwa przygotowanie wizualizacji?", "a": "Zwykle kilkanaście sekund od kliknięcia przycisku. Czas zależy od jakości połączenia i obciążenia modelu AI. Jeśli wynik się nie pojawi, spróbuj ponownie albo zadzwoń do salonu pod numer 507 057 218." }
+  ]
+}

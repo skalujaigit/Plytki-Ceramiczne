@@ -1,0 +1,250 @@
+---
+import '../style/strona.css';
+import { getImage } from 'astro:assets';
+import firma from '../tresci/firma.json';
+import { OFERTA, NARZEDZIA, OKOLICE } from '../dane/nawigacja';
+import znak from '../obrazy/znak.webp';
+import okladka from '../obrazy/lazienka-jasna.webp';
+import OdwiedzSalon from '../components/OdwiedzSalon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  okruszki?: { nazwa: string; href?: string }[];
+  faq?: { q: string; a: string }[];
+  salon?: boolean;
+  noindex?: boolean;
+}
+const { title, description, okruszki = [], faq = [], salon = true, noindex = false } = Astro.props;
+const adres = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: okladka, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const tu = (href: string) => (Astro.url.pathname === href ? 'page' : undefined);
+
+const schema: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HomeGoodsStore',
+    '@id': new URL('/#salon', Astro.site).href,
+    name: firma.nazwa,
+    legalName: firma.nazwaPrawna || undefined,
+    vatID: firma.nip || undefined,
+    url: Astro.site?.href,
+    telephone: firma.telLink,
+    email: firma.mail || undefined,
+    image: new URL(og.src, Astro.site).href,
+    address: { '@type': 'PostalAddress', streetAddress: firma.ulica, postalCode: firma.kod, addressLocality: firma.miasto, addressRegion: firma.wojewodztwo, addressCountry: 'PL' },
+    openingHours: firma.godziny.map((g) => `${g.schema} ${g.od.padStart(5, '0')}-${g.do.padStart(5, '0')}`),
+    areaServed: ['Poddębice', 'Uniejów', 'Łęczyca', 'Zduńska Wola', 'Sieradz'],
+    sameAs: [firma.facebook, firma.instagram].filter(Boolean),
+  },
+];
+if (okruszki.length)
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ nazwa: 'Strona główna', href: '/' }, ...okruszki].map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.nazwa, item: new URL(o.href ?? Astro.url.pathname, Astro.site).href })),
+  });
+if (faq.length)
+  schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })) });
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={adres} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={firma.nazwa} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adres} />
+    <meta property="og:image" content={new URL(og.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#161513" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="pomin" href="#tresc">Przejdź do treści</a>
+
+    <div class="dzis" data-godziny={JSON.stringify(firma.godziny)}>
+      <div class="srodek">
+        <span data-dzis>{firma.godziny.map((g) => `${g.skrot} ${g.od}-${g.do}`).join(', ')}</span>
+        <span class="dzis-prawa">
+          <span class="dzis-adres">{firma.ulica}, {firma.kod} {firma.miasto}</span>
+          <a href={firma.mapaTrasa} target="_blank" rel="noopener" data-zdarzenie="trasa_click">Wyznacz trasę</a>
+        </span>
+      </div>
+    </div>
+
+    <header class="gora">
+      <div class="srodek">
+        <a class="marka" href="/" aria-label={`${firma.nazwa}, strona główna`}>
+          <span class="marka-znak"><img src={znak.src} width="30" height="30" alt="" /></span>
+          <span class="marka-nazwa">Salon Płytek Pawlak<small>Płytki i wyposażenie łazienek</small></span>
+        </a>
+        <nav class="nawigacja" id="nawigacja" aria-label="Główna">
+          <ul class="menu">
+            <li>
+              <button class="menu-rozwin" type="button" aria-expanded="false" aria-controls="menu-oferta">Oferta</button>
+              <div class="podmenu" id="menu-oferta" hidden>
+                {OFERTA.map((p) => <a href={p.href} aria-current={tu(p.href)}><b>{p.nazwa}</b><span>{p.opis}</span></a>)}
+              </div>
+            </li>
+            <li>
+              <button class="menu-rozwin" type="button" aria-expanded="false" aria-controls="menu-narzedzia">Zaprojektuj</button>
+              <div class="podmenu" id="menu-narzedzia" hidden>
+                {NARZEDZIA.map((p) => <a href={p.href} aria-current={tu(p.href)}><b>{p.nazwa}</b><span>{p.opis}</span></a>)}
+              </div>
+            </li>
+            <li><a href="/realizacje/" aria-current={tu('/realizacje/')}>Realizacje</a></li>
+            <li><a href="/wyprzedaz/" aria-current={tu('/wyprzedaz/')}>Wyprzedaż</a></li>
+            <li><a href="/kontakt/" aria-current={tu('/kontakt/')}>Kontakt</a></li>
+          </ul>
+        </nav>
+        <a class="gora-tel" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
+        <a class="przycisk zloty maly" href="/wizualizacja/">Zobacz płytki u siebie</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nawigacja" aria-label="Menu"><span></span></button>
+      </div>
+    </header>
+
+    <main id="tresc">
+      {
+        okruszki.length > 0 && (
+          <nav class="srodek" aria-label="Okruszki">
+            <ol class="okruszki">
+              <li><a href="/">Strona główna</a></li>
+              {okruszki.map((o) => <li>{o.href ? <a href={o.href}>{o.nazwa}</a> : <span aria-current="page">{o.nazwa}</span>}</li>)}
+            </ol>
+          </nav>
+        )
+      }
+      <slot />
+      {salon && <OdwiedzSalon />}
+    </main>
+
+    <footer class="stopka">
+      <div class="srodek">
+        <div class="stopka-siatka">
+          <div class="stopka-firma">
+            <span class="marka"><span class="marka-znak"><img src={znak.src} width="30" height="30" alt="" loading="lazy" /></span><span class="marka-nazwa">Salon Płytek Pawlak</span></span>
+            <p>{firma.ulica}<br />{firma.kod} {firma.miasto}</p>
+            <a class="stopka-tel" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
+            {firma.mail && <a href={`mailto:${firma.mail}`}>{firma.mail}</a>}
+            <p>{firma.godziny.map((g) => <>{g.skrot} {g.od}-{g.do}<br /></>)}</p>
+          </div>
+          <div>
+            <h2>Oferta</h2>
+            <ul>{OFERTA.map((p) => <li><a href={p.href}>{p.nazwa}</a></li>)}<li><a href="/wyprzedaz/">Wyprzedaż</a></li><li><a href="/realizacje/">Realizacje</a></li></ul>
+          </div>
+          <div>
+            <h2>Zaprojektuj</h2>
+            <ul>{NARZEDZIA.map((p) => <li><a href={p.href}>{p.nazwa}</a></li>)}<li><a href="/kontakt/">Zapytaj o cenę</a></li></ul>
+          </div>
+          <div>
+            <h2>Okolice</h2>
+            <ul>
+              {OKOLICE.map((p) => <li><a href={p.href}>{p.nazwa}</a></li>)}
+              {firma.facebook && <li><a href={firma.facebook} target="_blank" rel="noopener">Facebook</a></li>}
+              {firma.instagram && <li><a href={firma.instagram} target="_blank" rel="noopener">Instagram</a></li>}
+            </ul>
+          </div>
+        </div>
+        <div class="stopka-dol">
+          <span>© {new Date().getFullYear()} {firma.nazwaPrawna || firma.nazwa}{firma.nip && `, NIP ${firma.nip}`}</span>
+          <nav aria-label="Stopka"><a href="/polityka-prywatnosci/">Polityka prywatności</a></nav>
+          <span class="podpis">Projekt i wdrożenie: <a href="https://skaluj.ai/?utm_source=plytkiceramicznepawlak.pl&utm_medium=referral&utm_campaign=stopka" target="_blank" rel="noopener">skaluj<i>.</i>ai</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="pasek" aria-label="Szybki kontakt">
+      <a href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>Zadzwoń
+      </a>
+      <a href={firma.mapaTrasa} target="_blank" rel="noopener" data-zdarzenie="trasa_click">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Trasa
+      </a>
+      <a class="zloty" href="/wizualizacja/">Twoje zdjęcie</a>
+    </nav>
+
+    <script>
+      // Menu: rozwijane listy i wersja na telefon
+      const nawigacja = document.getElementById('nawigacja')!;
+      const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+      const rozwijane = [...document.querySelectorAll<HTMLButtonElement>('.menu-rozwin')];
+      const ustaw = (b: HTMLButtonElement, otwarte: boolean) => {
+        b.setAttribute('aria-expanded', String(otwarte));
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !otwarte;
+      };
+      rozwijane.forEach((b) =>
+        b.addEventListener('click', () => {
+          const otworz = b.getAttribute('aria-expanded') !== 'true';
+          rozwijane.forEach((x) => ustaw(x, x === b && otworz));
+        }),
+      );
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element).closest('.menu > li')) rozwijane.forEach((x) => ustaw(x, false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        rozwijane.forEach((x) => ustaw(x, false));
+        if (burger.getAttribute('aria-expanded') === 'true') burger.click();
+      });
+      burger.addEventListener('click', () => {
+        const otworz = burger.getAttribute('aria-expanded') !== 'true';
+        burger.setAttribute('aria-expanded', String(otworz));
+        nawigacja.classList.toggle('otwarte', otworz);
+        document.documentElement.style.overflow = otworz ? 'hidden' : '';
+        const dzis = document.querySelector<HTMLElement>('.dzis')!;
+        nawigacja.style.setProperty('--dzis', Math.max(0, dzis.getBoundingClientRect().bottom) + 'px');
+      });
+
+      // „Dziś otwarte do 17:00”: liczone z godzin w firma.json, w czasie polskim
+      const pasek = document.querySelector<HTMLElement>('.dzis')!;
+      const cel = pasek.querySelector<HTMLElement>('[data-dzis]')!;
+      const DNI = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+      const NAZWY = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę'];
+      type G = { od: string; do: string; schema: string };
+      const godziny: G[] = JSON.parse(pasek.dataset.godziny!);
+      const dla = (d: number) =>
+        godziny.find((g) => {
+          const [a, b = a] = g.schema.split('-').map((x) => DNI.indexOf(x));
+          return d >= a && d <= b;
+        });
+      const pl = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Warsaw' }));
+      const min = (t: string) => Number(t.split(':')[0]) * 60 + Number(t.split(':')[1]);
+      const teraz = pl.getHours() * 60 + pl.getMinutes();
+      const dzis = dla(pl.getDay());
+      let tekst = '';
+      let otwarte = false;
+      if (dzis && teraz >= min(dzis.od) && teraz < min(dzis.do)) {
+        otwarte = true;
+        tekst = `<b>Dziś otwarte do ${dzis.do}</b>`;
+      } else if (dzis && teraz < min(dzis.od)) tekst = `<b>Dziś otwieramy o ${dzis.od}</b>`;
+      else
+        for (let i = 1; i <= 7; i++) {
+          const d = (pl.getDay() + i) % 7;
+          const g = dla(d);
+          if (g) {
+            tekst = `Teraz zamknięte. <b>Otwieramy ${i === 1 ? 'jutro' : NAZWY[d]} o ${g.od}</b>`;
+            break;
+          }
+        }
+      if (tekst) cel.innerHTML = `<i class="dzis-kropka${otwarte ? '' : ' zamkniete'}"></i>${tekst}`;
+
+      // Pomiar: zdarzenia trafiają do dataLayer, GA4 albo piksel podpina się w jednym miejscu
+      document.addEventListener('click', (e) => {
+        const el = (e.target as Element).closest<HTMLElement>('[data-zdarzenie]');
+        if (el) ((window as any).dataLayer ||= []).push({ event: el.dataset.zdarzenie });
+      });
+    </script>
+  </body>
+</html>

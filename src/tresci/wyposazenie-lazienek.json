@@ -1,0 +1,46 @@
+{
+  "slug": "wyposazenie-lazienek",
+  "title": "Wyposażenie łazienek Poddębice | Salon Pawlak",
+  "description": "Wyposażenie łazienek w Poddębicach: kabiny prysznicowe i wyposażenie dobrane do płytek. Salon w Borysewie 22C, doradztwo i projekt 3D.",
+  "h1": "Wyposażenie łazienek w Poddębicach",
+  "lead": "Wyposażenie łazienek dobierzesz w tym samym salonie co płytki, w Borysewie koło Poddębic. Dzięki temu kabina, ceramika i dodatki pasują do koloru i formatu płytek, a całość widzisz w projekcie, zanim zaczniesz remont.",
+  "obraz": "wanna",
+  "bloki": [
+    {
+      "typ": "tekst",
+      "naglowek": "Płytki i wyposażenie przy jednym stole",
+      "akapity": [
+        "Najczęstszy kłopot przy remoncie to płytki kupione w jednym miejscu, a kabina i ceramika w innym. Potem okazuje się, że odpływ wypada na fudze, a szafka zasłania dekor. Gdy wybierasz wszystko w jednym salonie, łatwiej tego uniknąć.",
+        "Co dokładnie jest teraz na ekspozycji, zapytaj w salonie albo telefonicznie pod numerem 507 057 218. Pokażemy, co pasuje do wybranych płytek."
+      ],
+      "obraz": "wc"
+    },
+    {
+      "typ": "kroki",
+      "naglowek": "Jak dobrać wyposażenie do łazienki",
+      "kroki": [
+        { "tytul": "Zmierz łazienkę", "opis": "Długość i szerokość ścian, wysokość, położenie okna, drzwi i odpływów. Zrób też zdjęcie z rogu pomieszczenia." },
+        { "tytul": "Wybierz płytki", "opis": "Płytki wyznaczają kolor i rytm całej łazienki. Wyposażenie dobiera się do nich, a nie odwrotnie." },
+        { "tytul": "Ustal miejsce na prysznic i wannę", "opis": "Od tego zależy wielkość kabiny, spadek podłogi i układ płytek w strefie mokrej." },
+        { "tytul": "Sprawdź całość w projekcie", "opis": "W projekcie 2D i 3D zobaczysz, czy wszystko się mieści i jak łazienka wygląda z drzwi." }
+      ]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Zapytaj o wyposażenie do swojej łazienki",
+      "tekst": "Napisz, co planujesz, podaj wymiary i dołącz wizualizację, jeśli ją masz. Salon oddzwoni z propozycją wyposażenia dobranego do płytek.",
+      "przycisk": "Wyślij zapytanie",
+      "href": "/kontakt/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania o wyposażenie łazienki",
+      "pytania": [
+        { "q": "Czy w salonie Pawlak kupię kabinę prysznicową?", "a": "Tak, Salon Płytek Ceramicznych Tomasz Pawlak w Borysewie koło Poddębic sprzedaje wyposażenie łazienek, w tym kabiny prysznicowe. Aktualne modele i dostępność najlepiej sprawdzić w salonie albo telefonicznie pod numerem 507 057 218." },
+        { "q": "Co kupić najpierw: płytki czy wyposażenie łazienki?", "a": "Najpierw warto ustalić układ łazienki i miejsce na prysznic, wannę i umywalkę, a potem wybrać płytki i wyposażenie razem. Wtedy fugi, odpływy i dekory wypadają tam, gdzie powinny. Najłatwiej zrobić to w projekcie łazienki 2D i 3D." },
+        { "q": "Jakie wymiary przywieźć do salonu?", "a": "Przywieź długość i szerokość każdej ściany, wysokość pomieszczenia, wymiary i położenie drzwi i okna oraz miejsca odpływów i podejść wody. Przyda się też zdjęcie łazienki z rogu. Z takimi danymi salon Pawlak dobierze płytki i wyposażenie." },
+        { "q": "Czy mogę zobaczyć wyposażenie w swojej łazience przed zakupem?", "a": "Tak, w projekcie łazienki 3D przygotowanym w salonie zobaczysz płytki i wyposażenie z kilku stron. Na stronie salonu możesz też wgrać zdjęcie łazienki i sprawdzić nowe płytki w generatorze, który daje poglądowy efekt." }
+      ]
+    }
+  ]
+}

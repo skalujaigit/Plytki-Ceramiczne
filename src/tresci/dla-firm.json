@@ -1,0 +1,47 @@
+{
+  "slug": "dla-firm",
+  "title": "Płytki dla firm remontowych Poddębice | Salon Pawlak",
+  "description": "Płytki i wyposażenie łazienek dla firm remontowych i klientów hurtowych z Poddębic i okolic. Doradztwo, projekty 2D i 3D, terminowe zamówienia.",
+  "h1": "Płytki dla firm remontowych i klientów hurtowych",
+  "lead": "Płytki dla firm remontowych z Poddębic i okolic kupisz w salonie w Borysewie. Od lat obsługujemy klientów indywidualnych i hurtowych: wykonawców, ekipy remontowe i inwestorów.",
+  "obraz": "projekt-b-1",
+  "bloki": [
+    {
+      "typ": "karty",
+      "naglowek": "Co dostaje wykonawca",
+      "wstep": "Cztery rzeczy, na które możesz liczyć, gdy kupujesz płytki dla swoich klientów.",
+      "pozycje": [
+        { "tytul": "Warunki współpracy", "opis": "Warunki dla firm i klientów hurtowych ustalasz bezpośrednio z właścicielem salonu." },
+        { "tytul": "Fachowe doradztwo", "opis": "Pomożemy dobrać płytki do miejsca: łazienka, taras, garaż, podłoga z ogrzewaniem." },
+        { "tytul": "Terminowe zamówienia", "opis": "Ustalamy termin i pilnujemy go, żeby ekipa nie stała na budowie bez materiału." },
+        { "tytul": "Projekty 2D i 3D", "opis": "Twój klient zobaczy łazienkę przed remontem, a Ty dostaniesz jasny plan do wykonania." }
+      ]
+    },
+    {
+      "typ": "tekst",
+      "naglowek": "Pokaż klientowi łazienkę, zanim zaczniesz kuć",
+      "akapity": [
+        "Najwięcej czasu na budowie traci się na zmianach decyzji. Gdy klient wcześniej zobaczy płytki w swojej łazience, rzadziej zmienia zdanie w połowie prac.",
+        "Możesz wysłać klienta do generatora na naszej stronie albo przyjechać z nim do salonu w Borysewie. Wizualizacja z generatora jest poglądowa, a rzeczywisty kolor i struktura płytki mogą się różnić, więc finalny wybór warto zrobić na ekspozycji."
+      ],
+      "obraz": "lazienka-szara"
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Policz materiał na kilka łazienek",
+      "tekst": "Kalkulator policzy płytki z zapasem, paczki, klej i fugę dla każdego pomieszczenia. Wynik zabierz do salonu albo wyślij w zapytaniu.",
+      "przycisk": "Otwórz kalkulator",
+      "href": "/kalkulator-plytek/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania firm i wykonawców",
+      "pytania": [
+        { "q": "Czy salon Pawlak współpracuje z firmami remontowymi?", "a": "Tak. Salon Płytek Ceramicznych Tomasz Pawlak w Borysewie koło Poddębic obsługuje zarówno klientów indywidualnych, jak i hurtowych, w tym firmy remontowe i wykonawców. Warunki współpracy ustala się bezpośrednio z salonem pod numerem 507 057 218." },
+        { "q": "Jak zamówić płytki na kilka łazienek naraz?", "a": "Przygotuj listę pomieszczeń z metrażem i wybranymi płytkami albo policz je w kalkulatorze na stronie. Wyślij listę w zapytaniu lub przywieź ją do salonu w Borysewie. Salon potwierdzi dostępność i termin zamówienia." },
+        { "q": "Czy mogę przysłać klienta do salonu na dobór płytek?", "a": "Tak. Klient może przyjechać do salonu w Borysewie 22C i wybrać płytki na ekspozycji, a salon może przygotować projekt łazienki 2D i 3D. Najlepiej wcześniej zadzwonić i umówić termin." },
+        { "q": "Czy płytki z jednego zamówienia będą miały ten sam odcień?", "a": "Płytki z różnych partii produkcyjnych mogą minimalnie różnić się odcieniem lub kalibrem. Dlatego materiał na jedną łazienkę warto zamawiać w całości i z zapasem. Zapytaj w salonie o dostępność z jednej partii." }
+      ]
+    }
+  ]
+}

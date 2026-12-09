@@ -1,0 +1,87 @@
+{
+  "slug": "gres",
+  "title": "Gres Poddębice: do domu, na taras i garaż | Salon Pawlak",
+  "description": "Gres w Poddębicach: na podłogę w domu, na taras i do garażu. Doradzimy, jaki gres wybrać, i policzymy ilość z zapasem. Salon w Borysewie 22C.",
+  "h1": "Gres w Poddębicach: do domu, na taras i do garażu",
+  "lead": "Gres kupisz w salonie w Borysewie koło Poddębic. To najczęściej wybierana płytka na podłogi, bo jest twarda i mało nasiąkliwa. Pomożemy dobrać gres do miejsca, w którym ma leżeć.",
+  "obraz": "lazienka-szara",
+  "bloki": [
+    {
+      "typ": "karty",
+      "naglowek": "Gres do każdego miejsca w domu",
+      "wstep": "Ten sam materiał, ale inne wymagania. Zanim wybierzesz wzór, powiedz nam, gdzie płytka będzie leżała.",
+      "pozycje": [
+        {
+          "tytul": "Podłoga w domu",
+          "opis": "Kuchnia, przedpokój, salon. Gres drewnopodobny, betonowy albo marmurowy, także w dużych formatach z małą liczbą fug."
+        },
+        {
+          "tytul": "Łazienka",
+          "opis": "Na podłogę i do strefy prysznica. Tu liczy się powierzchnia, która nie jest śliska na mokro."
+        },
+        {
+          "tytul": "Taras i schody zewnętrzne",
+          "opis": "Gres musi być mrozoodporny i mieć antypoślizgową powierzchnię. Te parametry sprawdzamy na karcie produktu."
+        },
+        {
+          "tytul": "Garaż i pomieszczenia gospodarcze",
+          "opis": "Gres odporny na ścieranie i plamy. Ciemniejsze, matowe płytki dłużej wyglądają czysto."
+        }
+      ]
+    },
+    {
+      "typ": "tekst",
+      "naglowek": "Jaki gres na taras",
+      "akapity": [
+        "Na taras wybierz gres mrozoodporny, czyli taki, który według producenta nadaje się na zewnątrz. Powierzchnia powinna być matowa lub strukturalna, bo deszcz i szron robią z gładkiej płytki ślizgawkę.",
+        "Ważne jest też podłoże: spadek, który odprowadzi wodę, i klej przeznaczony na zewnątrz. Przyjedź do salonu z wymiarami tarasu, a dobierzemy płytki i policzymy ilość z zapasem."
+      ]
+    },
+    {
+      "typ": "plytki",
+      "naglowek": "Przykładowe wzory gresu",
+      "wstep": "Przykładowe wzory z naszego generatora: beton, drewno, trawertyn i lastryko. Pełną ekspozycję gresu zobaczysz w salonie w Borysewie.",
+      "ids": [
+        "beton-jasny",
+        "beton-grafit",
+        "dab",
+        "orzech",
+        "trawertyn",
+        "lastryko"
+      ]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Policz, ile gresu kupić",
+      "tekst": "Wpisz wymiary pomieszczenia i wybierz układ. Kalkulator doliczy zapas na docinki i pokaże liczbę paczek, a także orientacyjną ilość kleju i fugi.",
+      "przycisk": "Otwórz kalkulator płytek",
+      "href": "/kalkulator-plytek/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania o gres",
+      "pytania": [
+        {
+          "q": "Jaki gres wybrać na taras?",
+          "a": "Na taras wybierz gres, który producent oznacza jako mrozoodporny i przeznaczony na zewnątrz, z matową lub strukturalną, antypoślizgową powierzchnią. Taras potrzebuje też spadku i kleju do stosowania na zewnątrz. W salonie Pawlak koło Poddębic pomożemy dobrać płytki."
+        },
+        {
+          "q": "Czy gres nadaje się na ogrzewanie podłogowe?",
+          "a": "Gres dobrze przewodzi ciepło i jest często wybierany na podłogi z ogrzewaniem podłogowym. Trzeba tylko użyć kleju i fugi, które producent dopuszcza do takiego ogrzewania. Zapytaj o to przy zakupie płytek w salonie w Borysewie."
+        },
+        {
+          "q": "Czym różni się gres szkliwiony od nieszkliwionego?",
+          "a": "Gres szkliwiony ma na wierzchu warstwę szkliwa z wzorem, dzięki czemu może udawać drewno, marmur czy beton. Gres nieszkliwiony ma ten sam kolor w całej grubości płytki, więc mniej widać na nim otarcia. Wybór zależy od miejsca i wyglądu, jaki chcesz uzyskać."
+        },
+        {
+          "q": "Ile zapasu gresu doliczyć przy zakupie?",
+          "a": "Przy układzie prostym dolicz około 10% na docinki, a przy jodełce i karo około 15%. Wynik zaokrąglij w górę do pełnych paczek i kup płytki z jednej partii, żeby uniknąć różnic w odcieniu. Kalkulator na stronie salonu policzy to automatycznie."
+        },
+        {
+          "q": "Gdzie kupić gres w okolicy Poddębic?",
+          "a": "Gres kupisz w Salonie Płytek Ceramicznych Tomasz Pawlak, Borysew 22C, 99-200 Poddębice. Salon działa od 1997 roku, a dojedziesz do niego z Poddębic, Uniejowa, Łęczycy, Zduńskiej Woli i Sieradza."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "plytki-zdunska-wola",
+  "title": "Płytki Zduńska Wola: salon koło Poddębic | Salon Pawlak",
+  "description": "Płytki dla Zduńskiej Woli: salon w Borysewie koło Poddębic, około 38 km przez Szadek. Zaprojektuj wnętrze w generatorze i przyjedź po płytki.",
+  "h1": "Płytki dla Zduńskiej Woli: najpierw zaprojektuj, potem przyjedź",
+  "lead": "Płytki dla Zduńskiej Woli i okolic wybierzesz w Salonie Płytek Tomasz Pawlak w Borysewie koło Poddębic, około 38 km przez Szadek. Zanim przyjedziesz, zaprojektuj wnętrze w generatorze i przyjedź z gotowym pomysłem.",
+  "obraz": "przyklad",
+  "bloki": [
+    {
+      "typ": "karty",
+      "naglowek": "Nie tylko łazienka",
+      "wstep": "Płytki kładzie się w wielu miejscach w domu. W generatorze wnętrz zobaczysz każde z nich.",
+      "pozycje": [
+        { "tytul": "Łazienka i WC", "opis": "Z prysznicem, z wanną, na poddaszu albo mała toaleta dla gości." },
+        { "tytul": "Kuchnia", "opis": "Podłoga i pas płytek między blatem a szafkami." },
+        { "tytul": "Salon i hol", "opis": "Duże płytki na podłodze, ściana przy kominku, wejście do domu." },
+        { "tytul": "Taras", "opis": "Gres na zewnątrz, który musi wytrzymać mróz i deszcz." }
+      ]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Zaprojektuj wnętrze od zera",
+      "tekst": "Wybierz pomieszczenie, płytki, światło i widok z okna. Dostaniesz gotowe wnętrze, które obejrzysz z innych stron i w innych kolorach. Wizualizacja jest poglądowa: rzeczywisty kolor i struktura płytki mogą się różnić.",
+      "przycisk": "Zaprojektuj wnętrze",
+      "href": "/nowe-wnetrze/"
+    },
+    {
+      "typ": "tekst",
+      "naglowek": "Dojazd ze Zduńskiej Woli",
+      "akapity": [
+        "Ze Zduńskiej Woli do salonu jest około 38 km, czyli mniej więcej 50 minut samochodem. Jedziesz przez Szadek drogami wojewódzkimi nr 710 i 473 w stronę Poddębic. Salon jest w Borysewie 22C, tuż przed Poddębicami.",
+        "W tygodniu salon jest otwarty w godzinach 8:00-17:00. Jeśli jedziesz w sobotę, zadzwoń wcześniej pod numer 507 057 218."
+      ],
+      "obraz": "kuchnia"
+    },
+    {
+      "typ": "kroki",
+      "naglowek": "Od pomysłu do płytek w trzech krokach",
+      "kroki": [
+        { "tytul": "Zrób wnętrze w generatorze", "opis": "Sprawdź kilka wersji kolorów i wybierz tę, która podoba się wszystkim domownikom." },
+        { "tytul": "Wyślij je do salonu", "opis": "Dołącz telefon i termin remontu. Salon wie, czego szukasz, zanim oddzwoni." },
+        { "tytul": "Przyjedź i wybierz na żywo", "opis": "Na ekspozycji porównasz płytki w ręku i dobierzesz ostateczny wzór i format." }
+      ]
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania ze Zduńskiej Woli",
+      "pytania": [
+        { "q": "Jak dojechać ze Zduńskiej Woli do salonu płytek Pawlak?", "a": "Ze Zduńskiej Woli do Salonu Płytek Tomasz Pawlak w Borysewie 22C koło Poddębic jedziesz przez Szadek drogami wojewódzkimi nr 710 i 473. To około 38 km, mniej więcej 50 minut samochodem." },
+        { "q": "Czy mogę zobaczyć płytki w kuchni albo na tarasie, a nie tylko w łazience?", "a": "Tak. Generator wnętrz na stronie salonu Pawlak tworzy łazienkę, kuchnię, salon z kominkiem, hol albo taras z wybranymi płytkami, światłem i widokiem z okna. Efekt jest poglądowy, a płytki warto potem obejrzeć w salonie." },
+        { "q": "Jak wybrać kolor płytek, żeby pasował do reszty domu?", "a": "Zacznij od tego, co zostaje: podłóg w sąsiednich pokojach, frontów kuchni, drzwi. Płytki dobierz do nich tonem, ciepłym albo chłodnym. Przynieś do salonu zdjęcie albo próbkę, a łatwiej będzie dopasować kolor." },
+        { "q": "Czy warto jechać do salonu płytek spoza Zduńskiej Woli?", "a": "Jeśli zależy Ci na doradztwie i projekcie łazienki w 2D i 3D, warto. Salon Pawlak działa od 1997 roku, a w plebiscycie Orły Łazienek ma średnią 9,1 z 70 opinii. Przed wyjazdem możesz przygotować wizualizację w generatorze." }
+      ]
+    }
+  ]
+}

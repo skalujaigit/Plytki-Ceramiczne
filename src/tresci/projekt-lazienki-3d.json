@@ -1,0 +1,58 @@
+{
+  "slug": "projekt-lazienki-3d",
+  "title": "Projekt łazienki 3D Poddębice | Salon Pawlak",
+  "description": "Projekt łazienki 2D i 3D w salonie płytek w Borysewie koło Poddębic. Zobacz całą łazienkę z płytkami i wyposażeniem, zanim zaczniesz remont.",
+  "h1": "Projekt łazienki 3D w Poddębicach",
+  "lead": "Projekt łazienki 3D przygotujemy w salonie w Borysewie koło Poddębic. Zobaczysz łazienkę z płytkami i wyposażeniem z kilku stron, zanim kupisz pierwszą paczkę płytek i zanim wejdzie ekipa.",
+  "obraz": "projekt-b-2",
+  "bloki": [
+    {
+      "typ": "tekst",
+      "naglowek": "Po co projekt, skoro można od razu kupić płytki",
+      "akapity": [
+        "Płytka, która w salonie wygląda świetnie, na całej ścianie może przytłoczyć małą łazienkę. Projekt pokazuje to wcześniej, kiedy zmiana nic jeszcze nie kosztuje.",
+        "Projekty łazienek w 2D i 3D robimy dla klientów salonu. W 2D widać rozkład pomieszczenia, w 3D kolory, proporcje i to, jak łazienka będzie wyglądać po remoncie."
+      ],
+      "obraz": "projekt-a-1"
+    },
+    {
+      "typ": "kroki",
+      "naglowek": "Jak powstaje projekt łazienki",
+      "kroki": [
+        { "tytul": "Zmierz łazienkę", "opis": "Wymiary ścian, wysokość, okno, drzwi, odpływy i podejścia wody. Zrób kilka zdjęć pomieszczenia." },
+        { "tytul": "Przyjedź albo zadzwoń", "opis": "Ustalimy, czego potrzebujesz: styl, budżet, prysznic czy wanna, co ma zostać, a co zmienić." },
+        { "tytul": "Wybierz płytki i wyposażenie", "opis": "Na ekspozycji w Borysewie wybierzesz płytki, a my dobierzemy do nich resztę." },
+        { "tytul": "Obejrzyj projekt", "opis": "Zobaczysz łazienkę w 2D i 3D. Jeśli coś nie pasuje, zmieniamy płytki albo układ przed zakupem." }
+      ]
+    },
+    {
+      "typ": "karty",
+      "naglowek": "Co widać w projekcie",
+      "wstep": "Przykład z naszych projektów: jasny marmur, ciemna ściana dekoracyjna i miedziana armatura.",
+      "pozycje": [
+        { "tytul": "Kolory i materiały", "opis": "Jak płytki ścienne łączą się z podłogą, z frontami szafek i z kolorem armatury." },
+        { "tytul": "Proporcje", "opis": "Czy duży format nie przytłacza ściany i czy ciemny kolor nie zmniejsza łazienki." },
+        { "tytul": "Ustawienie wyposażenia", "opis": "Gdzie stanie wanna, kabina, umywalka i WC, i czy zostaje wygodne przejście." },
+        { "tytul": "Łazienka z różnych stron", "opis": "Widoki z drzwi, znad umywalki i w stronę prysznica, tak jak w naszych projektach na stronie realizacji." }
+      ]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Zapytaj o projekt swojej łazienki",
+      "tekst": "Podaj wymiary łazienki i planowany termin remontu. Salon oddzwoni i powie, jak przygotować się do projektu, ile potrwa i ile kosztuje.",
+      "przycisk": "Zapytaj o projekt",
+      "href": "/kontakt/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania o projekt łazienki",
+      "pytania": [
+        { "q": "Ile kosztuje projekt łazienki 3D w salonie Pawlak?", "a": "Cenę projektu łazienki 2D i 3D Salon Płytek Tomasz Pawlak ustala po rozmowie o wielkości łazienki i zakresie prac. Zadzwoń pod numer 507 057 218 albo wyślij zapytanie przez formularz na stronie, a salon poda cenę i termin." },
+        { "q": "Co przygotować do projektu łazienki?", "a": "Do projektu łazienki przygotuj wymiary wszystkich ścian, wysokość pomieszczenia, położenie i wymiary okna i drzwi oraz miejsca odpływów i podejść wody. Przydadzą się zdjęcia łazienki i przykłady wnętrz, które Ci się podobają." },
+        { "q": "Czym różni się projekt 2D od 3D?", "a": "Projekt 2D to rzut z góry i widoki ścian, na których widać rozkład pomieszczenia. Projekt 3D pokazuje łazienkę jak na zdjęciu, z kolorami płytek, światłem i wyposażeniem. Salon Pawlak w Borysewie przygotowuje projekty w obu formach." },
+        { "q": "Czy mogę zmienić płytki po obejrzeniu projektu?", "a": "Tak, po to robi się projekt. Jeśli w widoku 3D płytka okaże się za ciemna albo format za duży, łatwo ją zmienić, zanim kupisz materiał i zanim ekipa zacznie układać." },
+        { "q": "Czy jest szybszy sposób, żeby zobaczyć płytki u siebie?", "a": "Tak. Na stronie salonu możesz wgrać zdjęcie swojej łazienki i w kilkanaście sekund zobaczyć nowe płytki w generatorze. To szybki podgląd poglądowy, a pełny projekt 2D i 3D przygotowuje salon." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+import Baza from '../layouts/Baza.astro';
+import t from '../tresci/polityka-prywatnosci.json';
+---
+
+<Baza title={t.title} description={t.description} okruszki={[{ nazwa: t.h1 }]} salon={false}>
+  <article class="srodek dokument">
+    <h1>{t.h1}</h1>
+    {t.sekcje.map((s) => <section><h2>{s.naglowek}</h2>{s.akapity.map((a) => <p>{a}</p>)}</section>)}
+  </article>
+</Baza>
+
+<style>
+  .dokument { max-width: 46rem; margin-inline: auto; padding-top: clamp(28px, 4vw, 56px); display: grid; gap: 40px; }
+  .dokument h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+  .dokument section { display: grid; gap: 14px; }
+  .dokument h2 { font-size: 1.55rem; }
+  .dokument p { color: var(--tusz-2); }
+</style>

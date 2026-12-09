@@ -1,0 +1,59 @@
+{
+  "title": "Polityka prywatności | Salon Pawlak",
+  "description": "Jak Salon Płytek Tomasz Pawlak przetwarza dane z formularza zapytania, zdjęcia w generatorze płytek i pliki cookies na tej stronie.",
+  "h1": "Polityka prywatności",
+  "sekcje": [
+    {
+      "naglowek": "Kto jest administratorem danych",
+      "akapity": [
+        "Administratorem Twoich danych osobowych jest Tomasz Pawlak, prowadzący działalność gospodarczą pod firmą Handel Artykułami Przemysłowymi Tomasz Pawlak, Borysew 22C, 99-200 Poddębice, NIP 8281046764 (dalej: salon).",
+        "W sprawach danych osobowych możesz pisać na adres pphutomaszpawlak@wp.pl, dzwonić pod numer 507 057 218 albo wysłać list na adres salonu."
+      ]
+    },
+    {
+      "naglowek": "Formularz zapytania",
+      "akapity": [
+        "Gdy wysyłasz zapytanie, salon otrzymuje dane, które wpiszesz: imię, numer telefonu, a jeśli je podasz, także adres e-mail, miejscowość, planowany termin remontu, treść wiadomości oraz dołączoną wizualizację i nazwy wybranych płytek.",
+        "Dane przetwarzamy po to, żeby odpowiedzieć na zapytanie i przygotować ofertę na Twoją prośbę (art. 6 ust. 1 lit. b RODO), a także w prawnie uzasadnionym interesie salonu polegającym na prowadzeniu korespondencji z klientami (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale bez numeru telefonu nie oddzwonimy.",
+        "Dane z zapytania przechowujemy przez czas potrzebny do odpowiedzi i rozmowy o zamówieniu, nie dłużej niż 12 miesięcy od ostatniego kontaktu, chyba że dojdzie do zakupu i przepisy wymagają dłuższego przechowywania dokumentów.",
+        "Formularz jest chroniony przed spamem. Do sprawdzenia, czy wysyła go człowiek, i do dostarczenia wiadomości salonowi korzystamy z usług zewnętrznych dostawców (hosting strony, ochrona przed botami, wysyłka e-mail), którzy przetwarzają dane wyłącznie na nasze zlecenie."
+      ]
+    },
+    {
+      "naglowek": "Generator płytek i wnętrz (wizualizacja AI)",
+      "akapity": [
+        "Gdy korzystasz z generatora, zdjęcie łazienki albo zdjęcie płytki jest przesyłane przez usługę OpenRouter do dostawcy modelu AI wyłącznie po to, żeby przygotować wizualizację. Zdjęcie wysyłamy z ustawieniem, które nie pozwala dostawcy wykorzystywać danych do innych celów.",
+        "Salon nie zapisuje przesłanych zdjęć ani gotowych wizualizacji. Wynik zostaje w Twojej przeglądarce. Salon zobaczy wizualizację tylko wtedy, gdy sam dołączysz ją do zapytania.",
+        "Dostawcy modeli AI mogą mieć siedzibę poza Europejskim Obszarem Gospodarczym, na przykład w Stanach Zjednoczonych. Dlatego prosimy, żeby na zdjęciu nie było osób ani dokumentów. Podstawą przetwarzania jest Twoja zgoda wyrażona przed wysłaniem zdjęcia (art. 6 ust. 1 lit. a RODO), którą możesz wycofać, po prostu nie korzystając z generatora."
+      ]
+    },
+    {
+      "naglowek": "Pliki cookies i pomiar odwiedzin",
+      "akapity": [
+        "Strona używa tylko tych plików cookies i podobnych technologii, które są niezbędne do jej działania, na przykład do zapamiętania Twojego wyboru w banerze zgody.",
+        "Narzędzia do pomiaru odwiedzin (na przykład liczenie kliknięć w telefon, wyznaczenie trasy, użycie generatora i wysłanie zapytania) uruchamiamy dopiero po Twojej zgodzie w banerze. Zgodę możesz w każdej chwili zmienić w ustawieniach cookies na stronie albo w przeglądarce."
+      ]
+    },
+    {
+      "naglowek": "Mapa i linki zewnętrzne",
+      "akapity": [
+        "Przycisk „Wyznacz trasę” otwiera Mapy Google, a linki do Facebooka i Instagrama prowadzą do serwisów tych firm. Po przejściu na te strony obowiązują ich zasady prywatności."
+      ]
+    },
+    {
+      "naglowek": "Twoje prawa",
+      "akapity": [
+        "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia danych oraz sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie. Jeśli przetwarzanie odbywa się na podstawie zgody, możesz ją wycofać w dowolnym momencie, bez wpływu na wcześniejsze przetwarzanie.",
+        "Jeśli uważasz, że przetwarzamy dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).",
+        "Nie podejmujemy wobec Ciebie decyzji w sposób zautomatyzowany i nie profilujemy Cię."
+      ]
+    },
+    {
+      "naglowek": "Kontakt i zmiany",
+      "akapity": [
+        "Aby skorzystać ze swoich praw albo zadać pytanie o dane, napisz na adres pphutomaszpawlak@wp.pl lub zadzwoń pod numer 507 057 218.",
+        "Gdy zmienimy sposób przetwarzania danych, zaktualizujemy tę politykę na tej stronie."
+      ]
+    }
+  ]
+}

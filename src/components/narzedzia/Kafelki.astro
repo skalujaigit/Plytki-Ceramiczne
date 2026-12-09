@@ -1,0 +1,27 @@
+---
+/* Wybór jednej opcji jako siatka płytek: prawdziwe input type=radio (ukryte dostępnie) + label, więc działa klawiaturą i bez JS w HTML. */
+interface Opcja { id: string; nazwa: string; obrazy?: string[]; opis?: string; dane?: Record<string, string | number> }
+interface Props { name: string; legenda: string; opcje: Opcja[]; wybrane?: string; wariant?: 'napis' | 'probki' | 'zdjecie'; id?: string; ukryjLegende?: boolean }
+const { name, legenda, opcje, wybrane = opcje[0]?.id, wariant = 'napis', id, ukryjLegende = false } = Astro.props;
+const dane = (o: Opcja) => Object.fromEntries(Object.entries(o.dane ?? {}).map(([k, v]) => [`data-${k}`, v]));
+---
+
+<fieldset class="kafelki-pole" id={id}>
+  <legend class:list={[ukryjLegende && 'ukryte']}>{legenda}</legend>
+  <div class:list={['kafelki', `kafelki-${wariant}`]}>
+    {
+      opcje.map((o) => (
+        <label class="kafelek">
+          <input class="ukryte" type="radio" name={name} value={o.id} checked={o.id === wybrane} {...dane(o)} />
+          {o.obrazy && (
+            <span class="kafelek-obrazy" aria-hidden="true">
+              {o.obrazy.map((src) => <img src={src} alt="" width="88" height="88" loading="lazy" decoding="async" />)}
+            </span>
+          )}
+          <span class="kafelek-nazwa">{o.nazwa}{o.opis && <small>{o.opis}</small>}</span>
+        </label>
+      ))
+    }
+    <slot />
+  </div>
+</fieldset>

@@ -1,0 +1,13 @@
+---
+/* Nakładka na czas generowania. Kafle układają się w siatce (skrypt: czekanie() w skrypty/wspolne.js).
+   Komunikaty dla czytników ekranu idą przez stały region data-ogloszenie, bo nakładka bywa ukryta. */
+---
+
+<div class="czekaj" data-czekaj hidden>
+  <div class="czekaj-kafle" data-kafle aria-hidden="true"></div>
+  <div class="czekaj-tekst" aria-hidden="true">
+    <b data-czas></b>
+    <span data-opis></span>
+  </div>
+</div>
+<p class="ukryte" role="status" data-ogloszenie></p>

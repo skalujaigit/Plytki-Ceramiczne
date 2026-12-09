@@ -1,0 +1,54 @@
+{
+  "slug": "plytki-lazienkowe",
+  "title": "Płytki łazienkowe Poddębice | Salon Pawlak",
+  "description": "Płytki łazienkowe w Poddębicach: glazura, gres i mozaiki na ściany i podłogę. Obejrzyj je w salonie w Borysewie albo na zdjęciu swojej łazienki.",
+  "h1": "Płytki łazienkowe w Poddębicach",
+  "lead": "Płytki łazienkowe na ściany i podłogę wybierzesz w salonie w Borysewie koło Poddębic. Pomożemy dobrać glazurę, gres i mozaikę do wielkości łazienki, światła i Twojego stylu.",
+  "obraz": "lazienka-jasna",
+  "bloki": [
+    {
+      "typ": "tekst",
+      "naglowek": "Ściana, podłoga, prysznic: każde miejsce ma inne wymagania",
+      "akapity": [
+        "Na ścianach łazienki dobrze sprawdza się glazura i lżejsze płytki ścienne. Na podłogę wybierz gres, bo jest twardy i mało nasiąkliwy. W strefie prysznica bez brodzika liczy się powierzchnia, która nie jest śliska pod mokrą stopą.",
+        "W salonie od 1997 roku sprzedajemy gresy, glazurę, mozaiki oraz płytki ścienne i podłogowe. Masz do wyboru style nowoczesne, klasyczne, loftowe i wiele innych. Przynieś wymiary łazienki, a podpowiemy, które płytki do siebie pasują."
+      ],
+      "obraz": "umywalka"
+    },
+    {
+      "typ": "karty",
+      "naglowek": "Jak wybrać płytki do łazienki",
+      "wstep": "Cztery decyzje, od których zależy, czy łazienka będzie wygodna na lata.",
+      "pozycje": [
+        { "tytul": "Format", "opis": "Duże płytki dają mniej fug i spokojniejszą ścianę. Małe formaty i mozaika łatwiej układają się na spadkach i w niszach." },
+        { "tytul": "Kolor i wykończenie", "opis": "Jasne płytki optycznie powiększają małą łazienkę. Połysk odbija światło, mat lepiej ukrywa zacieki z wody." },
+        { "tytul": "Fuga", "opis": "Fuga w kolorze płytki uspokaja wzór. Kontrastowa podkreśla układ, ale szybciej widać na niej zabrudzenia." },
+        { "tytul": "Układ", "opis": "Prosty, cegiełka, jodełka albo karo. Od układu zależy też zapas: 10% przy prostym, 15% przy jodełce i karo." }
+      ]
+    },
+    {
+      "typ": "plytki",
+      "naglowek": "Przykładowe wzory do łazienki",
+      "wstep": "To przykładowe wzory z naszego generatora, które pokazują popularne kierunki: marmur, beton, drewno, cegiełka. Pełną ekspozycję płytek zobaczysz w salonie w Borysewie.",
+      "ids": ["marmur-bialy", "marmur-czarny", "beton-jasny", "cegielka-biala", "cegielka-zielona", "mozaika"]
+    },
+    {
+      "typ": "narzedzie",
+      "naglowek": "Zobacz płytki na zdjęciu swojej łazienki",
+      "tekst": "Zrób zdjęcie łazienki telefonem, wybierz styl i po kilkunastu sekundach zobacz efekt z suwakiem przed i po. Wizualizacja jest poglądowa: rzeczywisty kolor i struktura płytki mogą się różnić.",
+      "przycisk": "Wgraj zdjęcie łazienki",
+      "href": "/wizualizacja/"
+    },
+    {
+      "typ": "faq",
+      "naglowek": "Pytania o płytki łazienkowe",
+      "pytania": [
+        { "q": "Czym różni się gres od glazury?", "a": "Gres jest prasowany i wypalany tak, że jest twardy i bardzo mało nasiąkliwy, dlatego nadaje się na podłogi, także w łazience. Glazura ma szkliwioną powierzchnię i jest przeznaczona głównie na ściany. W salonie Pawlak w Borysewie pokażemy różnicę na żywo." },
+        { "q": "Jakie płytki wybrać do małej łazienki?", "a": "W małej łazience dobrze sprawdzają się jasne płytki, większe formaty z wąską fugą i ten sam kolor na ścianach i podłodze. Dzięki temu wnętrze wygląda na większe. Efekt możesz sprawdzić w generatorze na stronie salonu, zanim kupisz płytki." },
+        { "q": "Czy płytki z połyskiem nadają się na podłogę w łazience?", "a": "Płytki z połyskiem są śliskie, gdy są mokre, dlatego na podłogę łazienki, a zwłaszcza przy prysznicu, lepiej wybrać mat albo satynę. Połysk dobrze wygląda na ścianach. Przed zakupem sprawdź na karcie produktu, do czego płytka jest przeznaczona." },
+        { "q": "Ile płytek potrzebuję do łazienki?", "a": "Policz powierzchnię ścian i podłogi, odejmij drzwi i okna, a potem dodaj zapas: 10% przy układzie prostym, 15% przy jodełce i karo. Wynik zaokrąglij w górę do pełnych paczek. Kalkulator płytek na stronie salonu Pawlak zrobi to za Ciebie." },
+        { "q": "Gdzie obejrzeć płytki łazienkowe koło Poddębic?", "a": "Płytki łazienkowe obejrzysz w Salonie Płytek Ceramicznych Tomasz Pawlak, Borysew 22C, 99-200 Poddębice. Salon jest otwarty od poniedziałku do piątku w godzinach 8:00-17:00 i w soboty od 8:00." }
+      ]
+    }
+  ]
+}
