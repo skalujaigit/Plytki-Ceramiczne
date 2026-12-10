@@ -1,33 +1,40 @@
 ---
-// Strona główna w układzie „Galeria”: zdjęcia od krawędzi do krawędzi, jeden komunikat na ekran, mało tekstu.
-// Zdjęcia na pełny ekran to projekty 3D salonu przerobione generatorem na fotorealistyczne kadry 2612 px.
+// Strona główna w układzie „Salon”: jasne tło, szeryfowe nagłówki, zdjęcia w nierównej mozaice.
+// Wzorce: hero dzielony (Mandarin Stone), kolekcje jako wnętrza (Bert & May), wzornik według efektu (Florim).
 import { Image, getImage } from 'astro:assets';
 import Czysta from '../layouts/Czysta.astro';
 import Faq from '../components/Faq.astro';
 import t from '../tresci/glowna.json';
 import firma from '../tresci/firma.json';
 import katalog from '../dane/plytki.json';
-import { tekstura } from '../dane/obrazy';
+import { tekstura, obraz } from '../dane/obrazy';
 import heroCiemny from '../obrazy/hero-ciemny.webp';
 import heroJasny from '../obrazy/hero-jasny.webp';
 import stylA from '../obrazy/g-umywalka-beton.webp';
 import stylB from '../obrazy/g-umywalka-glamour.webp';
-import wanna from '../obrazy/g-wanna.webp';
-import szeroki from '../obrazy/g-szeroki.webp';
+import projekt1 from '../obrazy/projekt-a-1.jpg';
+import projekt2 from '../obrazy/projekt-b-2.jpg';
 
 const ocena = firma.oceny[0];
-const tx = async (nazwa: string, width = 420) => (await getImage({ src: tekstura(nazwa)!, width, format: 'webp', quality: 72 })).src;
+const tx = async (nazwa: string, width = 420) => (await getImage({ src: tekstura(nazwa)!, width, format: 'webp', quality: 74 })).src;
 // Próbki w hero: płytki obu stylów tego samego projektu
 const STYLE = [
-  { id: 'a', nazwa: 'Ciemny elegancki', probki: [await tx('marmur-czarny', 200), await tx('orzech', 200)] },
-  { id: 'b', nazwa: 'Jasny marmur', probki: [await tx('marmur-bialy', 200), await tx('trawertyn', 200)] },
+  { id: 'a', nazwa: 'Ciemny marmur i drewno', probki: [await tx('marmur-czarny', 160), await tx('orzech', 160)] },
+  { id: 'b', nazwa: 'Jasny marmur i złoto', probki: [await tx('marmur-bialy', 160), await tx('trawertyn', 160)] },
 ];
-// Wzornik: tekstury generatora od najciemniejszej do najjaśniejszej (kolejność zmierzona raz, nowy wzór dopisz ręcznie)
-const TON = ['marmur-czarny', 'beton-grafit', 'orzech', 'kamien-szary', 'dab', 'beton-jasny', 'trawertyn', 'lastryko', 'marmur-bialy', 'szkliwo-biale'];
+// Wzornik według efektu, jak u producentów gresu
+const EFEKTY = [
+  { id: 'marmur', nazwa: 'Marmur', arkusze: ['marmur-bialy', 'marmur-czarny', 'trawertyn'] },
+  { id: 'drewno', nazwa: 'Drewno', arkusze: ['dab', 'orzech'] },
+  { id: 'beton', nazwa: 'Beton i kamień', arkusze: ['beton-jasny', 'beton-grafit', 'kamien-szary', 'lastryko'] },
+  { id: 'szkliwo', nazwa: 'Cegiełka i mozaika', arkusze: ['szkliwo-biale', 'szkliwo-zielone', 'mozaika-zielona'] },
+];
 const nazwy = new Map(katalog.plytki.map((p) => [p.arkusz, p.nazwa]));
-const wzory = await Promise.all(TON.map(async (a) => ({ nazwa: nazwy.get(a)!, src: await tx(a, 360) })));
-// zdjęcie na całą szerokość ekranu: do 2612 px, żeby było ostre także na szerokim monitorze
-const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
+const wzory = await Promise.all(EFEKTY.flatMap((e) => e.arkusze.map(async (a) => ({ efekt: e.id, nazwa: nazwy.get(a)!, src: await tx(a, 440) }))));
+// Kolekcje jako wnętrza: pierwsza duża, reszta mniejsza
+const ZDJ: Record<string, string> = { 'plytki-lazienkowe': 'g-szeroki-marmur', gres: 'salon-kominek', 'wyposazenie-lazienek': 'g-umywalka-skand', 'projekt-lazienki-3d': 'projekt-b-1', 'dla-firm': 'lazienka-szara' };
+const karty = t.oferta.karty.map((k) => ({ ...k, foto: obraz(ZDJ[k.slug])! }));
+const PELNE = { widths: [700, 1100, 1600, 2000], quality: 80 };
 ---
 
 <Czysta title={t.title} description={t.description} faq={t.faq.pytania}>
@@ -37,101 +44,123 @@ const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
     </script>
   </Fragment>
 
+  <!-- Hero dzielony: tekst z lewej, projekt salonu z prawej do samej krawędzi -->
   <section class="hero" data-scena data-styl="a">
-    <div class="hero-foto">
-      <Image src={heroCiemny} alt="Projekt łazienki z salonu: czarny marmur, drewno i kabina walk-in" {...PELNE} loading="eager" fetchpriority="high" />
-      <Image class="hero-po" src={heroJasny} alt="Ten sam projekt w jasnym marmurze ze złotą armaturą" {...PELNE} loading="eager" />
-    </div>
-    <div class="srodek hero-uklad">
+    <div class="hero-tekst">
+      <p class="hero-adres">Salon płytek w Borysewie koło Poddębic, od {firma.rokZalozenia} roku</p>
       <h1>{t.hero.h1}</h1>
       <p class="lead">{t.hero.lead}</p>
       <div class="akcje">
         <a class="przycisk" href="/wizualizacja/">{t.hero.cta1}</a>
         <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{t.hero.cta2}</a>
       </div>
+      <ul class="hero-fakty">{t.hero.zaufanie.map((z) => <li>{z}</li>)}</ul>
     </div>
-    <div class="przelacznik">
-      <p>Ten sam projekt salonu, inne płytki</p>
-      <div class="probki" role="group" aria-label="Styl płytek w łazience">
-        {
-          STYLE.map((s, i) => (
-            <button class="probka" type="button" data-styl={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-              <span class="probka-plytki" aria-hidden="true">
-                {s.probki.map((src) => <i style={`background-image:url(${src})`} />)}
-              </span>
-              <span class="probka-nazwa">{s.nazwa}</span>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sekcja haslo">
-    <div class="srodek">
-      <p class="haslo-tekst">{t.oferta.wstep}</p>
-      <ul class="haslo-fakty">{t.hero.zaufanie.map((z) => <li>{z}</li>)}</ul>
-    </div>
-  </section>
-
-  <section class="generator" aria-labelledby="gen-h">
-    <div class="srodek naglowek">
-      <h2 class="wielki" id="gen-h">{t.generator.naglowek}</h2>
-      <div class="blok">
-        <p class="lead">{t.generator.tekst}</p>
-        <div class="akcje">
-          <a class="przycisk" href="/wizualizacja/">{t.generator.cta}</a>
-          <a class="link" href="/nowe-wnetrze/">{t.generator.cta2}</a>
+    <div class="hero-foto">
+      <Image src={heroCiemny} alt="Projekt łazienki z salonu: czarny marmur, drewno i kabina walk-in" {...PELNE} sizes="(max-width: 900px) 100vw, 52vw" loading="eager" fetchpriority="high" />
+      <Image class="hero-po" src={heroJasny} alt="Ten sam projekt w jasnym marmurze ze złotą armaturą" {...PELNE} sizes="(max-width: 900px) 100vw, 52vw" loading="eager" />
+      <div class="przelacznik">
+        <p>Ten sam projekt, inne płytki</p>
+        <div class="probki" role="group" aria-label="Styl płytek w łazience">
+          {
+            STYLE.map((s, i) => (
+              <button class="probka" type="button" data-styl={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="probka-plytki" aria-hidden="true">{s.probki.map((src) => <i style={`background-image:url(${src})`} />)}</span>
+                <span class="probka-nazwa">{s.nazwa}</span>
+              </button>
+            ))
+          }
         </div>
       </div>
     </div>
-    <div class="porownaj" style="--p:50%" data-porownaj>
-      <Image src={stylB} alt="Ta sama łazienka w stylu glamour: biały i czarny marmur ze złotymi fugami" {...PELNE} loading="lazy" />
-      <Image class="porownaj-a" src={stylA} alt="Łazienka z projektu salonu w stylu beton i drewno: grafitowe ściany i podłoga jak dąb" {...PELNE} loading="lazy" />
-      <span class="znaczek" aria-hidden="true">Beton i drewno</span>
-      <span class="znaczek prawy" aria-hidden="true">Glamour ze złotem</span>
-      <span class="porownaj-linia" aria-hidden="true"></span>
-      <input type="range" min="0" max="100" value="50" aria-label="Porównaj dwa style płytek w tej samej łazience" />
+  </section>
+
+  <!-- Kolekcje jako wnętrza -->
+  <section class="sekcja" aria-labelledby="oferta-h">
+    <div class="srodek">
+      <div class="naglowek">
+        <h2 id="oferta-h">{t.oferta.naglowek}</h2>
+        <p class="lead">{t.oferta.wstep}</p>
+      </div>
+      <ul class="kolekcje">
+        {
+          karty.map((k, i) => (
+            <li class:list={['zoom', i === 0 && 'duza']}>
+              <a href={`/${k.slug}/`}>
+                <Image src={k.foto.src} alt={k.foto.alt} widths={i === 0 ? [600, 900, 1300] : [420, 640, 900]} sizes={i === 0 ? '(max-width: 900px) 100vw, 46vw' : '(max-width: 900px) 100vw, 26vw'} quality={78} loading="lazy" />
+                <span class="kolekcja-opis">
+                  <b>{k.tytul}</b>
+                  <span>{k.opis}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Wzornik według efektu -->
+  <section class="sekcja tlo" aria-labelledby="wzory-h">
+    <div class="srodek">
+      <div class="naglowek">
+        <h2 id="wzory-h">Wzory, które przymierzysz u siebie</h2>
+        <div class="blok">
+          <p class="lead">Przykładowe wzory z generatora. Pełną ekspozycję obejrzysz w salonie, w dziennym świetle.</p>
+          <a class="link" href="/wizualizacja/">Zobacz je na zdjęciu swojej łazienki</a>
+        </div>
+      </div>
+      <div class="efekty" role="group" aria-label="Pokaż wzory">
+        <button type="button" data-efekt="" aria-pressed="true">Wszystkie</button>
+        {EFEKTY.map((e) => <button type="button" data-efekt={e.id} aria-pressed="false">{e.nazwa}</button>)}
+      </div>
+      <ul class="wzornik">
+        {wzory.map((w) => <li data-efekt={w.efekt}><i style={`background-image:url(${w.src})`} />{w.nazwa}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Generator: pas w czerni marki -->
+  <section class="generator" aria-labelledby="gen-h">
+    <div class="srodek generator-uklad">
+      <div class="blok generator-tekst">
+        <h2 id="gen-h">{t.generator.naglowek}</h2>
+        <p class="lead">{t.generator.tekst}</p>
+        <div class="akcje">
+          <a class="przycisk zloty" href="/wizualizacja/">{t.generator.cta}</a>
+          <a class="link" href="/nowe-wnetrze/">{t.generator.cta2}</a>
+        </div>
+      </div>
+      <div>
+        <div class="porownaj" style="--p:50%" data-porownaj>
+          <Image src={stylB} alt="Ta sama łazienka w stylu glamour: biały i czarny marmur ze złotymi fugami" {...PELNE} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+          <Image class="porownaj-a" src={stylA} alt="Łazienka z projektu salonu w stylu beton i drewno: grafitowe ściany i podłoga jak dąb" {...PELNE} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+          <span class="znaczek" aria-hidden="true">Beton i drewno</span>
+          <span class="znaczek prawy" aria-hidden="true">Glamour ze złotem</span>
+          <span class="porownaj-linia" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Porównaj dwa style płytek w tej samej łazience" />
+        </div>
+        <p class="drobne porownaj-podpis">Przesuń, żeby porównać. Ta sama łazienka z projektu salonu w dwóch stylach płytek.</p>
+      </div>
     </div>
     <div class="srodek">
-      <p class="drobne porownaj-podpis">Przesuń, żeby porównać. Wizualizacja na podstawie projektu 3D z salonu: ta sama łazienka w dwóch stylach płytek.</p>
-      <ol class="siatka kroki">
-        {t.generator.kroki.map((k, i) => <li class="kafel"><span aria-hidden="true">{i + 1}</span><h3>{k.tytul}</h3><p>{k.opis}</p></li>)}
+      <ol class="kroki">
+        {t.generator.kroki.map((k, i) => <li><span aria-hidden="true">{i + 1}</span><h3>{k.tytul}</h3><p>{k.opis}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="sekcja" aria-labelledby="wzory-h">
-    <div class="srodek">
-      <div class="naglowek">
-        <h2 id="wzory-h">Wzory, które możesz przymierzyć u siebie</h2>
-        <div class="blok">
-          <p class="lead">To przykładowe wzory z generatora. Pełną ekspozycję zobaczysz w salonie.</p>
-          <a class="link" href="/wizualizacja/">Zobacz je na zdjęciu swojej łazienki</a>
-        </div>
+  <!-- Projekt 3D: zestaw dwóch zdjęć i opis -->
+  <section class="sekcja projekt" aria-labelledby="projekt-h">
+    <div class="srodek projekt-uklad">
+      <div class="projekt-zdjecia">
+        <Image class="p1" src={projekt1} alt="Projekt 3D łazienki: czarny marmur ze złotymi żyłkami, płytki jak drewno, kabina walk-in" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 38vw" quality={78} loading="lazy" />
+        <Image class="p2" src={projekt2} alt="Projekt 3D łazienki: wanna wolnostojąca przy ciemnej ścianie dekoracyjnej" widths={[400, 700]} sizes="(max-width: 900px) 60vw, 22vw" quality={78} loading="lazy" />
       </div>
-      <ul class="wzornik">
-        {wzory.map((w) => <li><i style={`background-image:url(${w.src})`} />{w.nazwa}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="oferta" aria-labelledby="oferta-h">
-    <div class="oferta-tresc">
-      <h2 id="oferta-h">{t.oferta.naglowek}</h2>
-      <ul class="oferta-lista">
-        {t.oferta.karty.map((k) => <li><a href={`/${k.slug}/`}><b>{k.tytul}</b><span>{k.opis}</span></a></li>)}
-      </ul>
-    </div>
-    <Image class="oferta-foto" src={szeroki} alt="Wizualizacja łazienki z wanną wolnostojącą, szafką z drewnianym blatem i ścianami jak beton" widths={[700, 1100, 1600, 2000]} sizes="(max-width: 900px) 100vw, 50vw" quality={80} loading="lazy" />
-  </section>
-
-  <section class="ekran" aria-labelledby="projekt-h">
-    <Image src={wanna} alt="Wizualizacja łazienki z wanną wolnostojącą: czarny marmur, drewniana ściana i czarna armatura" {...PELNE} loading="lazy" />
-    <div class="srodek ekran-tresc">
-      <h2 class="wielki" id="projekt-h">{t.projekt.naglowek}</h2>
       <div class="blok">
+        <h2 id="projekt-h">{t.projekt.naglowek}</h2>
         <p class="lead">{t.projekt.tekst}</p>
+        <ul class="projekt-punkty">{t.projekt.punkty.map((p) => <li>{p}</li>)}</ul>
         <div class="akcje">
           <a class="przycisk" href="/kontakt/">{t.projekt.cta}</a>
           <a class="link" href="/realizacje/">Zobacz projekty salonu</a>
@@ -140,18 +169,21 @@ const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
     </div>
   </section>
 
+  <!-- Dlaczego salon -->
   <section class="sekcja" aria-labelledby="dlaczego-h">
-    <div class="srodek">
-      <div class="naglowek">
-        <h2 class="wielki" id="dlaczego-h">{t.dlaczego.naglowek}</h2>
+    <div class="srodek dlaczego">
+      <div class="dlaczego-lewa">
+        <h2 id="dlaczego-h">{t.dlaczego.naglowek}</h2>
         <p class="ocena"><b>{ocena.wartosc}</b><span>{ocena.opis}</span></p>
       </div>
       <ul class="siatka powody">
         {t.dlaczego.punkty.map((p) => <li class="kafel"><h3>{p.tytul}</h3><p>{p.opis}</p></li>)}
       </ul>
+    </div>
+    <div class="srodek">
       <a class="wiersz" href="/wyprzedaz/">
         <span><b>{t.wyprzedaz.naglowek}</b>{t.wyprzedaz.tekst}</span>
-        <span class="link">{t.wyprzedaz.cta}</span>
+        <span class="przycisk obrys maly">{t.wyprzedaz.cta}</span>
       </a>
     </div>
   </section>
@@ -171,107 +203,130 @@ const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
 <style is:global>
   @property --p { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
 
-  /* Pierwszy ekran: zdjęcie projektu na cały ekran. Co kilka sekund jasna wersja spokojnie przenika przez ciemną i z powrotem. */
-  .hero { position: relative; isolation: isolate; display: grid; height: min(calc(100svh - var(--gora)), 1300px); min-height: 620px; overflow: hidden; background: #000; color: #fff; }
-  .hero :focus-visible { outline-color: #fff; }
-  .hero-foto { position: absolute; inset: 0; z-index: -1; }
+  /* Hero: tekst z lewej na tle kamienia, zdjęcie z prawej do krawędzi ekranu */
+  .hero { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); min-height: min(calc(100svh - var(--gora) - 40px), 1000px); }
+  .hero-tekst { display: grid; gap: clamp(22px, 2.2vw, 32px); align-content: center; justify-items: start; padding: clamp(48px, 6vw, 96px) clamp(32px, 5vw, 88px) clamp(40px, 5vw, 72px) max(var(--brzeg), calc((100vw - 1560px) / 2 + var(--brzeg))); }
+  .hero-adres { font-size: 0.95rem; color: var(--tusz-2); padding-left: 18px; border-left: 2px solid var(--zloto); }
+  .hero h1 { font-size: clamp(3rem, 5.4vw, 6.2rem); line-height: 0.98; max-width: 9.5em; }
+  .hero-fakty { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-top: clamp(8px, 2vw, 28px); padding-top: 22px; border-top: 1px solid var(--linia); width: 100%; font-size: 0.92rem; color: var(--tusz-2); }
+  .hero-foto { position: relative; overflow: hidden; background: #1a1816; min-height: 520px; }
   .hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* przyciemnienie pod tekst (z lewej) i pod przełącznik (z dołu) */
-  .hero-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 6 7 / 0.92), rgb(6 6 7 / 0.7) 30%, rgb(6 6 7 / 0) 62%), linear-gradient(0deg, rgb(6 6 7 / 0.6), rgb(6 6 7 / 0) 26%); }
   .hero-po { opacity: 0; scale: 1.03; transition: opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1), scale 3.2s cubic-bezier(0.4, 0, 0.2, 1); }
   .hero[data-styl='b'] .hero-po { opacity: 1; scale: 1; }
-  .hero-uklad { display: grid; gap: clamp(22px, 2.4vw, 34px); align-content: center; justify-items: start; padding-block: clamp(40px, 5vw, 72px); }
-  .hero h1 { font-size: clamp(2.5rem, 4.6vw, 5.6rem); max-width: 12.5em; }
-  .hero .lead { color: rgb(255 255 255 / 0.78); }
 
-  /* przełącznik stylu: dwie pary próbek na ciemnej szybie w rogu zdjęcia */
-  .przelacznik { position: absolute; right: max(var(--brzeg), calc((100vw - 1680px) / 2 + var(--brzeg))); bottom: clamp(26px, 3vw, 40px); padding: 16px 20px 18px; background: rgb(10 10 11 / 0.66); backdrop-filter: blur(16px); border: 1px solid rgb(255 255 255 / 0.14); }
-  .przelacznik p { font-size: 0.86rem; color: rgb(255 255 255 / 0.72); margin-bottom: 14px; }
-  .probki { display: flex; gap: 26px; }
-  .probka { display: grid; gap: 12px; justify-items: start; padding: 0; background: none; border: 0; text-align: left; color: inherit; }
-  .probka-plytki { position: relative; display: block; width: 92px; height: 66px; transition: translate 0.5s var(--ruch); }
-  .probka-plytki i { position: absolute; left: 0; top: 0; width: 58px; aspect-ratio: 1; background-size: 200%; background-position: 30% 40%; rotate: -5deg; box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.26); }
-  .probka-plytki i + i { left: auto; top: auto; right: 0; bottom: 0; width: 44px; rotate: 4deg; background-position: 60% 55%; }
-  .probka-nazwa { font-size: 0.9rem; color: rgb(255 255 255 / 0.62); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
-  .probka[aria-pressed='true'] .probka-nazwa { color: #fff; border-color: var(--zloto); }
-  .probka[aria-pressed='true'] .probka-plytki, .probka:hover .probka-plytki { translate: 0 -4px; }
-  .probka:focus-visible { outline-offset: 8px; }
+  /* Przełącznik stylu na jasnej karcie w rogu zdjęcia */
+  .przelacznik { position: absolute; left: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2vw, 32px); padding: 16px 20px 16px; background: rgb(244 241 235 / 0.94); backdrop-filter: blur(10px); color: var(--tusz); }
+  .przelacznik p { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tusz-2); margin-bottom: 12px; }
+  .probki { display: flex; gap: 22px; }
+  .probka { display: grid; gap: 10px; justify-items: start; padding: 0; background: none; border: 0; text-align: left; }
+  .probka-plytki { position: relative; display: block; width: 84px; height: 58px; transition: translate 0.5s var(--ruch); }
+  .probka-plytki i { position: absolute; left: 0; top: 0; width: 54px; aspect-ratio: 1; background-size: 200%; background-position: 30% 40%; box-shadow: 0 8px 16px -8px rgb(0 0 0 / 0.5); }
+  .probka-plytki i + i { left: auto; top: auto; right: 0; bottom: 0; width: 40px; background-position: 60% 55%; }
+  .probka-nazwa { font-size: 0.86rem; color: var(--tusz-2); padding-bottom: 3px; border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
+  .probka[aria-pressed='true'] .probka-nazwa { color: var(--tusz); border-color: var(--zloto); }
+  .probka[aria-pressed='true'] .probka-plytki, .probka:hover .probka-plytki { translate: 0 -3px; }
 
-  /* Wejście na stronę: jedna spokojna sekwencja. Nie gra, gdy strona wchodzi przejściem między podstronami (.vt). */
   @media (prefers-reduced-motion: no-preference) {
-    html:not(.vt) .hero-foto { animation: wejscie 2.2s var(--ruch) backwards; }
-    html:not(.vt) .hero-uklad > *, html:not(.vt) .przelacznik { animation: wstan 1.2s var(--ruch) backwards 0.25s; }
-    html:not(.vt) .hero-uklad > :nth-child(2) { animation-delay: 0.37s; }
-    html:not(.vt) .hero-uklad > :nth-child(3) { animation-delay: 0.49s; }
-    html:not(.vt) .przelacznik { animation-delay: 0.9s; }
+    html:not(.vt) .hero-foto > img:first-child { animation: wejscie 2s var(--ruch) backwards; }
+    html:not(.vt) .hero-tekst > * { animation: wstan 1.1s var(--ruch) backwards 0.15s; }
+    html:not(.vt) .hero-tekst > :nth-child(2) { animation-delay: 0.25s; }
+    html:not(.vt) .hero-tekst > :nth-child(3) { animation-delay: 0.35s; }
+    html:not(.vt) .hero-tekst > :nth-child(n + 4) { animation-delay: 0.45s; }
   }
   @keyframes wejscie { from { opacity: 0; scale: 1.06; } }
-  @keyframes wstan { from { opacity: 0; translate: 0 30px; } }
+  @keyframes wstan { from { opacity: 0; translate: 0 22px; } }
 
-  /* Wspólne dla sekcji */
-  .znaczek { position: absolute; left: 18px; top: 18px; padding: 6px 13px; background: rgb(255 255 255 / 0.94); color: #141414; font-size: 0.86rem; pointer-events: none; }
-  .znaczek.prawy { left: auto; right: 18px; }
+  /* Kolekcje: jedna duża karta 4:5 i cztery mniejsze */
+  .kolekcje { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: clamp(10px, 1.2vw, 20px); }
+  .kolekcje li { position: relative; aspect-ratio: 1; background: #222; }
+  .kolekcje li.duza { grid-row: span 2; aspect-ratio: auto; }
+  .kolekcje a { position: absolute; inset: 0; display: block; color: #fff; text-decoration: none; }
+  .kolekcje img { width: 100%; height: 100%; object-fit: cover; }
+  .kolekcje a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(12 10 8 / 0.72), rgb(12 10 8 / 0) 52%); }
+  .kolekcja-opis { position: absolute; left: clamp(18px, 2vw, 32px); right: clamp(18px, 2vw, 32px); bottom: clamp(18px, 2vw, 30px); z-index: 1; display: grid; gap: 6px; }
+  .kolekcja-opis b { font-family: var(--szeryf); font-size: clamp(1.7rem, 2.4vw, 2.5rem); font-weight: 500; line-height: 1.04; }
+  .duza .kolekcja-opis b { font-size: clamp(2.2rem, 3.6vw, 3.8rem); }
+  .kolekcja-opis > span { font-size: 0.92rem; color: rgb(255 255 255 / 0.82); max-width: 28em; }
+  .kolekcje li:not(.duza) .kolekcja-opis > span { display: none; }
+  .kolekcje a:focus-visible { outline: 2px solid var(--tusz); outline-offset: 4px; }
 
-  /* Hasło: jedno duże zdanie i trzy fakty, dużo powietrza */
-  .haslo { text-align: center; }
-  .haslo-tekst { max-width: 25em; margin-inline: auto; font-size: clamp(1.5rem, 2.9vw, 3.1rem); font-weight: 300; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
-  .haslo-fakty { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(28px, 4vw, 72px); margin-top: clamp(36px, 4vw, 64px); font-size: 0.95rem; color: var(--tusz-2); }
+  /* Wzornik: przełącznik efektu i kwadratowe próbki */
+  .efekty { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(24px, 3vw, 40px); }
+  .efekty button { padding: 10px 20px; background: transparent; border: 1px solid var(--linia); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .efekty button:hover { border-color: var(--tusz); }
+  .efekty button[aria-pressed='true'] { background: var(--tusz); color: var(--biel); border-color: var(--tusz); }
+  .wzornik { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px clamp(10px, 1.2vw, 20px); }
+  .wzornik li { display: grid; gap: 12px; align-content: start; font-size: 0.9rem; line-height: 1.35; }
+  .wzornik i { aspect-ratio: 1; background-size: cover; background-position: center; transition: scale 0.6s var(--ruch); }
+  .wzornik li:hover i { scale: 1.02; }
 
-  /* Generator: nagłówek, pod nim suwak dwóch stylów na całą szerokość ekranu */
-  .generator { padding-bottom: var(--odstep); }
-  .porownaj { position: relative; overflow: hidden; height: min(82svh, 1200px); min-height: 380px; background: #000; }
+  /* Generator: pas w czerni ze złotem marki */
+  .generator { background: var(--czern); color: #f1ece3; padding-block: var(--odstep); --tusz-2: #b3ada2; --linia: #2f2d29; }
+  .generator-uklad { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+  .generator h2 { color: #fff; }
+  .generator .link { text-decoration-color: var(--marka); }
+  .przycisk.zloty { background: var(--marka); border-color: var(--marka); color: #111; }
+  .przycisk.zloty:hover { background: transparent; color: var(--marka); }
+  .generator :focus-visible { outline-color: #fff; }
+  .znaczek { position: absolute; left: 16px; top: 16px; padding: 6px 12px; background: rgb(244 241 235 / 0.94); color: #191816; font-size: 0.78rem; letter-spacing: 0.08em; pointer-events: none; }
+  .znaczek.prawy { left: auto; right: 16px; }
+  .porownaj { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #000; }
   .porownaj img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .porownaj-a { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
   .porownaj-linia { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; background: #fff; pointer-events: none; }
-  .porownaj-linia::after { content: ''; position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; margin: -27px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='1.5'%3E%3Cpath d='M9.5 8l-4 4 4 4M14.5 8l4 4-4 4'/%3E%3C/svg%3E") center / 26px no-repeat; box-shadow: 0 8px 28px rgb(0 0 0 / 0.4); }
+  .porownaj-linia::after { content: ''; position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; background: var(--marka) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='M9.5 8l-4 4 4 4M14.5 8l4 4-4 4'/%3E%3C/svg%3E") center / 24px no-repeat; }
   .porownaj input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .porownaj:has(input:focus-visible) .porownaj-linia::after { outline: 2px solid #fff; outline-offset: 4px; }
-  .porownaj-podpis { margin-top: 16px; }
-  .kroki { grid-template-columns: repeat(3, 1fr); margin-top: clamp(40px, 5vw, 72px); }
-  .kroki span { font-size: 1.9rem; font-weight: 300; line-height: 1; color: var(--zloto); }
+  .porownaj-podpis { margin-top: 14px; }
+  .kroki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(24px, 3.4vw, 56px); margin-top: clamp(56px, 6vw, 96px); }
+  .kroki li { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; padding-top: 24px; border-top: 1px solid var(--linia); }
+  .kroki span { grid-row: 1 / 3; font-family: var(--szeryf); font-size: 2.6rem; line-height: 0.9; color: var(--marka); }
+  .kroki h3 { font-family: var(--szeryf); font-size: 1.65rem; font-weight: 500; line-height: 1.1; color: #fff; }
+  .kroki p { font-size: 0.96rem; color: var(--tusz-2); }
 
-  /* Wzornik: jeden rząd próbek od ciemnych do jasnych; na telefonie przesuwa się palcem */
-  .wzornik { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(10px, 1.2vw, 20px); overflow-x: auto; scrollbar-width: none; }
-  .wzornik li { display: grid; gap: 12px; align-content: start; font-size: 0.86rem; line-height: 1.35; color: var(--tusz-2); }
-  .wzornik i { aspect-ratio: 4 / 5; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+  /* Projekt 3D: duże zdjęcie i mniejsze nachodzące na nie */
+  .projekt-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(40px, 7vw, 130px); align-items: center; }
+  .projekt-zdjecia { position: relative; padding: 0 18% 14% 0; }
+  .projekt-zdjecia .p1 { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .projekt-zdjecia .p2 { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 3 / 4; object-fit: cover; border: clamp(8px, 1vw, 14px) solid var(--biel); }
+  .projekt-punkty { display: grid; width: 100%; border-top: 1px solid var(--linia); }
+  .projekt-punkty li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--linia); position: relative; }
+  .projekt-punkty li::before { content: ''; position: absolute; left: 2px; top: 1.32em; width: 14px; height: 1px; background: var(--zloto); }
 
-  /* Oferta: pół ekranu to lista dużym pismem, drugie pół to zdjęcie do samej krawędzi */
-  .oferta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - var(--gora)), 1100px); background: var(--tlo-2); }
-  .oferta-tresc { display: grid; gap: clamp(32px, 4vw, 64px); align-content: center; padding: var(--odstep) clamp(32px, 5vw, 96px) var(--odstep) max(var(--brzeg), calc((100vw - 1680px) / 2 + var(--brzeg))); }
-  .oferta-tresc h2 { font-size: 1.14rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--tusz-2); max-width: 22em; }
-  .oferta-lista { border-top: 1px solid var(--linia); }
-  .oferta-lista a { display: grid; gap: 6px; padding-block: clamp(16px, 1.7vw, 26px); border-bottom: 1px solid var(--linia); text-decoration: none; transition: opacity 0.3s; }
-  .oferta-lista b { font-size: clamp(1.7rem, 2.9vw, 3.2rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
-  .oferta-lista span { font-size: 0.95rem; color: var(--tusz-2); max-width: 34em; }
-  .oferta-lista:hover a:not(:hover) { opacity: 0.4; }
-  .oferta-foto { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
-
-  /* Dlaczego salon */
-  .ocena { display: grid; gap: 10px; color: var(--tusz-2); font-size: 0.95rem; max-width: 22em; }
-  .ocena b { font-size: clamp(5rem, 9vw, 9rem); font-weight: 200; letter-spacing: -0.05em; line-height: 0.85; color: var(--zloto); }
-  .powody { grid-template-columns: repeat(4, 1fr); }
-  .wiersz { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: clamp(48px, 6vw, 88px); padding-block: 26px; border-block: 1px solid var(--linia); text-decoration: none; }
+  /* Dlaczego salon: duża ocena z lewej, cztery powody z prawej */
+  .dlaczego { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 110px); align-items: start; }
+  .dlaczego-lewa { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .ocena { display: grid; gap: 22px; color: var(--tusz-2); font-size: 0.95rem; max-width: 24em; }
+  .ocena b { font-family: var(--szeryf); font-size: clamp(6rem, 11vw, 11rem); font-weight: 500; line-height: 0.85; color: var(--zloto); }
+  .powody { grid-template-columns: repeat(2, 1fr); }
+  .wiersz { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: clamp(56px, 7vw, 104px); padding: clamp(24px, 3vw, 40px); background: var(--tlo-2); text-decoration: none; }
   .wiersz > span:first-child { color: var(--tusz-2); max-width: 60em; }
-  .wiersz b { font-weight: 500; color: var(--tusz); margin-right: 14px; }
-  .wiersz .link { white-space: nowrap; }
+  .wiersz b { display: block; font-family: var(--szeryf); font-size: clamp(1.7rem, 2.4vw, 2.3rem); font-weight: 500; line-height: 1.1; color: var(--tusz); margin-bottom: 8px; }
+  .wiersz .przycisk { white-space: nowrap; flex: none; }
+  .wiersz:hover .przycisk { background: var(--tusz); color: var(--biel); }
 
-  @media (max-width: 1100px) { .powody { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) {
+    .wzornik { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   @media (max-width: 900px) {
-    .hero { display: flex; flex-direction: column; height: auto; min-height: 0; background: var(--biel); }
-    .hero-uklad { order: 1; padding-block: 36px 32px; }
-    .hero-uklad .przycisk { width: 100%; }
-    .hero-foto { order: 2; position: relative; inset: auto; z-index: 0; width: 100%; aspect-ratio: 5 / 4; overflow: hidden; }
-    .hero-foto::after { content: none; }
-    .przelacznik { order: 3; position: static; padding: 22px var(--brzeg) 30px; background: none; border: 0; backdrop-filter: none; }
-    .oferta, .kroki { grid-template-columns: 1fr; }
-    .porownaj { height: 62svh; }
-    .wzornik { grid-auto-columns: 122px; }
-    .oferta { min-height: 0; }
-    .oferta-tresc { padding: var(--odstep) var(--brzeg) clamp(40px, 8vw, 64px); }
-    .oferta-foto { aspect-ratio: 4 / 3; order: -1; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-tekst { padding: 36px var(--brzeg) 36px; }
+    .hero-tekst .przycisk { width: 100%; }
+    .hero-foto { min-height: 0; aspect-ratio: 4 / 5; }
+    .przelacznik { left: 12px; right: 12px; bottom: 12px; }
+    .kolekcje { grid-template-columns: 1fr 1fr; }
+    .kolekcje li.duza { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 5; }
+    .kolekcja-opis b { font-size: 1.45rem; }
+    .wzornik { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; }
+    .generator-uklad, .projekt-uklad, .dlaczego, .kroki, .powody { grid-template-columns: 1fr; }
     .wiersz { flex-direction: column; align-items: flex-start; }
   }
-  @media (max-width: 560px) { .powody { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .probki { gap: 14px; }
+    .probka-plytki { width: 70px; height: 48px; }
+    .probka-plytki i { width: 44px; }
+    .probka-plytki i + i { width: 32px; }
+  }
 </style>
 
 <script>
@@ -293,7 +348,17 @@ const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
   );
   if (!spokojnie) zegar = window.setInterval(() => !document.hidden && pokaz(scena.dataset.styl === 'a' ? 'b' : 'a'), 5600);
 
-  // Suwak dwóch stylów: zwykły input range rozciągnięty na całe zdjęcie
+  // Wzornik: filtr według efektu
+  const przyciski = [...document.querySelectorAll<HTMLButtonElement>('.efekty button')];
+  const proby = [...document.querySelectorAll<HTMLElement>('.wzornik li')];
+  przyciski.forEach((b) =>
+    b.addEventListener('click', () => {
+      przyciski.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      proby.forEach((p) => (p.hidden = !!b.dataset.efekt && p.dataset.efekt !== b.dataset.efekt));
+    }),
+  );
+
+  // Suwak dwóch stylów
   const porownaj = document.querySelector<HTMLElement>('[data-porownaj]')!;
   const suwak = porownaj.querySelector('input')!;
   suwak.addEventListener('input', () => porownaj.style.setProperty('--p', suwak.value + '%'));

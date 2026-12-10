@@ -68,7 +68,7 @@ if (faq.length)
     <meta property="og:url" content={adres} />
     <meta property="og:image" content={new URL(og.src, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#f4f1eb" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="head" />
@@ -77,11 +77,19 @@ if (faq.length)
   <body>
     <a class="pomin" href="#tresc">Przejdź do treści</a>
 
+    <div class="pasek-gorny">
+      <div class="srodek">
+        <span>{firma.ulica} koło Poddębic, salon płytek od {firma.rokZalozenia} roku</span>
+        <span class="status" data-dzis>{godzinyTekst}</span>
+        <a href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń <b>{firma.tel}</b></a>
+      </div>
+    </div>
+
     <header class="gora">
       <div class="srodek">
         <a class="marka" href="/" aria-label={`${firma.nazwa}, strona główna`}>
-          <img src={znak.src} width="36" height="36" alt="" />
-          <span>Salon Płytek Pawlak</span>
+          <img src={znak.src} width="40" height="40" alt="" />
+          <span><b>Pawlak</b><small>Salon płytek i łazienek</small></span>
         </a>
         <nav class="nawigacja" id="nawigacja" aria-label="Główna">
           <ul class="menu">
@@ -105,7 +113,7 @@ if (faq.length)
         </nav>
         <span class="status" data-dzis data-godziny={JSON.stringify(firma.godziny)}>{godzinyTekst}</span>
         <a class="gora-tel" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
-        <a class="przycisk maly" href="/wizualizacja/">Zobacz płytki u siebie</a>
+        <a class="przycisk maly obrys" href="/wizualizacja/">Płytki na Twoim zdjęciu</a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="nawigacja" aria-label="Menu"><span></span></button>
       </div>
     </header>
@@ -161,7 +169,7 @@ if (faq.length)
       <div class="srodek">
         <div class="stopka-siatka">
           <div class="stopka-firma">
-            <span class="marka"><img src={znak.src} width="36" height="36" alt="" loading="lazy" /><span>Salon Płytek Pawlak</span></span>
+            <span class="marka"><img src={znak.src} width="40" height="40" alt="" loading="lazy" /><span><b>Pawlak</b><small>Salon płytek i łazienek</small></span></span>
             <p>{firma.ulica}, {firma.kod} {firma.miasto}<br />{godzinyTekst}</p>
             <a href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">{firma.tel}</a>
             {firma.mail && <a href={`mailto:${firma.mail}`}>{firma.mail}</a>}
