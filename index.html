@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/ikona.png" type="image/png">
 <link rel="preload" href="assets/fonts/oswald500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=947ae3f9">
-<script type="module" src="js/app.js?v=947ae3f9"></script>
+<link rel="stylesheet" href="css/style.css?v=089f9448">
+<script type="module" src="js/app.js?v=089f9448"></script>
 </head>
 <body>
 <a class="pomin" href="#u-ciebie">Przejdź do wizualizacji</a>
@@ -60,7 +60,7 @@
   <div class="srodek ai-siatka">
     <div class="ai-scena">
       <div class="porownanie" id="porownanie">
-        <img id="przed" src="assets/przyklady/umywalka.webp" width="1280" height="800" loading="lazy" alt="Łazienka przed zmianą płytek">
+        <img id="przed" src="assets/przyklady/umywalka.webp" width="1680" height="1050" loading="lazy" alt="Łazienka przed zmianą płytek">
         <img id="po" alt="Łazienka z wybranymi płytkami" hidden>
         <span class="znacznik l" id="znPrzed" hidden>Przed</span><span class="znacznik p" id="znPo" hidden>Po</span>
         <input type="range" id="granica" min="0" max="100" value="50" aria-label="Porównaj zdjęcie przed i po" hidden>
@@ -115,7 +115,10 @@
   </div>
   <div class="srodek zapytaj-siatka">
     <aside class="zestawienie" aria-label="Twoja wizualizacja">
-      <img id="miniatura" alt="Twoja wizualizacja" hidden>
+      <div class="miniatury" id="miniatury" hidden>
+        <figure id="figPrzed"><img id="miniPrzed" alt="Zdjęcie przed zmianą płytek"><figcaption>Przed</figcaption></figure>
+        <figure><img id="miniatura" alt="Twoja wizualizacja"><figcaption>Po</figcaption></figure>
+      </div>
       <h3>Twoja wizualizacja</h3>
       <p id="bezWiz">Nie masz jeszcze wizualizacji. Zrób ją, a&nbsp;dołączymy ją do zapytania. Możesz też napisać bez niej.</p>
       <dl id="zestawienie"></dl>

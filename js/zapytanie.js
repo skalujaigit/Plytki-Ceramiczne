@@ -1,15 +1,18 @@
 /* Zapytanie do salonu: formularz z dolaczona wizualizacja i lista plytek. */
-import { stan, sledz } from './stan.js?v=947ae3f9';
-import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=947ae3f9';
+import { stan, sledz } from './stan.js?v=089f9448';
+import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=089f9448';
 
 const $ = (id) => document.getElementById(id);
 const pole = (t, txt) => Object.assign(document.createElement(t), { textContent: txt });
 
 function podsumuj() {
   $('zestawienie').replaceChildren(...(stan.wiz?.wiersze || []).map(([a, b]) => { const d = document.createElement('div'); d.append(pole('dt', a), pole('dd', b)); return d; }));
-  const m = $('miniatura'); m.hidden = !stan.wiz; $('bezWiz').hidden = !!stan.wiz;
+  const przed = stan.wiz?.przed;
+  $('miniatury').hidden = !stan.wiz; $('bezWiz').hidden = !!stan.wiz;
+  $('figPrzed').hidden = !przed; $('miniatury').classList.toggle('para', !!przed);
+  if (przed) $('miniPrzed').src = przed;
   $('doGeneratora').textContent = stan.wiz ? 'Zmień wizualizację' : 'Zrób wizualizację';
-  if (stan.wiz) m.src = stan.wiz.mini;
+  if (stan.wiz) $('miniatura').src = stan.wiz.mini;
 }
 
 const CZYSTY_TEL = (t) => t.replace(/[\s().-]/g, '').replace(/^(\+|00)48/, '');
@@ -37,7 +40,7 @@ export function start() {
     guzik.disabled = true; guzik.textContent = 'Wysyłam';
     const dane = {
       imie: f.imie.value.trim(), telefon: f.telefon.value.trim(), email: f.email.value.trim(), miejscowosc: f.miejscowosc.value.trim(), termin: f.termin.value, wiadomosc: f.wiadomosc.value.trim(), zgoda: true,
-      plytki: (stan.wiz?.wiersze || []).map(([a, c]) => `${a}: ${c}`).join('\n'), miniatura: stan.wiz?.mini || '', zrodlo: 'demo-generator', wyslano: new Date().toISOString(),
+      plytki: (stan.wiz?.wiersze || []).map(([a, c]) => `${a}: ${c}`).join('\n'), miniatura: stan.wiz?.mini || '', zdjecie_przed: stan.wiz?.przed || '', zrodlo: 'demo-generator', wyslano: new Date().toISOString(),
     };
     try {
       // puste pole "www" wypelniaja tylko boty

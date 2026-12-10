@@ -154,7 +154,12 @@ caption{font:500 24px/1.2 Oswald,sans-serif;text-transform:uppercase;text-align:
 .zapytaj{background:var(--mgla)}
 .zapytaj-siatka{display:grid;gap:32px}
 .zestawienie{background:var(--biel);padding:22px;align-self:start;display:grid;gap:14px;min-width:0}
-.zestawienie img{width:calc(100% + 44px);max-width:none;height:auto;margin:-22px -22px 4px}
+.miniatury{width:calc(100% + 44px);margin:-22px -22px 4px;display:grid;gap:3px}
+.miniatury.para{gap:4px}
+.miniatury figure{margin:0;position:relative;min-width:0}
+.miniatury figure[hidden]{display:none}
+.miniatury img{width:100%;height:auto;display:block}
+.miniatury figcaption{position:absolute;left:0;top:0;background:var(--zloto,#F3BB34);color:#111;font:500 14px/1 Oswald,sans-serif;padding:6px 10px}
 .zestawienie dl{margin:0;display:grid;gap:12px}
 .zestawienie dt{font-weight:600}
 .zestawienie dd{margin:0;line-height:1.4}

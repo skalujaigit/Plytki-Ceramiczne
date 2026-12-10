@@ -1,4 +1,4 @@
-/* Ostatnia wizualizacja: { mini, wiersze: [[etykieta, opis]] }. Generatory ja zapisuja, formularz dolacza do zapytania.
+/* Ostatnia wizualizacja: { mini, przed?, wiersze: [[etykieta, opis]] }; przed ma tylko generator ze zdjecia. Generatory ja zapisuja, formularz dolacza do zapytania.
    Trzymamy ja w sesji karty, bo generator wnetrz jest na osobnej stronie niz formularz. */
 const KLUCZ = 'pawlak-wizualizacja';
 const czytaj = () => { try { return JSON.parse(sessionStorage.getItem(KLUCZ)); } catch { return null; } };

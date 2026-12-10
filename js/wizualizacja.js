@@ -1,8 +1,8 @@
 /* Wizualizacja na zdjeciu klienta albo na przykladowej lazience. Obraz robi model AI przez Workera. */
-import { K, PLASZCZYZNY, naTekst, opis, plytka, plotno } from './wzory.js?v=947ae3f9';
-import { zmienWiz } from './stan.js?v=947ae3f9';
-import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=947ae3f9';
-import { $, pobierz, przycisk, obrazek, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=947ae3f9';
+import { K, PLASZCZYZNY, naTekst, opis, plytka, plotno } from './wzory.js?v=089f9448';
+import { zmienWiz } from './stan.js?v=089f9448';
+import { USTAWIENIA, zdarzenie } from './ustawienia.js?v=089f9448';
+import { $, pobierz, przycisk, obrazek, zaznacz, probki, plytkiStylu, zmniejsz, czekanie, zapytajWorker, rozszerzenie, KOMUNIKATY } from './wspolne.js?v=089f9448';
 
 const PRZYKLADY = [['umywalka', 'Z umywalką'], ['wanna', 'Z wanną'], ['wc', 'Z prysznicem']];
 const NAZWY = { podloga: 'Podłoga', sciany: 'Ściany', akcent: 'Ściana akcentowa' };
@@ -51,9 +51,14 @@ function granica() {
 function ustawFoto(f) {
   foto = f; blad(''); wyczysc();
   const i = $('przed');
-  if (f.wlasne) { i.src = f.data; i.width = f.w; i.height = f.h; } else { i.src = `assets/przyklady/${f.id}.webp`; i.width = 1280; i.height = { umywalka: 800, wanna: 917, wc: 1050 }[f.id]; }
+  if (f.wlasne) { i.src = f.data; i.width = f.w; i.height = f.h; } else { i.src = `assets/przyklady/${f.id}.webp`; [i.width, i.height] = { umywalka: [1680, 1050], wanna: [1440, 1032], wc: [1280, 1050] }[f.id]; }
   zaznacz($('przyklady'), f.id);
   $('zgodaZdjecie').hidden = !f.wlasne;
+}
+function miniatura(img) {
+  const k = Math.min(1, 800 / img.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .8);
 }
 function wyczysc() {
   for (const id of ['po', 'znPrzed', 'znPo', 'granica', 'poWyniku']) $(id).hidden = true;
@@ -106,7 +111,5 @@ async function pokazWynik(blob, s, pl, czesci) {
   $('wynikTyt').textContent = `${s.nazwa}.`;
   $('wynikOpis').textContent = nazwy + '.';
   $('generuj').textContent = 'Wygeneruj ponownie';
-  const k = Math.min(1, 640 / po.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(po.naturalWidth * k); c.height = Math.round(po.naturalHeight * k);
-  c.getContext('2d').drawImage(po, 0, 0, c.width, c.height);
-  zmienWiz({ mini: c.toDataURL('image/jpeg', .75), wiersze: [['Styl', s.nazwa], ...czesci.map((k) => [NAZWY[k], opis(pl[k])]), ['Zdjęcie', foto.wlasne ? 'własne' : 'przykładowa łazienka']] });
+  zmienWiz({ mini: miniatura(po), przed: miniatura($('przed')), wiersze: [['Styl', s.nazwa], ...czesci.map((k) => [NAZWY[k], opis(pl[k])]), ['Zdjęcie', foto.wlasne ? 'własne' : 'przykładowa łazienka']] });
 }
