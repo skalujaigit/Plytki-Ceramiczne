@@ -17,8 +17,8 @@ const [zgodaTekst, zgodaReszta] = t.formularz.zgoda.split('Więcej w polityce pr
 <Czysta title={t.title} description={t.description} okruszki={[{ nazwa: 'Kontakt' }]} faq={t.faq}>
   <section class="srodek czolo">
     <h1>{t.h1}</h1>
-    <p class="lead">{t.lead}</p>
-    <div class="akcje">
+    <div class="blok">
+      <p class="lead">{t.lead}</p>
       <a class="link" href={`tel:${firma.telLink}`} data-zdarzenie="tel_click">Zadzwoń: {firma.tel}</a>
     </div>
   </section>

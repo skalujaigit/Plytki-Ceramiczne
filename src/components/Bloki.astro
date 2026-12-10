@@ -10,6 +10,7 @@ type Blok = { typ: string; naglowek: string; [k: string]: any };
 interface Props { bloki: Blok[] }
 const { bloki } = Astro.props;
 const plytka = (id: string) => katalog.plytki.find((p) => p.id === id);
+const naZdjeciu = obraz('g-umywalka-glamour')!; // tło wezwania do narzędzia
 let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
 ---
 
@@ -32,7 +33,7 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
       return (
         <section class="sekcja">
           <div class="srodek">
-            <div class="naglowek-sekcji"><h2>{b.naglowek}</h2>{b.wstep && <p class="lead">{b.wstep}</p>}</div>
+            <div class="naglowek"><h2>{b.naglowek}</h2>{b.wstep && <p class="lead">{b.wstep}</p>}</div>
             <ul class:list={['siatka', `po-${b.pozycje.length % 3 === 0 ? 3 : 2}`]}>
               {b.pozycje.map((p: any) => <li class="kafel"><h3>{p.tytul}</h3><p>{p.opis}</p></li>)}
             </ul>
@@ -54,7 +55,7 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
       return (
         <section class="sekcja">
           <div class="srodek">
-            <div class="naglowek-sekcji"><h2>{b.naglowek}</h2>{b.wstep && <p class="lead">{b.wstep}</p>}</div>
+            <div class="naglowek"><h2>{b.naglowek}</h2>{b.wstep && <p class="lead">{b.wstep}</p>}</div>
             <ul class="b-plytki">
               {b.ids.map(plytka).filter(Boolean).map((p: any) => (
                 <li><Image src={tekstura(p.arkusz)!} alt="" width={360} height={450} fit="cover" quality={70} loading="lazy" />{p.nazwa}</li>
@@ -65,12 +66,11 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
       );
     if (b.typ === 'narzedzie')
       return (
-        <section class="sekcja">
-          <div class="srodek">
-            <div class="wezwanie">
-              <div><h2>{b.naglowek}</h2><p class="lead">{b.tekst}</p></div>
-              <a class="przycisk" href={b.href}>{b.przycisk}</a>
-            </div>
+        <section class="ekran niski">
+          <Image src={naZdjeciu.src} alt={naZdjeciu.alt} widths={[900, 1400, 2000, 2612]} sizes="100vw" quality={80} loading="lazy" />
+          <div class="srodek ekran-tresc">
+            <h2 class="wielki">{b.naglowek}</h2>
+            <div class="blok"><p class="lead">{b.tekst}</p><a class="przycisk" href={b.href}>{b.przycisk}</a></div>
           </div>
         </section>
       );
@@ -93,7 +93,7 @@ let strona = 0; // obrazy w blokach „tekst” raz z lewej, raz z prawej
 <style>
   .b-akapity { display: grid; gap: 18px; font-size: 1.08rem; color: var(--tusz-2); max-width: 40em; }
   /* tekst ze zdjęciem: zdjęcie na pół szerokości, nagłówek i akapity obok */
-  .z-obrazem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .z-obrazem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
   .z-obrazem :global(img) { grid-row: 1 / 3; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
   .z-obrazem h2 { align-self: end; }
   .odwroc :global(img) { grid-column: 2; }

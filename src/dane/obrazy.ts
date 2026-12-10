@@ -5,6 +5,12 @@ const tekstury = import.meta.glob<{ default: ImageMetadata }>('../obrazy/plytki/
 const plik = (zbior: typeof pliki, nazwa: string) => Object.entries(zbior).find(([sciezka]) => sciezka.split('/').pop()!.replace(/\.\w+$/, '') === nazwa)?.[1].default;
 
 const ALT: Record<string, string> = {
+  'hero-ciemny': 'Wizualizacja łazienki z projektu salonu: czarny marmur, drewno i kabina walk-in',
+  'hero-jasny': 'Wizualizacja łazienki z projektu salonu: jasny marmur i złota armatura',
+  'g-umywalka-beton': 'Wizualizacja łazienki: grafitowe ściany jak beton, podłoga jak dąb i umywalka nablatowa',
+  'g-umywalka-glamour': 'Wizualizacja łazienki: biały i czarny marmur ze złotymi fugami',
+  'g-wanna': 'Wizualizacja łazienki z wanną wolnostojącą: czarny marmur, drewniana ściana i czarna armatura',
+  'g-szeroki': 'Wizualizacja łazienki z wanną wolnostojącą, szafką z drewnianym blatem i ścianami jak beton',
   'lazienka-jasna': 'Łazienka z białym marmurem, czarną ścianą prysznica i złotą armaturą',
   'lazienka-szara': 'Łazienka z szarymi płytkami jak beton i podłogą jak drewno',
   przyklad: 'Wnętrze łazienki zaprojektowane w generatorze wnętrz',

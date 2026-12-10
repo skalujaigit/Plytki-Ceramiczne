@@ -209,8 +209,6 @@ const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
   @keyframes wstan { from { opacity: 0; translate: 0 30px; } }
 
   /* Wspólne dla sekcji */
-  .naglowek { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 24px clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(36px, 4.5vw, 72px); }
-  .blok { display: grid; gap: 22px; justify-items: start; }
   .znaczek { position: absolute; left: 18px; top: 18px; padding: 6px 13px; background: rgb(255 255 255 / 0.94); color: #141414; font-size: 0.86rem; pointer-events: none; }
   .znaczek.prawy { left: auto; right: 18px; }
 
@@ -265,7 +263,7 @@ const PELNE = { widths: [900, 1400, 2000, 2612], sizes: '100vw', quality: 80 };
     .hero-foto { order: 2; position: relative; inset: auto; z-index: 0; width: 100%; aspect-ratio: 5 / 4; overflow: hidden; }
     .hero-foto::after { content: none; }
     .przelacznik { order: 3; position: static; padding: 22px var(--brzeg) 30px; background: none; border: 0; backdrop-filter: none; }
-    .naglowek, .oferta, .kroki { grid-template-columns: 1fr; }
+    .oferta, .kroki { grid-template-columns: 1fr; }
     .porownaj { height: 62svh; }
     .wzornik { grid-auto-columns: 122px; }
     .oferta { min-height: 0; }
